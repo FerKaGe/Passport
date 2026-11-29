@@ -35,6 +35,21 @@
             </div>
         </section>
 
+        <section class="painel" aria-labelledby="h2_familia">
+            <h2 id="h2_familia">Minha família</h2>
+            <div class="carrossel" aria-label="Fotos de família">
+                <figure class="carrossel-quadro">
+                    <img id="img_carrossel_familia" src="" alt="" />
+                    <figcaption id="fig_legenda_familia">Carregando as fotos...</figcaption>
+                </figure>
+                <div class="carrossel-controles">
+                    <button class="carrossel-seta" onclick="mudarFoto('familia', -1)" aria-label="Foto anterior">&lt;</button>
+                    <span id="span_contador_familia" class="carrossel-contador"></span>
+                    <button class="carrossel-seta" onclick="mudarFoto('familia', 1)" aria-label="Próxima foto">&gt;</button>
+                </div>
+            </div>
+        </section>
+
         <section class="numeros" aria-label="As viagens em números">
             <article class="kpi">
                 <small>Países visitados</small>
@@ -198,6 +213,17 @@
                             <p class="viagem-vida-dica"><b>Dica:</b> compre os ingressos antes, chegue na abertura e use o app de cada parque para acompanhar as filas.</p>
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-orlando.png" alt="Cartão-postal do jogo: Orlando, Estados Unidos" />
+                    </div>
+                    <div class="carrossel" aria-label="Fotos de Orlando">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel_7" src="" alt="" />
+                            <figcaption id="fig_legenda_7">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(7, -1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador_7" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(7, 1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
                     </div>
                 </article>
             </div>
