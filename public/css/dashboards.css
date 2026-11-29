@@ -222,6 +222,12 @@ input:focus-visible,
   white-space: nowrap;
 }
 
+.tabela caption {
+  padding-bottom: 12px;
+  text-align: left;
+  color: var(--cor-texto-apagado);
+}
+
 .legenda {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -179,6 +179,7 @@ function mostrarDados() {
     b_kpi_epoca.innerHTML = maisBarato.melhor_epoca;
     span_kpi_epoca.innerHTML = "para ir a " + maisBarato.pais;
 
+    caption_tipo.innerHTML = "Tipo de viagem: <b>" + lerNomeDoTipo() + "</b> · " + dias + " dias · voo na classe " + voo.classe.toLowerCase();
     th_voo.innerHTML = "Voo (" + voo.classe + ")";
     span_legenda_voo.innerHTML = "Classe " + voo.classe.toLowerCase() + ", " + voo.criterio + ".";
     th_hospedagem.innerHTML = "Hospedagem (" + dias + " dias)";
