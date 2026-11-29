@@ -1,40 +1,138 @@
-<!-- Cabeçalho animado -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,12,20&height=220&section=header&text=Meu%20Passaporte&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Os%20pa%C3%ADses%20que%20j%C3%A1%20conheci%20%E2%9C%88%EF%B8%8F&descAlignY=58&descSize=20" width="100%" alt="Meu Passaporte"/>
+  <img src="./docs/readme/banner.png" width="100%" alt="Passport: carimbe o mundo. 7 países, 3 continentes e quanto custaria fazer a sua viagem"/>
 </p>
 
 <p align="center">
-  <a href="#">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=1E88E5&center=true&vCenter=true&width=650&lines=7+pa%C3%ADses%2C+3+continentes%2C+muitas+hist%C3%B3rias+%F0%9F%8C%8D;Quanto+custaria+a+sua+pr%C3%B3xima+viagem%3F+%F0%9F%92%B8;Pule+obst%C3%A1culos+e+ganhe+carimbos+%F0%9F%8F%83;Projeto+Individual+%E2%80%A2+SPTech+2026.2" alt="Typing SVG" />
-  </a>
+  <img src="https://img.shields.io/badge/Projeto%20Individual-SPTech%202026.2-E0B04A?style=for-the-badge&labelColor=0B132B" alt="Projeto Individual SPTech 2026.2"/>
+  <img src="https://img.shields.io/badge/destinos-7-F8F4E8?style=for-the-badge&labelColor=0B132B" alt="7 destinos"/>
+  <img src="https://img.shields.io/badge/carimbos-7-E76F51?style=for-the-badge&labelColor=0B132B" alt="7 carimbos"/>
+  <img src="https://img.shields.io/badge/skins-8-1CC5B7?style=for-the-badge&labelColor=0B132B" alt="8 skins"/>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-F7A81B?style=for-the-badge" alt="Status"/>
-  <img src="https://img.shields.io/badge/banca-30%2F11%20a%2004%2F12-1E88E5?style=for-the-badge" alt="Banca"/>
-  <img src="https://img.shields.io/badge/IA-Di%C3%A1rio%20de%20Prompts-8E24AA?style=for-the-badge" alt="Diário de Prompts"/>
+  <img src="https://img.shields.io/badge/HTML5-0B132B?style=flat-square&logo=html5&logoColor=E0B04A" alt="HTML5"/>
+  <img src="https://img.shields.io/badge/CSS3-0B132B?style=flat-square&logo=css&logoColor=E0B04A" alt="CSS3"/>
+  <img src="https://img.shields.io/badge/JavaScript-0B132B?style=flat-square&logo=javascript&logoColor=E0B04A" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/Node.js-0B132B?style=flat-square&logo=nodedotjs&logoColor=E0B04A" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/Express-0B132B?style=flat-square&logo=express&logoColor=E0B04A" alt="Express"/>
+  <img src="https://img.shields.io/badge/MySQL-0B132B?style=flat-square&logo=mysql&logoColor=E0B04A" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/Chart.js-0B132B?style=flat-square&logo=chartdotjs&logoColor=E0B04A" alt="Chart.js"/>
+  <img src="https://img.shields.io/badge/Lubuntu-0B132B?style=flat-square&logo=lubuntu&logoColor=E0B04A" alt="Lubuntu"/>
 </p>
 
 <p align="center">
-  <a href="#-sobre">Sobre</a> •
-  <a href="#-destinos">Destinos</a> •
-  <a href="#-funcionalidades">Funcionalidades</a> •
-  <a href="#-o-jogo-do-passaporte">Jogo</a> •
-  <a href="#-tecnologias">Tecnologias</a> •
-  <a href="#-arquitetura">Arquitetura</a> •
-  <a href="#-como-executar">Como executar</a> •
-  <a href="#-cronograma">Cronograma</a>
+  <a href="#-sobre"><b>Sobre</b></a> ·
+  <a href="#-o-jogo-do-passaporte"><b>Jogo</b></a> ·
+  <a href="#%EF%B8%8F-telas"><b>Telas</b></a> ·
+  <a href="#-funcionalidades"><b>Funcionalidades</b></a> ·
+  <a href="#-skins"><b>Skins</b></a> ·
+  <a href="#%EF%B8%8F-arquitetura"><b>Arquitetura</b></a> ·
+  <a href="#-como-executar"><b>Como executar</b></a>
 </p>
 
 ---
 
-## 📖 Sobre
+## 🛂 Sobre
 
-**Meu Passaporte** é um site pessoal onde compartilho os países que já conheci. Além de contar cada viagem, o site ajuda quem visita a descobrir **quanto custaria fazer a mesma viagem saindo de São Paulo**, de acordo com o seu estilo: **aventura**, **low cost** ou **exclusiva**.
+O **Passport** é um site pessoal sobre os países que eu já conheci. Quem visita conhece cada viagem e descobre **quanto custaria fazer a mesma viagem hoje, saindo de São Paulo**, no estilo que preferir: **aventura**, **low cost** ou **exclusiva**.
 
-Para deixar tudo mais divertido, o site tem um jogo no estilo do dinossauro do Chrome: pule obstáculos que ficam cada vez mais difíceis enquanto o cenário passa pelos países que visitei. Cada checkpoint dá um carimbo no seu passaporte e libera uma **skin** que muda as cores, a fonte e os botões do site! 🛂🎨
+Para deixar a visita mais divertida, o site tem o **Jogo do Passaporte**: uma corrida em pixel art em que o corgi viajante pula obstáculos de cada destino. Cada destino vencido carimba o passaporte e libera uma **skin** que muda as cores e a fonte do site.
 
-> Projeto Individual do 1º semestre (2026.2) da SPTech, integrando as disciplinas de Pesquisa e Inovação, Banco de Dados, Algoritmos, Arquitetura de Computadores, Sistemas Operacionais, TI e Socioemocional.
+> Projeto Individual do 1º semestre da SPTech (2026.2). Só a página inicial é pública; o resto do site aparece para quem cria uma conta.
+
+---
+
+## 🏃 O Jogo do Passaporte
+
+<p align="center">
+  <img src="./docs/readme/jogo.gif" width="720" alt="O corgi viajante correndo no deserto do Atacama, pulando cactos, ganhando o carimbo do Chile e seguindo para Mendoza"/>
+</p>
+
+A mecânica é a do dinossauro do Chrome: **Espaço**, **seta para cima** ou **clique** para pular. A cada destino o cenário muda, os obstáculos mudam e a corrida fica mais rápida. Ao pular todos os obstáculos de um destino, o passaporte ganha um carimbo, que fica salvo no banco.
+
+| | Destino | Obstáculos | Para carimbar | Travessia |
+|:-:|---|---|:-:|:-:|
+| <img src="./public/jogo/img/carimbos/atacama.png" width="40"/> | **Atacama**, Chile | cacto e pedra vulcânica | 5 | 1,8 s |
+| <img src="./public/jogo/img/carimbos/mendoza.png" width="40"/> | **Mendoza**, Argentina | barril de vinho e cacho de uvas | 5 | 1,65 s |
+| <img src="./public/jogo/img/carimbos/espanha.png" width="40"/> | **Espanha** | touro e oliveira | 6 | 1,5 s |
+| <img src="./public/jogo/img/carimbos/portugal.png" width="40"/> | **Portugal** | azulejo e sardinha | 6 | 1,4 s |
+| <img src="./public/jogo/img/carimbos/gibraltar.png" width="40"/> | **Gibraltar** | macaco do Rochedo e cabine telefônica | 7 | 1,3 s |
+| <img src="./public/jogo/img/carimbos/mocambique.png" width="40"/> | **Moçambique** | coqueiro e caranguejo | 7 | 1,2 s |
+| <img src="./public/jogo/img/carimbos/orlando.png" width="40"/> | **Orlando**, Estados Unidos | jacaré e cone de obra | 8 | 1,1 s |
+
+```mermaid
+flowchart LR
+    A[🏃 Corgi corre<br/>e pula] --> B{💥 Bateu?}
+    B -- Sim --> G[✈️ Voo cancelado<br/>tenta de novo]
+    G --> A
+    B -- Não --> C[🚩 Fim do destino]
+    C --> D[🛂 Carimbo no passaporte]
+    D --> F[(💾 Tabela carimbo<br/>no MySQL)]
+    D --> E[🎨 Skin liberada]
+    C --> H[🌄 Próximo destino,<br/>mais rápido]
+    H --> A
+```
+
+O jogo nasceu do **JumpGoat**, de Fabricio Lima (licença MIT, texto em [`docs/licencas/`](./docs/licencas/)). Foi refatorado com o tema de viagem: personagem, obstáculos, cenários, carimbos e interface novos.
+
+---
+
+## 🖼️ Telas
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="./docs/readme/tela-home.png" alt="Página inicial"/><br/><b>Página inicial</b> (pública)</td>
+    <td width="50%" align="center"><img src="./docs/readme/tela-login.png" alt="Login"/><br/><b>Login</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="./docs/readme/tela-dashboard.png" alt="Dashboard"/><br/><b>Dashboard</b></td>
+    <td width="50%" align="center"><img src="./docs/readme/tela-calculadora.png" alt="Calculadora de custo"/><br/><b>Calculadora de custo</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="./docs/readme/tela-jogo-inicio.png" width="70%" alt="Tela inicial do Jogo do Passaporte"/><br/><b>Tela inicial do jogo</b></td>
+  </tr>
+</table>
+
+---
+
+## ✨ Funcionalidades
+
+| | Tela | O que faz |
+|:-:|---|---|
+| 🏠 | **Página inicial** | Apresentação, os destinos (lidos do banco) e o convite para criar a conta |
+| 📝 | **Cadastro e login** | Nome, e-mail e senha, com validação em JavaScript antes de chegar na API |
+| 📊 | **Dashboard** | Escolha do tipo de viagem e dos dias (7, 15 ou 30), gráfico de custo por pessoa (voo + hospedagem), destino mais barato, voo mais barato, melhor época e os seus carimbos |
+| 🧮 | **Calculadora** | Destino, tipo de viagem, de 1 a 90 dias e de 1 a 10 pessoas. Gera um recibo em reais e na moeda local |
+| 🙋 | **Sobre mim** | A trajetória e as fotos de cada viagem |
+| 🏃 | **Jogo do Passaporte** | 7 destinos, carimbos salvos no banco e skins liberadas |
+| 🎨 | **Skins** | Escolhidas na barra lateral e salvas no usuário |
+
+### 🧮 Como o custo é calculado
+
+```
+custo por pessoa = voo (ida e volta, saindo de SP) + diária × dias
+custo total      = custo por pessoa × pessoas
+moeda local      = custo total ÷ cotação da moeda em reais
+```
+
+---
+
+## 🎨 Skins
+
+Cada carimbo libera a skin do destino. A skin troca a cor de fundo, a cor de destaque e a fonte do site inteiro por meio de variáveis CSS.
+
+| Skin | Fundo | Destaque | Fonte |
+|---|:-:|:-:|---|
+| 🛂 **Passaporte** (padrão) | ![#0B132B](https://img.shields.io/badge/-0B132B-0B132B?style=flat-square) | ![#E0B04A](https://img.shields.io/badge/-E0B04A-E0B04A?style=flat-square) | VT323 |
+| 🇨🇱 **Chile** | ![#2B1A12](https://img.shields.io/badge/-2B1A12-2B1A12?style=flat-square) | ![#E76F51](https://img.shields.io/badge/-E76F51-E76F51?style=flat-square) | Jersey 20 |
+| 🇦🇷 **Argentina** | ![#2A0C1B](https://img.shields.io/badge/-2A0C1B-2A0C1B?style=flat-square) | ![#74ACDF](https://img.shields.io/badge/-74ACDF-74ACDF?style=flat-square) | Jersey 15 |
+| 🇪🇸 **Espanha** | ![#2A0A0A](https://img.shields.io/badge/-2A0A0A-2A0A0A?style=flat-square) | ![#F1BF00](https://img.shields.io/badge/-F1BF00-F1BF00?style=flat-square) | Silkscreen |
+| 🇵🇹 **Portugal** | ![#0A1F3D](https://img.shields.io/badge/-0A1F3D-0A1F3D?style=flat-square) | ![#6FB1E8](https://img.shields.io/badge/-6FB1E8-6FB1E8?style=flat-square) | Jersey 10 |
+| 🇬🇮 **Gibraltar** | ![#1C1F26](https://img.shields.io/badge/-1C1F26-1C1F26?style=flat-square) | ![#F25C5C](https://img.shields.io/badge/-F25C5C-F25C5C?style=flat-square) | Handjet |
+| 🇲🇿 **Moçambique** | ![#06282B](https://img.shields.io/badge/-06282B-06282B?style=flat-square) | ![#1CC5B7](https://img.shields.io/badge/-1CC5B7-1CC5B7?style=flat-square) | Pixelify Sans |
+| 🇺🇸 **Estados Unidos** | ![#120B3A](https://img.shields.io/badge/-120B3A-120B3A?style=flat-square) | ![#FF7AB6](https://img.shields.io/badge/-FF7AB6-FF7AB6?style=flat-square) | Jersey 25 |
+
+Os títulos usam sempre a **Press Start 2P**, a fonte de fliperama do site.
 
 ---
 
@@ -46,80 +144,38 @@ Para deixar tudo mais divertido, o site tem um jogo no estilo do dinossauro do C
 | 🇦🇷 | **Argentina** | Mendoza | 12/2023 a 01/2024 |
 | 🇪🇸 | **Espanha** | Madrid, Sevilha, Utrera, Cádiz, Ronda | 06/2024 a 07/2024 |
 | 🇵🇹 | **Portugal** | Lisboa, Algarve, Portimão | 07/2024 |
-| 🇬🇮 | **Gibraltar** | Gibraltar (território britânico) | 07/2024 a 08/2024 |
+| 🇬🇮 | **Gibraltar** | Gibraltar | 07/2024 a 08/2024 |
 | 🇲🇿 | **Moçambique** | Maputo, Ponta do Ouro | 08/2024 a 10/2024 |
 | 🇺🇸 | **Estados Unidos** | Orlando | 09/2026 |
 
 ---
 
-## ✨ Funcionalidades
-
-- [ ] 🏠 **Home pública** com a linha do tempo das viagens
-- [ ] 📝 **Cadastro e login** com validações em JavaScript
-- [ ] 🙋 **Sobre mim**, contando como a paixão por viajar começou
-- [ ] 🎒 **Escolha do tipo de viagem**: aventura, low cost ou exclusiva
-- [ ] 📊 **Dashboard** com o custo total da viagem para cada destino (7, 15 ou 30 dias)
-- [ ] 🧮 **Calculadora de custo** por destino, tipo de viagem, dias e número de pessoas
-- [ ] ✈️ **Indicadores**: estimativa de voo, melhor época do ano e destino mais barato
-- [ ] 💱 **Conversão de moeda** local para real
-- [ ] 🏃 **Jogo do Passaporte**: corrida com obstáculos e 7 checkpoints, um por país, com carimbos salvos no banco
-- [ ] 🎨 **Skins do site** liberadas por carimbo e selecionáveis na barra lateral
-
-> Só a Home é pública; o restante aparece para quem está logado.
-
-### 🧮 Como o custo é calculado
-
-```
-custo por pessoa = valor do voo (SP → destino) + valor da diária × número de dias
-custo total      = custo por pessoa × número de pessoas
-```
-
----
-
-## 🏃 O jogo do Passaporte
-
-```mermaid
-flowchart LR
-    A[🏃 Personagem corre<br/>e pula obstáculos] --> B{💥 Bateu?}
-    B -- Sim --> G[🔁 Game over<br/>tenta de novo]
-    G --> A
-    B -- Não --> C[🚩 Checkpoint<br/>do país]
-    C --> D[🛂 Carimbo no passaporte]
-    D --> E[🎨 Skin do país liberada]
-    D --> F[(💾 Salvo no MySQL)]
-    C --> H[🌄 Cenário muda<br/>e fica mais rápido]
-    H --> A
-```
-
-São 7 checkpoints, um para cada país, do Atacama até Orlando. Junte todos os carimbos e personalize o site do seu jeito! 🏆
-
----
-
-## 🛠️ Tecnologias
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,nodejs,express,mysql,ubuntu,git,github,vscode&theme=dark" alt="Tecnologias"/>
-</p>
-
-| Camada | Tecnologia |
-|---|---|
-| Front-end | HTML, CSS, JavaScript, Chart.js |
-| Back-end | Node.js + Express (API [web-data-viz](https://github.com/BandTec/web-data-viz)) |
-| Banco de dados | MySQL em uma VM Lubuntu (VirtualBox) |
-| Organização | Git, GitHub e Trello |
-
----
-
 ## 🏗️ Arquitetura
 
+O Passport segue a arquitetura da API [web-data-viz](https://github.com/BandTec/web-data-viz): o navegador chama a API com `fetch`, a rota passa para o controller, o controller valida e chama o model, e o model executa o SQL no MySQL da VM.
+
 ```mermaid
 flowchart LR
-    U[👤 Navegador<br/>HTML • CSS • JS] -- fetch --> R[🛣️ Routes]
-    subgraph API Node.js - web-data-viz
-        R --> C[🎮 Controllers] --> M[📦 Models]
+    U[🧭 Navegador<br/>HTML · CSS · JS] -- fetch --> R[🛣️ routes]
+    subgraph API[API Node.js + Express]
+        R --> C[🎮 controllers] --> M[📦 models]
     end
     M -- SQL --> DB[(🐬 MySQL<br/>VM Lubuntu)]
 ```
+
+### 🛣️ Rotas da API
+
+| Método | Rota | Para quê |
+|:-:|---|---|
+| `POST` | `/usuarios/cadastrar` | Cria a conta |
+| `POST` | `/usuarios/autenticar` | Faz o login |
+| `PUT` | `/usuarios/tipo/:idUsuario` | Salva o tipo de viagem preferido |
+| `PUT` | `/usuarios/skin/:idUsuario` | Salva a skin escolhida |
+| `GET` | `/viagens/tipos` | Lista os tipos de viagem |
+| `GET` | `/viagens/destinos` | Lista os destinos |
+| `GET` | `/viagens/custos/:idTipoViagem` | Custos de cada destino para um tipo de viagem |
+| `POST` | `/carimbos/registrar` | Grava o carimbo ganho no jogo |
+| `GET` | `/carimbos/skins/:idUsuario` | Lista as skins e quais estão liberadas |
 
 ### 🗄️ Modelo de dados
 
@@ -128,6 +184,7 @@ erDiagram
     TIPO_VIAGEM ||--o{ USUARIO : prefere
     TIPO_VIAGEM ||--o{ CUSTO : define
     DESTINO ||--o{ CUSTO : tem
+    DESTINO ||--o{ USUARIO : "skin escolhida"
     USUARIO ||--o{ CARIMBO : conquista
     DESTINO ||--o{ CARIMBO : gera
 
@@ -142,6 +199,7 @@ erDiagram
     TIPO_VIAGEM {
         int id PK
         varchar nome
+        varchar descricao
     }
     DESTINO {
         int id PK
@@ -150,10 +208,10 @@ erDiagram
         date inicio_viagem
         date fim_viagem
         varchar melhor_epoca
-        varchar moeda
+        char moeda
         decimal cotacao_real
-        varchar cor_fundo
-        varchar cor_botao
+        char cor_fundo
+        char cor_botao
         varchar fonte
     }
     CUSTO {
@@ -171,6 +229,26 @@ erDiagram
     }
 ```
 
+### 📁 Pastas
+
+```
+Passport/
+├── app.js                  # sobe o Express e liga as rotas
+├── src/
+│   ├── routes/             # usuarios, viagens e carimbos
+│   ├── controllers/        # validam os dados e respondem
+│   ├── models/             # o SQL de cada consulta
+│   └── database/           # conexão e script-tabelas.sql
+├── public/
+│   ├── index.html          # página inicial (pública)
+│   ├── login.html · cadastro.html
+│   ├── dashboard/          # dashboard, calculadora e sobre mim
+│   ├── jogo/               # telas e imagens do Jogo do Passaporte
+│   ├── css/  ·  js/        # estilos e scripts de cada tela
+│   └── assets/fontes/      # fontes pixel art (licença OFL)
+└── docs/                   # licenças e imagens deste README
+```
+
 ---
 
 ## 🚀 Como executar
@@ -183,44 +261,30 @@ cd Passport
 # 2. Instale as dependências
 npm install
 
-# 3. Crie o banco na VM executando o script SQL
+# 3. Crie o banco no MySQL da VM com o script
 #    src/database/script-tabelas.sql
 
-# 4. Copie o arquivo .env.example com o nome .env.dev e preencha
-#    o acesso ao banco (host da VM, usuário, senha e nome do banco)
+# 4. Copie o modelo de configuração e preencha o acesso ao banco
 cp .env.example .env.dev
 
 # 5. Inicie a aplicação
 npm start
 ```
 
-Depois é só acessar `http://localhost:3333` no navegador. 🌐
+Depois acesse `http://localhost:3333` no navegador. 🌐
 
 ---
 
-## 📅 Cronograma
+## 📜 Licenças
 
-| Semana | Período | Entrega | Status |
-|:-:|---|---|:-:|
-| 1 | 08/11 a 14/11 | Banco de dados, Home e API de cadastro | ⏳ |
-| 2 | 15/11 a 21/11 | Cadastro, login, calculadora e dashboard | ⏳ |
-| 3 | 22/11 a 28/11 | Jogo, skins, testes e apresentação | ⏳ |
-| 🎤 | 30/11 a 04/12 | Apresentação para a banca | ⏳ |
+O código segue a licença [MIT](./LICENSE) da web-data-viz. As licenças do JumpGoat, da Glass Sidebar e do Chart.js estão em [`docs/licencas/`](./docs/licencas/), e cada fonte tem a sua licença OFL em [`public/assets/fontes/`](./public/assets/fontes/).
 
 ---
-
-## 🤖 Uso de IA
-
-Este projeto usa IA como apoio para tirar dúvidas, revisar código e planejar. Tudo o que foi pedido, usado e alterado está registrado no [**Diário de Prompts**](./docs/diario-de-prompts.md).
-
----
-
-## 👤 Autor
 
 <p align="center">
-  Feito com ❤️ e muitas milhas por <a href="https://github.com/FerKaGe"><b>FerKaGe</b></a>
+  <img src="./docs/readme/rodape.png" width="100%" alt="Boa viagem!"/>
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,12,20&height=120&section=footer" width="100%" alt="Rodapé"/>
+  Feito por <a href="https://github.com/FerKaGe"><b>FerKaGe</b></a> · Projeto Individual · SPTech 2026.2
 </p>
