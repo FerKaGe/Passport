@@ -104,7 +104,20 @@ INSERT INTO foto (fk_destino, caminho, legenda) VALUES
     (1, '/assets/img/viagens/chile/vista-do-mirante.webp', 'Vista do mirante, Atacama, 2017'),
     (1, '/assets/img/viagens/chile/panorama-do-vale.webp', 'Panorama do vale, Atacama, 2017'),
     (1, '/assets/img/viagens/chile/rochas-vermelhas.webp', 'Rochas vermelhas do deserto, Atacama, 2017'),
-    (1, '/assets/img/viagens/chile/jantar-com-os-primos.webp', 'Jantar com os primos, Atacama, 2017');
+    (1, '/assets/img/viagens/chile/jantar-com-os-primos.webp', 'Jantar com os primos, Atacama, 2017'),
+    (2, '/assets/img/viagens/argentina/vista-da-cidade.webp', 'Vista do alto da cidade, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/ao-volante.webp', 'Ao volante do carro alugado, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/vinhedo-e-andes.webp', 'Vinhedo com os Andes nevados, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/vinhedo-sob-as-nuvens.webp', 'Vinhedo sob as nuvens, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/jardim-da-vinicola.webp', 'Jardim de uma vinícola, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/sombra-da-oliveira.webp', 'À sombra de uma oliveira, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/almoco-com-vinho.webp', 'Almoço com vinho, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/mirante-nas-montanhas.webp', 'No mirante entre as montanhas, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/selfie-na-montanha.webp', 'Eu e a Katherine na montanha, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/estrada-dos-andes.webp', 'Na estrada para os Andes, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/estacao-polvaredas.webp', 'Estação Polvaredas, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/vagao-antigo.webp', 'Subindo num vagão antigo, Mendoza, 2024'),
+    (2, '/assets/img/viagens/argentina/noite-no-restaurante.webp', 'Noite num restaurante, Mendoza, 2024');
 
 SELECT
     (SELECT COUNT(*) FROM tipo_viagem) AS tipos,
