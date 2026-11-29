@@ -54,6 +54,14 @@ CREATE TABLE carimbo (
     FOREIGN KEY (fk_destino) REFERENCES destino(id)
 );
 
+CREATE TABLE foto (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    fk_destino INT NOT NULL,
+    caminho VARCHAR(120) NOT NULL,
+    legenda VARCHAR(80),
+    FOREIGN KEY (fk_destino) REFERENCES destino(id)
+);
+
 INSERT INTO tipo_viagem (nome, descricao) VALUES
     ('Aventura', 'Passeios, trilhas e experiências'),
     ('Low cost', 'O mais barato possível'),
@@ -77,9 +85,31 @@ INSERT INTO custo (fk_destino, fk_tipo_viagem, valor_voo, valor_diaria) VALUES
     (6, 1,  7300.00,  480.00), (6, 2,  5800.00,  240.00), (6, 3, 18900.00, 1700.00),
     (7, 1,  4700.00,  760.00), (7, 2,  3400.00,  390.00), (7, 3, 12900.00, 2500.00);
 
+INSERT INTO foto (fk_destino, caminho, legenda) VALUES
+    (1, '/assets/img/viagens/chile/embarque-em-guarulhos.webp', 'Embarque no aeroporto de Guarulhos'),
+    (1, '/assets/img/viagens/chile/lagoa-e-vulcoes.webp', 'Lagoa e vulcões no altiplano, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/lagoa-com-a-turma.webp', 'Parada na lagoa com a turma, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/subida-do-vulcao.webp', 'Subida do vulcão, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/entre-as-nuvens.webp', 'Entre as nuvens no vulcão, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/montanhas-nevadas.webp', 'Vista do alto do vulcão, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/turma-no-cume.webp', 'A turma no cume nevado, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/anjos-na-neve.webp', 'Anjos na neve, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/anjos-na-tela-da-camera.webp', 'Anjos na neve, na tela da câmera, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/selfie-no-frio.webp', 'Selfie no frio da montanha, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/silhueta-no-morro.webp', 'Pausa no alto do morro, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/pedal-com-os-primos.webp', 'Pedal com os primos, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/pausa-no-tunel.webp', 'Pausa no túnel, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/tunel-no-deserto.webp', 'Túnel no deserto, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/mirante-de-bicicleta.webp', 'De bicicleta no mirante, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/vista-do-mirante.webp', 'Vista do mirante, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/panorama-do-vale.webp', 'Panorama do vale, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/rochas-vermelhas.webp', 'Rochas vermelhas do deserto, Atacama, 2017'),
+    (1, '/assets/img/viagens/chile/jantar-com-os-primos.webp', 'Jantar com os primos, Atacama, 2017');
+
 SELECT
     (SELECT COUNT(*) FROM tipo_viagem) AS tipos,
     (SELECT COUNT(*) FROM destino)     AS destinos,
     (SELECT COUNT(*) FROM custo)       AS custos,
     (SELECT COUNT(*) FROM usuario)     AS usuarios,
-    (SELECT COUNT(*) FROM carimbo)     AS carimbos;
+    (SELECT COUNT(*) FROM carimbo)     AS carimbos,
+    (SELECT COUNT(*) FROM foto)        AS fotos;
