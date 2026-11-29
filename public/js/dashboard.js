@@ -1,6 +1,12 @@
 var destinos = [];
 var grafico = null;
 
+var voosPorTipo = {
+    "Aventura": { classe: "Econômica", criterio: "voo com menos escalas" },
+    "Low cost": { classe: "Econômica", criterio: "voo mais barato" },
+    "Exclusiva": { classe: "Executiva", criterio: "voo mais rápido e confortável" }
+};
+
 function carregarDashboard() {
     carregarTiposDeViagem();
     carregarCarimbos();
@@ -102,12 +108,17 @@ function lerDias() {
     return 7;
 }
 
+function lerNomeDoTipo() {
+    return select_tipo.options[select_tipo.selectedIndex].text;
+}
+
 function mostrarDados() {
     if (destinos.length == 0) {
         return;
     }
 
     var dias = lerDias();
+    var voo = voosPorTipo[lerNomeDoTipo()];
 
     var nomes = [];
     var voos = [];
@@ -168,6 +179,9 @@ function mostrarDados() {
     b_kpi_epoca.innerHTML = maisBarato.melhor_epoca;
     span_kpi_epoca.innerHTML = "para ir a " + maisBarato.pais;
 
+    caption_tipo.innerHTML = "Tipo de viagem: <b>" + lerNomeDoTipo() + "</b> · " + dias + " dias · voo na classe " + voo.classe.toLowerCase();
+    th_voo.innerHTML = "Voo (" + voo.classe + ")";
+    span_legenda_voo.innerHTML = "Classe " + voo.classe.toLowerCase() + ", " + voo.criterio + ".";
     th_hospedagem.innerHTML = "Hospedagem (" + dias + " dias)";
     tbody_destinos.innerHTML = linhasDaTabela;
     h2_grafico.innerHTML = "Custo por pessoa em " + dias + " dias";
