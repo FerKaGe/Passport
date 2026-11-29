@@ -241,11 +241,13 @@ Passport/
 │   └── database/           # conexão e script-tabelas.sql
 ├── public/
 │   ├── index.html          # página inicial (pública)
+│   ├── apresentacao.html   # slides da apresentação para a banca
 │   ├── login.html · cadastro.html
 │   ├── dashboard/          # dashboard, calculadora e sobre mim
 │   ├── jogo/               # telas e imagens do Jogo do Passaporte
 │   ├── css/  ·  js/        # estilos e scripts de cada tela
 │   └── assets/fontes/      # fontes pixel art (licença OFL)
+├── ferramentas/sprites/     # scripts Python que geram os sprites do jogo
 └── docs/                   # licenças e imagens deste README
 ```
 
