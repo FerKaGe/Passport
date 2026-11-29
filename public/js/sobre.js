@@ -3,6 +3,7 @@ var ID_MENDOZA = 2;
 var ID_ESPANHA = 3;
 var ID_PORTUGAL = 4;
 var ID_GIBRALTAR = 5;
+var ID_MOCAMBIQUE = 6;
 var ID_ORLANDO = 7;
 var carrosseis = [];
 var temporizadorCarrossel;
@@ -15,6 +16,7 @@ function carregarSobre() {
     carregarFotos(ID_ESPANHA);
     carregarFotos(ID_PORTUGAL);
     carregarFotos(ID_GIBRALTAR);
+    carregarFotos(ID_MOCAMBIQUE);
     carregarFotos(ID_ORLANDO);
     carregarFotos("familia");
     iniciarTemporizador();
