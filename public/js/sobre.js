@@ -1,6 +1,12 @@
+var ID_ATACAMA = 1;
+var fotos = [];
+var fotoAtual = 0;
+var temporizadorCarrossel;
+
 function carregarSobre() {
     carregarNumeros();
     carregarMapaDeCarimbos();
+    carregarFotos(ID_ATACAMA);
 }
 
 function carregarNumeros() {
@@ -81,4 +87,63 @@ function carregarMapaDeCarimbos() {
             console.log("Erro ao buscar os carimbos: ", erro);
             span_carimbos_ganhos.innerHTML = "?";
         });
+}
+
+function carregarFotos(idDestino) {
+    fetch("/fotos/" + idDestino)
+        .then(function (resposta) {
+            if (!resposta.ok) {
+                throw "Erro " + resposta.status;
+            }
+            return resposta.json();
+        })
+        .then(function (lista) {
+            fotos = lista;
+
+            if (fotos.length == 0) {
+                fig_legenda.innerHTML = "Nenhuma foto cadastrada ainda.";
+                return;
+            }
+
+            fotoAtual = 0;
+            mostrarFoto();
+            iniciarTemporizador();
+        })
+        .catch(function (erro) {
+            console.log("Erro ao buscar as fotos: ", erro);
+            fig_legenda.innerHTML = "Não foi possível carregar as fotos.";
+        });
+}
+
+function mostrarFoto() {
+    var foto = fotos[fotoAtual];
+
+    img_carrossel.src = foto.caminho;
+    img_carrossel.alt = foto.legenda;
+    fig_legenda.innerHTML = foto.legenda;
+    span_contador.innerHTML = (fotoAtual + 1) + " / " + fotos.length;
+}
+
+function mudarFoto(passo) {
+    if (fotos.length == 0) {
+        return;
+    }
+
+    fotoAtual = fotoAtual + passo;
+
+    if (fotoAtual >= fotos.length) {
+        fotoAtual = 0;
+    } else if (fotoAtual < 0) {
+        fotoAtual = fotos.length - 1;
+    }
+
+    mostrarFoto();
+    iniciarTemporizador();
+}
+
+function iniciarTemporizador() {
+    clearInterval(temporizadorCarrossel);
+    temporizadorCarrossel = setInterval(function () {
+        mudarFoto(1);
+    }, 5000);
 }
