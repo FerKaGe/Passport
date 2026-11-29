@@ -124,7 +124,19 @@ INSERT INTO foto (fk_destino, caminho, legenda) VALUES
     (NULL, '/assets/img/familia/eu-e-a-katherine.webp', 'Eu e a Katherine'),
     (NULL, '/assets/img/familia/katherine-na-festa.webp', 'Eu e a Katherine numa festa'),
     (NULL, '/assets/img/familia/eu-e-o-george.webp', 'Eu e o George'),
-    (NULL, '/assets/img/familia/george-em-casa.webp', 'Eu e o George em casa');
+    (NULL, '/assets/img/familia/george-em-casa.webp', 'Eu e o George em casa'),
+    (5, '/assets/img/viagens/gibraltar/portao-da-cidade.webp', 'Portão antigo com a cabine vermelha, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/muralhas.webp', 'Muralhas ao pé do Rochedo, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/vista-do-porto.webp', 'Vista do porto e da cidade, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/navios-na-baia.webp', 'Navios na baía, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/subida-do-rochedo.webp', 'Subida do Rochedo, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/macaco-na-grade.webp', 'Macaco na grade, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/encontro-com-os-macacos.webp', 'Encontro com os macacos, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/mirante-com-binoculo.webp', 'Mirante com binóculo, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/o-rochedo.webp', 'O Rochedo visto de cima, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/macaco-no-canhao.webp', 'Macaco no canhão, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/eu-o-canhao-e-o-macaco.webp', 'Eu, o canhão e o macaco, Gibraltar, 2024'),
+    (5, '/assets/img/viagens/gibraltar/pose-de-forca.webp', 'Pose de força no Rochedo, Gibraltar, 2024');
 
 SELECT
     (SELECT COUNT(*) FROM tipo_viagem) AS tipos,
