@@ -136,7 +136,26 @@ INSERT INTO foto (fk_destino, caminho, legenda) VALUES
     (5, '/assets/img/viagens/gibraltar/o-rochedo.webp', 'O Rochedo visto de cima, Gibraltar, 2024'),
     (5, '/assets/img/viagens/gibraltar/macaco-no-canhao.webp', 'Macaco no canhão, Gibraltar, 2024'),
     (5, '/assets/img/viagens/gibraltar/eu-o-canhao-e-o-macaco.webp', 'Eu, o canhão e o macaco, Gibraltar, 2024'),
-    (5, '/assets/img/viagens/gibraltar/pose-de-forca.webp', 'Pose de força no Rochedo, Gibraltar, 2024');
+    (5, '/assets/img/viagens/gibraltar/pose-de-forca.webp', 'Pose de força no Rochedo, Gibraltar, 2024'),
+    (4, '/assets/img/viagens/portugal/rua-augusta.webp', 'Rua Augusta, Lisboa, 2024'),
+    (4, '/assets/img/viagens/portugal/praca-do-comercio.webp', 'Praça do Comércio, Lisboa, 2024'),
+    (4, '/assets/img/viagens/portugal/parque-eduardo-vii.webp', 'Parque Eduardo VII, Lisboa, 2024'),
+    (4, '/assets/img/viagens/portugal/pavilhao-carlos-lopes.webp', 'Pavilhão Carlos Lopes, Lisboa, 2024'),
+    (4, '/assets/img/viagens/portugal/torre-de-belem.webp', 'Com a família na Torre de Belém, Lisboa, 2024'),
+    (4, '/assets/img/viagens/portugal/marina-nublada.webp', 'Marina num dia nublado, Lisboa, 2024'),
+    (4, '/assets/img/viagens/portugal/caracois.webp', 'Caracóis, um prato típico português, 2024'),
+    (4, '/assets/img/viagens/portugal/castelo-de-obidos.webp', 'Castelo de Óbidos, 2024'),
+    (4, '/assets/img/viagens/portugal/nas-muralhas.webp', 'Nas muralhas de Óbidos, 2024'),
+    (4, '/assets/img/viagens/portugal/ruas-de-obidos.webp', 'Ruas de pedra de Óbidos, 2024'),
+    (4, '/assets/img/viagens/portugal/feira-medieval.webp', 'Feira medieval de Óbidos, 2024'),
+    (4, '/assets/img/viagens/portugal/mirante-da-nazare.webp', 'Mirante do Sítio, Nazaré, 2024'),
+    (4, '/assets/img/viagens/portugal/familia-no-mirante.webp', 'Com a família no mirante, Nazaré, 2024'),
+    (4, '/assets/img/viagens/portugal/mar-da-nazare.webp', 'O mar da Nazaré, 2024'),
+    (4, '/assets/img/viagens/portugal/forte-da-nazare.webp', 'Forte de São Miguel Arcanjo, Nazaré, 2024'),
+    (4, '/assets/img/viagens/portugal/estatua-do-surfista.webp', 'Selfie com a estátua do surfista, Nazaré, 2024'),
+    (4, '/assets/img/viagens/portugal/praia-com-falesias.webp', 'Praia com falésias, Algarve, 2024'),
+    (4, '/assets/img/viagens/portugal/familia-na-marina.webp', 'Com a família na marina, Algarve, 2024'),
+    (4, '/assets/img/viagens/portugal/peixe-grelhado.webp', 'Peixe grelhado com pão, Algarve, 2024');
 
 SELECT
     (SELECT COUNT(*) FROM tipo_viagem) AS tipos,
