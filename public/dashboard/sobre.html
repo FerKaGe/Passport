@@ -75,6 +75,17 @@
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-atacama.png" alt="Cartão-postal do jogo: Atacama, Chile" />
                     </div>
+                    <div class="carrossel" aria-label="Fotos do Atacama">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel" src="" alt="" />
+                            <figcaption id="fig_legenda">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(-1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
+                    </div>
                 </article>
                 <article id="viagem-2" class="viagem-vida">
                     <header class="viagem-vida-topo">
