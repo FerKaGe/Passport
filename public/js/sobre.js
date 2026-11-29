@@ -1,5 +1,6 @@
 var ID_ATACAMA = 1;
 var ID_MENDOZA = 2;
+var ID_PORTUGAL = 4;
 var ID_GIBRALTAR = 5;
 var ID_ORLANDO = 7;
 var carrosseis = [];
@@ -10,6 +11,7 @@ function carregarSobre() {
     carregarMapaDeCarimbos();
     carregarFotos(ID_ATACAMA);
     carregarFotos(ID_MENDOZA);
+    carregarFotos(ID_PORTUGAL);
     carregarFotos(ID_GIBRALTAR);
     carregarFotos(ID_ORLANDO);
     carregarFotos("familia");
