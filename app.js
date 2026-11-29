@@ -19,6 +19,7 @@ var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
 var viagensRouter = require("./src/routes/viagens");
 var carimbosRouter = require("./src/routes/carimbos");
+var fotosRouter = require("./src/routes/fotos");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -30,6 +31,7 @@ app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
 app.use("/viagens", viagensRouter);
 app.use("/carimbos", carimbosRouter);
+app.use("/fotos", fotosRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`
