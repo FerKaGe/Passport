@@ -12,6 +12,18 @@ function listarPorDestino(idDestino) {
     return database.executar(instrucaoSql, [idDestino]);
 }
 
+function listarFamilia() {
+    var instrucaoSql = `
+        SELECT id, caminho, legenda
+        FROM foto
+        WHERE fk_destino IS NULL
+        ORDER BY id;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
-    listarPorDestino
+    listarPorDestino,
+    listarFamilia
 };
