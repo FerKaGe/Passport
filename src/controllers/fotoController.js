@@ -17,6 +17,18 @@ function listarPorDestino(req, res) {
     }
 }
 
+function listarFamilia(req, res) {
+    fotoModel.listarFamilia()
+        .then(function (resultado) {
+            res.json(resultado);
+        })
+        .catch(function (erro) {
+            console.log("\nHouve um erro ao listar as fotos da família! Erro: ", erro.sqlMessage);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
 module.exports = {
-    listarPorDestino
+    listarPorDestino,
+    listarFamilia
 };
