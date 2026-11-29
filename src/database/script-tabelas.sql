@@ -56,7 +56,7 @@ CREATE TABLE carimbo (
 
 CREATE TABLE foto (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    fk_destino INT NOT NULL,
+    fk_destino INT,
     caminho VARCHAR(120) NOT NULL,
     legenda VARCHAR(80),
     FOREIGN KEY (fk_destino) REFERENCES destino(id)
@@ -117,7 +117,14 @@ INSERT INTO foto (fk_destino, caminho, legenda) VALUES
     (2, '/assets/img/viagens/argentina/estrada-dos-andes.webp', 'Na estrada para os Andes, Mendoza, 2024'),
     (2, '/assets/img/viagens/argentina/estacao-polvaredas.webp', 'Estação Polvaredas, Mendoza, 2024'),
     (2, '/assets/img/viagens/argentina/vagao-antigo.webp', 'Subindo num vagão antigo, Mendoza, 2024'),
-    (2, '/assets/img/viagens/argentina/noite-no-restaurante.webp', 'Noite num restaurante, Mendoza, 2024');
+    (2, '/assets/img/viagens/argentina/noite-no-restaurante.webp', 'Noite num restaurante, Mendoza, 2024'),
+    (7, '/assets/img/viagens/orlando/castelo-da-disney.webp', 'Eu e a Katherine no castelo da Disney, Orlando, 2026'),
+    (7, '/assets/img/viagens/orlando/pavilhao-do-japao.webp', 'Eu e a Katherine no pavilhão do Japão, EPCOT, 2026'),
+    (7, '/assets/img/viagens/orlando/passeio-no-parque.webp', 'Eu e a Katherine num passeio no parque, Orlando, 2026'),
+    (NULL, '/assets/img/familia/eu-e-a-katherine.webp', 'Eu e a Katherine'),
+    (NULL, '/assets/img/familia/katherine-na-festa.webp', 'Eu e a Katherine numa festa'),
+    (NULL, '/assets/img/familia/eu-e-o-george.webp', 'Eu e o George'),
+    (NULL, '/assets/img/familia/george-em-casa.webp', 'Eu e o George em casa');
 
 SELECT
     (SELECT COUNT(*) FROM tipo_viagem) AS tipos,
