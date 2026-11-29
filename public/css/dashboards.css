@@ -222,6 +222,32 @@ input:focus-visible,
   white-space: nowrap;
 }
 
+.legenda {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 24px;
+  margin: 20px 0 0;
+}
+
+.legenda dt {
+  font-family: var(--fonte-titulo);
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--cor-destaque);
+}
+
+.legenda dd {
+  margin: 4px 0 0;
+  font-size: 0.85em;
+  color: var(--cor-texto-apagado);
+}
+
+.nota-legenda {
+  margin: 16px 0 0;
+  font-size: 0.8em;
+  color: var(--cor-texto-apagado);
+}
+
 .calculadora {
   display: flex;
   flex-wrap: wrap;
