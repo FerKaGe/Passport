@@ -1,12 +1,14 @@
 var ID_ATACAMA = 1;
-var fotos = [];
-var fotoAtual = 0;
+var ID_MENDOZA = 2;
+var carrosseis = [];
 var temporizadorCarrossel;
 
 function carregarSobre() {
     carregarNumeros();
     carregarMapaDeCarimbos();
     carregarFotos(ID_ATACAMA);
+    carregarFotos(ID_MENDOZA);
+    iniciarTemporizador();
 }
 
 function carregarNumeros() {
@@ -98,52 +100,72 @@ function carregarFotos(idDestino) {
             return resposta.json();
         })
         .then(function (lista) {
-            fotos = lista;
-
-            if (fotos.length == 0) {
-                fig_legenda.innerHTML = "Nenhuma foto cadastrada ainda.";
+            if (lista.length == 0) {
+                document.getElementById("fig_legenda_" + idDestino).innerHTML = "Nenhuma foto cadastrada ainda.";
                 return;
             }
 
-            fotoAtual = 0;
-            mostrarFoto();
-            iniciarTemporizador();
+            var carrossel = {
+                idDestino: idDestino,
+                fotos: lista,
+                atual: 0
+            };
+            carrosseis.push(carrossel);
+            mostrarFoto(carrossel);
         })
         .catch(function (erro) {
             console.log("Erro ao buscar as fotos: ", erro);
-            fig_legenda.innerHTML = "Não foi possível carregar as fotos.";
+            document.getElementById("fig_legenda_" + idDestino).innerHTML = "Não foi possível carregar as fotos.";
         });
 }
 
-function mostrarFoto() {
-    var foto = fotos[fotoAtual];
-
-    img_carrossel.src = foto.caminho;
-    img_carrossel.alt = foto.legenda;
-    fig_legenda.innerHTML = foto.legenda;
-    span_contador.innerHTML = (fotoAtual + 1) + " / " + fotos.length;
+function buscarCarrossel(idDestino) {
+    for (var i = 0; i < carrosseis.length; i++) {
+        if (carrosseis[i].idDestino == idDestino) {
+            return carrosseis[i];
+        }
+    }
+    return null;
 }
 
-function mudarFoto(passo) {
-    if (fotos.length == 0) {
+function mostrarFoto(carrossel) {
+    var foto = carrossel.fotos[carrossel.atual];
+    var id = carrossel.idDestino;
+
+    document.getElementById("img_carrossel_" + id).src = foto.caminho;
+    document.getElementById("img_carrossel_" + id).alt = foto.legenda;
+    document.getElementById("fig_legenda_" + id).innerHTML = foto.legenda;
+    document.getElementById("span_contador_" + id).innerHTML = (carrossel.atual + 1) + " / " + carrossel.fotos.length;
+}
+
+function passarFoto(carrossel, passo) {
+    carrossel.atual = carrossel.atual + passo;
+
+    if (carrossel.atual >= carrossel.fotos.length) {
+        carrossel.atual = 0;
+    } else if (carrossel.atual < 0) {
+        carrossel.atual = carrossel.fotos.length - 1;
+    }
+
+    mostrarFoto(carrossel);
+}
+
+function mudarFoto(idDestino, passo) {
+    var carrossel = buscarCarrossel(idDestino);
+
+    if (carrossel == null) {
         return;
     }
 
-    fotoAtual = fotoAtual + passo;
-
-    if (fotoAtual >= fotos.length) {
-        fotoAtual = 0;
-    } else if (fotoAtual < 0) {
-        fotoAtual = fotos.length - 1;
-    }
-
-    mostrarFoto();
+    passarFoto(carrossel, passo);
     iniciarTemporizador();
 }
 
 function iniciarTemporizador() {
     clearInterval(temporizadorCarrossel);
     temporizadorCarrossel = setInterval(function () {
-        mudarFoto(1);
+        for (var i = 0; i < carrosseis.length; i++) {
+            passarFoto(carrosseis[i], 1);
+        }
     }, 5000);
 }
