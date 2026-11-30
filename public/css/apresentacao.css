@@ -1351,13 +1351,6 @@ img {
   box-shadow: 5px 5px 0 var(--contorno);
 }
 
-.gosto-preencher {
-  position: absolute;
-  left: 140px;
-  right: 140px;
-  bottom: 80px;
-}
-
 .demo {
   background: var(--contorno);
 }
@@ -1415,7 +1408,10 @@ img {
 }
 
 .gosto-frase {
-  position: relative;
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  bottom: 80px;
   font-size: 46px;
   line-height: 1.1;
   color: var(--ouro);
