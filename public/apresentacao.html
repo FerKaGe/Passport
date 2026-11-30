@@ -322,7 +322,7 @@
                 <span class="camada-rotulo">BANCO DE DADOS</span>
                 <h3>MySQL</h3>
                 <p>Numa VM Lubuntu no VirtualBox, só com o banco</p>
-                <code>5 tabelas · script-tabelas.sql</code>
+                <code>6 tabelas · script-tabelas.sql</code>
             </div>
         </div>
         <p class="arq-base surgir">Base: API web-data-viz da SPTech, respeitando a arquitetura legada.</p>
@@ -345,6 +345,17 @@
                     </ul>
                     <p>Aventura, low cost ou exclusiva</p>
                 </div>
+                <div class="tabela associativa surgir">
+                    <span class="tabela-selo">ASSOCIATIVA</span>
+                    <h3>custo</h3>
+                    <ul>
+                        <li>fk_destino → destino</li>
+                        <li>fk_tipo_viagem → tipo_viagem</li>
+                        <li>valor_voo</li>
+                        <li>valor_diaria</li>
+                    </ul>
+                    <p>Liga destino e tipo de viagem</p>
+                </div>
                 <div class="tabela surgir">
                     <h3>destino</h3>
                     <ul>
@@ -355,6 +366,16 @@
                         <li>cor_fundo, cor_botao, fonte</li>
                     </ul>
                     <p>Os 7 lugares e a skin de cada um</p>
+                </div>
+                <div class="tabela associativa surgir">
+                    <span class="tabela-selo">ASSOCIATIVA</span>
+                    <h3>carimbo</h3>
+                    <ul>
+                        <li>fk_usuario → usuario</li>
+                        <li>fk_destino → destino</li>
+                        <li>pontuacao</li>
+                    </ul>
+                    <p>Liga usuário e destino</p>
                 </div>
                 <div class="tabela surgir">
                     <h3>usuario</h3>
@@ -367,25 +388,17 @@
                     <p>Quem se cadastra no site</p>
                 </div>
                 <div class="tabela surgir">
-                    <h3>custo</h3>
+                    <h3>foto</h3>
                     <ul>
+                        <li>id</li>
                         <li>fk_destino → destino</li>
-                        <li>fk_tipo_viagem → tipo_viagem</li>
-                        <li>valor_voo</li>
-                        <li>valor_diaria</li>
+                        <li>caminho</li>
+                        <li>legenda</li>
                     </ul>
-                    <p>Preço por destino e tipo</p>
-                </div>
-                <div class="tabela surgir">
-                    <h3>carimbo</h3>
-                    <ul>
-                        <li>fk_usuario → usuario</li>
-                        <li>fk_destino → destino</li>
-                        <li>pontuacao</li>
-                    </ul>
-                    <p>Fases vencidas no jogo</p>
+                    <p>Fotos do Sobre mim (sem destino = família)</p>
                 </div>
             </div>
+            <p class="tabelas-legenda surgir"><span class="tabela-selo">ASSOCIATIVA</span> liga duas tabelas num relacionamento N:N: um usuário tem vários carimbos e um destino carimba vários usuários.</p>
             <div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
         </div>
     </section>

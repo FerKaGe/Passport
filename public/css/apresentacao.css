@@ -971,9 +971,9 @@ img {
 
 .tabelas {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 28px;
-  margin-top: 60px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+  margin-top: 64px;
   align-items: start;
 }
 
@@ -981,6 +981,52 @@ img {
   background: #FFFDF6;
   border: 5px solid var(--contorno);
   box-shadow: 8px 8px 0 var(--contorno);
+}
+
+.tabela {
+  position: relative;
+}
+
+.tabela.associativa {
+  border-color: var(--vermelho);
+  box-shadow: 8px 8px 0 var(--vermelho);
+  transform: translateY(40px);
+}
+
+.slide.visible .tabela.associativa.surgir {
+  transform: translateY(40px);
+}
+
+.tabela.associativa h3 {
+  background: var(--vermelho);
+  color: var(--papel);
+}
+
+.tabela-selo {
+  display: inline-block;
+  padding: 6px 10px;
+  background: var(--ouro);
+  border: 3px solid var(--contorno);
+  color: var(--contorno);
+  font-family: var(--fonte-titulo);
+  font-size: 13px;
+}
+
+.tabela .tabela-selo {
+  position: absolute;
+  top: -22px;
+  right: 10px;
+}
+
+.tabelas-legenda {
+  margin-top: 70px;
+  font-size: 34px;
+  color: var(--tinta-suave);
+}
+
+.tabelas-legenda .tabela-selo {
+  margin-right: 12px;
+  vertical-align: middle;
 }
 
 .tabela h3 {
@@ -998,7 +1044,7 @@ img {
 }
 
 .tabela li {
-  font-size: 32px;
+  font-size: 28px;
   line-height: 1.05;
   padding: 6px 0;
   border-bottom: 2px dotted var(--papel-sombra);
@@ -1006,7 +1052,7 @@ img {
 
 .tabela p {
   padding: 14px 18px 20px;
-  font-size: 32px;
+  font-size: 28px;
   line-height: 1;
   color: var(--vermelho);
 }
