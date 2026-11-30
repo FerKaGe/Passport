@@ -112,22 +112,82 @@ function carregarFotos(idDestino) {
         })
         .then(function (lista) {
             if (lista.length == 0) {
-                document.getElementById("fig_legenda_" + idDestino).innerHTML = "Nenhuma foto cadastrada ainda.";
+                mostrarAviso(idDestino, "Nenhuma foto cadastrada ainda.");
                 return;
             }
 
-            var carrossel = {
-                idDestino: idDestino,
-                fotos: lista,
-                atual: 0
-            };
-            carrosseis.push(carrossel);
-            mostrarFoto(carrossel);
+            medirFotos(idDestino, lista);
         })
         .catch(function (erro) {
             console.log("Erro ao buscar as fotos: ", erro);
-            document.getElementById("fig_legenda_" + idDestino).innerHTML = "Não foi possível carregar as fotos.";
+            mostrarAviso(idDestino, "Não foi possível carregar as fotos.");
         });
+}
+
+function mostrarAviso(idDestino, texto) {
+    document.getElementById("div_fotos_" + idDestino).innerHTML = `
+        <figure class="carrossel-quadro">
+            <figcaption>${texto}</figcaption>
+        </figure>
+    `;
+}
+
+function medirFotos(idDestino, lista) {
+    var medidas = 0;
+
+    for (var i = 0; i < lista.length; i++) {
+        medirFoto(lista[i], function () {
+            medidas++;
+            if (medidas == lista.length) {
+                criarCarrossel(idDestino, lista);
+            }
+        });
+    }
+}
+
+function medirFoto(foto, aoTerminar) {
+    var imagem = new Image();
+
+    imagem.onload = function () {
+        foto.vertical = imagem.naturalHeight > imagem.naturalWidth;
+        aoTerminar();
+    };
+    imagem.onerror = function () {
+        foto.vertical = false;
+        aoTerminar();
+    };
+
+    imagem.src = foto.caminho;
+}
+
+function montarGrupos(fotos) {
+    var grupos = [];
+    var grupoDeVerticais = [];
+
+    for (var i = 0; i < fotos.length; i++) {
+        if (fotos[i].vertical) {
+            if (grupoDeVerticais.length == 0 || grupoDeVerticais.length == 3) {
+                grupoDeVerticais = [];
+                grupos.push(grupoDeVerticais);
+            }
+            grupoDeVerticais.push(fotos[i]);
+        } else {
+            grupos.push([fotos[i]]);
+        }
+    }
+
+    return grupos;
+}
+
+function criarCarrossel(idDestino, lista) {
+    var carrossel = {
+        idDestino: idDestino,
+        total: lista.length,
+        grupos: montarGrupos(lista),
+        atual: 0
+    };
+    carrosseis.push(carrossel);
+    mostrarFoto(carrossel);
 }
 
 function buscarCarrossel(idDestino) {
@@ -140,22 +200,41 @@ function buscarCarrossel(idDestino) {
 }
 
 function mostrarFoto(carrossel) {
-    var foto = carrossel.fotos[carrossel.atual];
+    var grupo = carrossel.grupos[carrossel.atual];
     var id = carrossel.idDestino;
+    var html = "";
 
-    document.getElementById("img_carrossel_" + id).src = foto.caminho;
-    document.getElementById("img_carrossel_" + id).alt = foto.legenda;
-    document.getElementById("fig_legenda_" + id).innerHTML = foto.legenda;
-    document.getElementById("span_contador_" + id).innerHTML = (carrossel.atual + 1) + " / " + carrossel.fotos.length;
+    for (var i = 0; i < grupo.length; i++) {
+        html += `
+            <figure class="carrossel-quadro">
+                <img src="${grupo[i].caminho}" alt="${grupo[i].legenda}" />
+                <figcaption>${grupo[i].legenda}</figcaption>
+            </figure>
+        `;
+    }
+
+    var primeira = 1;
+    for (var j = 0; j < carrossel.atual; j++) {
+        primeira = primeira + carrossel.grupos[j].length;
+    }
+    var ultima = primeira + grupo.length - 1;
+
+    var contador = primeira;
+    if (ultima > primeira) {
+        contador = primeira + "-" + ultima;
+    }
+
+    document.getElementById("div_fotos_" + id).innerHTML = html;
+    document.getElementById("span_contador_" + id).innerHTML = contador + " / " + carrossel.total;
 }
 
 function passarFoto(carrossel, passo) {
     carrossel.atual = carrossel.atual + passo;
 
-    if (carrossel.atual >= carrossel.fotos.length) {
+    if (carrossel.atual >= carrossel.grupos.length) {
         carrossel.atual = 0;
     } else if (carrossel.atual < 0) {
-        carrossel.atual = carrossel.fotos.length - 1;
+        carrossel.atual = carrossel.grupos.length - 1;
     }
 
     mostrarFoto(carrossel);
