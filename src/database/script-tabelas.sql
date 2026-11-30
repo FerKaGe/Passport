@@ -205,6 +205,18 @@ INSERT INTO foto (fk_destino, caminho, legenda) VALUES
     (6, '/assets/img/viagens/mocambique/foto-com-os-alunos.webp', 'Foto com os alunos, Maputo, 2024'),
     (6, '/assets/img/viagens/mocambique/selfie-com-colegas.webp', 'Selfie com os colegas, Maputo, 2024');
 
+INSERT INTO foto (fk_destino, caminho, legenda) VALUES
+    (NULL, '/assets/img/viagens/chile/jantar-com-os-primos.webp', 'Jantar com os primos, Atacama, 2017'),
+    (NULL, '/assets/img/viagens/chile/pedal-com-os-primos.webp', 'Pedal com os primos, Atacama, 2017'),
+    (NULL, '/assets/img/viagens/argentina/selfie-na-montanha.webp', 'Eu e a Katherine na montanha, Mendoza, 2024'),
+    (NULL, '/assets/img/viagens/espanha/casamento-da-prima.webp', 'Casamento da minha prima, Utrera, 2024'),
+    (NULL, '/assets/img/viagens/espanha/familia-no-casamento.webp', 'A família reunida no casamento, Utrera, 2024'),
+    (NULL, '/assets/img/viagens/portugal/familia-no-mirante.webp', 'Com a família no mirante, Nazaré, 2024'),
+    (NULL, '/assets/img/viagens/portugal/familia-na-marina.webp', 'Com a família na marina, Algarve, 2024'),
+    (NULL, '/assets/img/viagens/orlando/castelo-da-disney.webp', 'Eu e a Katherine no castelo da Disney, Orlando, 2026'),
+    (NULL, '/assets/img/viagens/orlando/pavilhao-do-japao.webp', 'Eu e a Katherine no pavilhão do Japão, EPCOT, 2026'),
+    (NULL, '/assets/img/viagens/orlando/passeio-no-parque.webp', 'Eu e a Katherine num passeio no parque, Orlando, 2026');
+
 SELECT
     (SELECT COUNT(*) FROM tipo_viagem) AS tipos,
     (SELECT COUNT(*) FROM destino)     AS destinos,
