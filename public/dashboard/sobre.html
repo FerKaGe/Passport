@@ -35,22 +35,6 @@
             </div>
         </section>
 
-        <section class="painel" aria-labelledby="h2_familia">
-            <h2 id="h2_familia">Minha família</h2>
-            <div class="carrossel" aria-label="Fotos de família">
-                <div id="div_fotos_familia" class="carrossel-faixa">
-                    <figure class="carrossel-quadro">
-                        <figcaption>Carregando as fotos...</figcaption>
-                    </figure>
-                </div>
-                <div class="carrossel-controles">
-                    <button class="carrossel-seta" onclick="mudarFoto('familia', -1)" aria-label="Foto anterior">&lt;</button>
-                    <span id="span_contador_familia" class="carrossel-contador"></span>
-                    <button class="carrossel-seta" onclick="mudarFoto('familia', 1)" aria-label="Próxima foto">&gt;</button>
-                </div>
-            </div>
-        </section>
-
         <section class="numeros" aria-label="As viagens em números">
             <article class="kpi">
                 <small>Países visitados</small>
@@ -323,6 +307,49 @@
                     </p>
                 </li>
             </ul>
+        </section>
+
+        <section class="painel" aria-labelledby="h2_familia">
+            <h2 id="h2_familia">Quem viaja comigo</h2>
+
+            <div class="tripulacao">
+                <article class="cracha">
+                    <img class="cracha-foto" src="../assets/img/familia/eu-e-a-katherine.webp" alt="Eu e a Katherine" />
+                    <div>
+                        <small>Copilota</small>
+                        <h3>Katherine</h3>
+                        <p>Me apoia, me cobra e me empurra para cada oportunidade. Foi ela quem me convenceu a ir para Orlando.</p>
+                        <small>Carimbos juntos</small>
+                        <div class="cracha-carimbos">
+                            <img src="../jogo/img/bandeiras/mendoza.png" alt="Mendoza, Argentina" title="Mendoza, Argentina" />
+                            <img src="../jogo/img/bandeiras/orlando.png" alt="Orlando, Estados Unidos" title="Orlando, Estados Unidos" />
+                        </div>
+                    </div>
+                </article>
+                <article class="cracha">
+                    <img class="cracha-foto" src="../assets/img/familia/eu-e-o-george.webp" alt="Eu e o George" />
+                    <div>
+                        <small>Mascote de 4 patas</small>
+                        <h3>George</h3>
+                        <p>O corgi da casa já viajou de avião comigo e foi a inspiração para o viajante do Jogo do Passaporte.</p>
+                        <img class="cracha-corgi" src="../jogo/img/personagem/correndo.gif" alt="O corgi viajante do jogo" />
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="album-titulo">Álbum da família</h3>
+            <div class="carrossel" aria-label="Fotos de família">
+                <div id="div_fotos_familia" class="carrossel-faixa">
+                    <figure class="carrossel-quadro">
+                        <figcaption>Carregando as fotos...</figcaption>
+                    </figure>
+                </div>
+                <div class="carrossel-controles">
+                    <button class="carrossel-seta" onclick="mudarFoto('familia', -1)" aria-label="Fotos anteriores">&lt;</button>
+                    <span id="span_contador_familia" class="carrossel-contador"></span>
+                    <button class="carrossel-seta" onclick="mudarFoto('familia', 1)" aria-label="Próximas fotos">&gt;</button>
+                </div>
+            </div>
         </section>
 
         <section class="painel" aria-label="Chamada para ação">
