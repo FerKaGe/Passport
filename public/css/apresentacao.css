@@ -1414,6 +1414,13 @@ img {
   box-shadow: 16px 16px 0 var(--contorno);
 }
 
+.gosto-frase {
+  position: relative;
+  font-size: 46px;
+  line-height: 1.1;
+  color: var(--ouro);
+}
+
 .desafio {
   position: absolute;
   left: 140px;
