@@ -446,7 +446,9 @@
                     <p>Fotos do Sobre mim (sem destino = família)</p>
                 </div>
             </div>
-            <p class="tabelas-legenda surgir"><span class="tabela-selo">ASSOCIATIVA</span> liga duas tabelas num relacionamento N:N: um usuário tem vários carimbos e um destino carimba vários usuários.</p>
+            <pre class="tabelas-sql surgir"><code>SELECT d.pais, c.valor_voo, c.valor_diaria FROM custo AS c
+  JOIN destino AS d ON c.fk_destino = d.id WHERE c.fk_tipo_viagem = 2;</code></pre>
+            <p class="tabelas-legenda surgir"><span class="tabela-selo">ASSOCIATIVA</span> liga duas tabelas num relacionamento N:N.</p>
             <div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
         </div>
     </section>
