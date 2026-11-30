@@ -1029,8 +1029,9 @@ img {
 .tabelas {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
+  position: relative;
   gap: 22px;
-  margin-top: 40px;
+  margin-top: 118px;
   align-items: start;
 }
 
@@ -1045,13 +1046,9 @@ img {
 }
 
 .tabela.associativa {
+  margin-top: 34px;
   border-color: var(--vermelho);
   box-shadow: 8px 8px 0 var(--vermelho);
-  transform: translateY(40px);
-}
-
-.slide.visible .tabela.associativa.surgir {
-  transform: translateY(40px);
 }
 
 .tabela.associativa h3 {
@@ -1071,12 +1068,47 @@ img {
 
 .tabela .tabela-selo {
   position: absolute;
-  top: -22px;
+  bottom: -20px;
   right: 10px;
 }
 
-.tabelas-sql {
+.banco-titulo {
   margin-top: 30px;
+}
+
+.setas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.setas path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 4;
+  stroke-linejoin: miter;
+}
+
+.setas path.seta-associativa {
+  stroke: var(--vermelho);
+}
+
+.setas .ponta {
+  fill: var(--tinta);
+  stroke: none;
+}
+
+.setas .ponta-associativa {
+  fill: var(--vermelho);
+  stroke: none;
+}
+
+.tabelas-sql {
+  margin-top: 40px;
   padding: 12px 20px;
   background: var(--tinta);
   color: var(--papel);
@@ -1113,9 +1145,9 @@ img {
 }
 
 .tabela li {
-  font-size: 28px;
+  font-size: 27px;
   line-height: 1.05;
-  padding: 6px 0;
+  padding: 5px 0;
   border-bottom: 2px dotted var(--papel-sombra);
 }
 

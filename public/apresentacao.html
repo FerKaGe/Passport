@@ -383,9 +383,10 @@
                 <span>PASSPORT · BANCO DE DADOS</span>
                 <span>PÁG. <span class="numero-pagina"></span></span>
             </div>
-            <h2 class="titulo">O <span>banco</span> por dentro</h2>
+            <h2 class="titulo banco-titulo">O <span>banco</span> por dentro</h2>
             <div class="tabelas">
-                <div class="tabela surgir">
+                <svg class="setas" aria-hidden="true" data-ligacoes="custo>tipo_viagem:0:-40:40 custo>destino:0:40:-60 carimbo>destino:0:-40:60 carimbo>usuario:0:40:-40 usuario>tipo_viagem:1:-15:-15 usuario>destino:2:15:-20 foto>destino:3:0:20"></svg>
+                <div class="tabela surgir" data-tabela="tipo_viagem">
                     <h3>tipo_viagem</h3>
                     <ul>
                         <li>id</li>
@@ -394,7 +395,7 @@
                     </ul>
                     <p>Aventura, low cost ou exclusiva</p>
                 </div>
-                <div class="tabela associativa surgir">
+                <div class="tabela associativa surgir" data-tabela="custo">
                     <span class="tabela-selo">ASSOCIATIVA</span>
                     <h3>custo</h3>
                     <ul>
@@ -405,7 +406,7 @@
                     </ul>
                     <p>Liga destino e tipo de viagem</p>
                 </div>
-                <div class="tabela surgir">
+                <div class="tabela surgir" data-tabela="destino">
                     <h3>destino</h3>
                     <ul>
                         <li>id</li>
@@ -416,7 +417,7 @@
                     </ul>
                     <p>Os 7 lugares e a skin de cada um</p>
                 </div>
-                <div class="tabela associativa surgir">
+                <div class="tabela associativa surgir" data-tabela="carimbo">
                     <span class="tabela-selo">ASSOCIATIVA</span>
                     <h3>carimbo</h3>
                     <ul>
@@ -426,7 +427,7 @@
                     </ul>
                     <p>Liga usuário e destino</p>
                 </div>
-                <div class="tabela surgir">
+                <div class="tabela surgir" data-tabela="usuario">
                     <h3>usuario</h3>
                     <ul>
                         <li>id</li>
@@ -436,7 +437,7 @@
                     </ul>
                     <p>Quem se cadastra no site</p>
                 </div>
-                <div class="tabela surgir">
+                <div class="tabela surgir" data-tabela="foto">
                     <h3>foto</h3>
                     <ul>
                         <li>id</li>
@@ -449,8 +450,7 @@
             </div>
             <pre class="tabelas-sql surgir"><code>SELECT d.pais, c.valor_voo, c.valor_diaria FROM custo AS c
   JOIN destino AS d ON c.fk_destino = d.id WHERE c.fk_tipo_viagem = 2;</code></pre>
-            <p class="tabelas-legenda surgir"><span class="tabela-selo">ASSOCIATIVA</span> liga duas tabelas num relacionamento N:N.</p>
-            <div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+<div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
         </div>
     </section>
 
