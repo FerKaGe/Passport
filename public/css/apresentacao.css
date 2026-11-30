@@ -753,11 +753,12 @@ img {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 48px;
-  margin-top: 70px;
+  align-items: start;
+  margin-top: 56px;
 }
 
 .valor {
-  padding: 40px 36px;
+  padding: 36px 36px 40px;
   background: var(--papel-escuro);
   border: 5px solid var(--contorno);
   box-shadow: 10px 10px 0 var(--contorno);
@@ -780,7 +781,7 @@ img {
 }
 
 .valor-texto {
-  font-size: 44px;
+  font-size: 42px;
   line-height: 1.08;
   margin-bottom: 30px;
 }
@@ -788,7 +789,7 @@ img {
 .valor-onde {
   padding-top: 24px;
   border-top: 4px dashed var(--papel-sombra);
-  font-size: 38px;
+  font-size: 36px;
   line-height: 1.08;
   color: var(--tinta-suave);
 }
@@ -1413,6 +1414,7 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr 1.35fr;
   gap: 44px;
+  align-items: start;
   margin-top: 56px;
 }
 
@@ -1434,7 +1436,7 @@ img {
 }
 
 .gratidao-bloco p {
-  font-size: 42px;
+  font-size: 38px;
   line-height: 1.08;
 }
 
@@ -1457,7 +1459,7 @@ img {
 
 .gratidao-fotos img {
   width: 50%;
-  height: 300px;
+  height: 280px;
   object-fit: cover;
   border: 4px solid var(--contorno);
   image-rendering: auto;
