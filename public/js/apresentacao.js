@@ -246,7 +246,12 @@ function baixarApresentacao() {
 
     var slidesDaCopia = copia.querySelectorAll(".slide");
     for (var i = 0; i < slidesDaCopia.length; i++) {
-        slidesDaCopia[i].classList.remove("active", "visible");
+        slidesDaCopia[i].classList.remove("active", "visible", "com-passo");
+    }
+
+    var marcados = copia.querySelectorAll(".no-ar, .em-foco");
+    for (var i = 0; i < marcados.length; i++) {
+        marcados[i].classList.remove("no-ar", "em-foco");
     }
 
     copia.querySelector("body").classList.remove("modo-edicao");
