@@ -914,6 +914,47 @@ img {
   align-items: center;
 }
 
+.disciplinas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 48px;
+}
+
+.disciplina {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  background: var(--papel-escuro);
+  border: 5px solid var(--contorno);
+  box-shadow: 8px 8px 0 var(--contorno);
+}
+
+.disciplina h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 17px;
+  font-weight: normal;
+  line-height: 1.45;
+  color: var(--vermelho);
+  margin-bottom: 14px;
+}
+
+.disciplina p {
+  flex: 1;
+  font-size: 32px;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.disciplina-onde {
+  align-self: flex-start;
+  padding: 6px 10px;
+  background: var(--tinta);
+  color: var(--ouro);
+  font-family: var(--fonte-titulo);
+  font-size: 12px;
+}
+
 .camada {
   height: 560px;
   padding: 40px 36px;
