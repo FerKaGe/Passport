@@ -715,8 +715,14 @@ img {
   margin-bottom: 34px;
 }
 
+.porque-frase {
+  font-size: 48px;
+  line-height: 1.12;
+  margin-bottom: 40px;
+}
+
 .porque-grande {
-  min-height: 300px;
+  font-size: 56px;
 }
 
 .porque-citacao {
