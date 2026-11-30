@@ -606,8 +606,102 @@ img {
   line-height: 1.05;
 }
 
-.linha-quando {
-  margin-top: 70px;
+.linha-desafios {
+  margin-top: 48px;
+}
+
+.linha-desafios .marco {
+  transition: opacity 0.4s ease, transform 0.4s var(--entrada);
+}
+
+.com-passo .linha-desafios .marco {
+  opacity: 0.35;
+}
+
+.com-passo .linha-desafios .marco.em-foco {
+  opacity: 1;
+  transform: translateY(-10px) scale(1.12);
+}
+
+.linha-desafios .marco.em-foco::after {
+  background: #FF6B5E;
+}
+
+.turbulencias {
+  position: relative;
+  height: 300px;
+  margin-top: 40px;
+}
+
+.turbulencias-intro {
+  font-family: var(--fonte-titulo);
+  font-size: 34px;
+  line-height: 300px;
+  text-align: center;
+  color: var(--tinta-suave);
+}
+
+.turbulencias-intro span {
+  color: var(--vermelho);
+}
+
+.com-passo .turbulencias-intro {
+  visibility: hidden;
+}
+
+.turbulencia {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 44px;
+  align-items: center;
+  padding: 18px 40px 18px 18px;
+  background: var(--tinta);
+  color: var(--papel);
+  border: 6px solid var(--contorno);
+  box-shadow: 12px 12px 0 #FF6B5E;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.4s ease, transform 0.5s var(--entrada);
+  pointer-events: none;
+}
+
+.turbulencia.no-ar {
+  opacity: 1;
+  transform: none;
+}
+
+.turbulencia img {
+  width: 400px;
+  height: 252px;
+  object-fit: cover;
+  border: 4px solid var(--contorno);
+  image-rendering: auto;
+}
+
+.turbulencia-rotulo {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #FF6B5E;
+  color: var(--contorno);
+  font-family: var(--fonte-titulo);
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.turbulencia h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.35;
+  color: var(--ouro);
+  margin-bottom: 14px;
+}
+
+.turbulencia p {
+  font-size: 42px;
+  line-height: 1.05;
 }
 
 .porque {
