@@ -30,10 +30,10 @@
     <section class="slide noite">
         <div class="ola">
             <p class="ola-chamada surgir">Embarque autorizado</p>
-            <h2 class="ola-titulo surgir">Bom dia, banca!</h2>
-            <p class="ola-texto surgir">Professores <span class="preencher em-linha">[ nomes da banca ]</span>, obrigado por estarem aqui.</p>
+            <h2 class="ola-titulo surgir">Boa noite, banca!</h2>
+            <p class="ola-texto surgir">Obrigado por estarem aqui.</p>
             <p class="ola-texto surgir">Eu sou o <strong>Fernando Mateus Santos</strong> e hoje vou mostrar o meu passaporte.</p>
-            <p class="preencher surgir">[ quem eu sou em uma frase: o que faço, de onde venho, o que gosto ]</p>
+            <p class="ola-frase surgir">A história que virou site!</p>
         </div>
         <img class="ola-aviao" src="jogo/img/interface/aviao.png" alt="">
     </section>
@@ -85,7 +85,7 @@
             <ol class="linha linha-desafios">
                 <li class="marco surgir">
                     <div class="marco-bandeiras"><img src="jogo/img/interface/icone-aviao.png" alt=""></div>
-                    <strong><span class="preencher em-linha">[ ano ]</span></strong>
+                    <strong>2007</strong>
                     <p>Avião para Maceió</p>
                 </li>
                 <li class="marco surgir" data-foco="1">
@@ -301,6 +301,54 @@
         </div>
     </section>
 
+    <section class="slide noite-papel">
+        <div class="pagina">
+            <div class="cabeca-pagina">
+                <span>PASSPORT · DISCIPLINAS</span>
+                <span>PÁG. <span class="numero-pagina"></span></span>
+            </div>
+            <h2 class="titulo">Uma <span>disciplina</span> em cada parte</h2>
+            <div class="disciplinas">
+                <div class="disciplina surgir">
+                    <h3>Tecnologia da Informação</h3>
+                    <p>Documento do projeto no padrão ABNT, Trello do T01 ao T33 e Git com uma branch por tarefa e PRs.</p>
+                    <span class="disciplina-onde">documentação</span>
+                </div>
+                <div class="disciplina surgir">
+                    <h3>Banco de Dados</h3>
+                    <p>Modelo lógico com 6 tabelas, 2 associativas e comandos SQL com JOIN.</p>
+                    <span class="disciplina-onde">slide 11</span>
+                </div>
+                <div class="disciplina surgir">
+                    <h3>Algoritmos</h3>
+                    <p>Variáveis, funções, condicionais, laços e vetores no JavaScript do site.</p>
+                    <span class="disciplina-onde">slide 12</span>
+                </div>
+                <div class="disciplina surgir">
+                    <h3>Arq. Computadores e Matemática</h3>
+                    <p>A conta da viagem e a conversão de moeda.</p>
+                    <span class="disciplina-onde">slide 13</span>
+                </div>
+                <div class="disciplina surgir">
+                    <h3>Sistemas Operacionais</h3>
+                    <p>VM Lubuntu no VirtualBox, só com o MySQL.</p>
+                    <span class="disciplina-onde">slide 10</span>
+                </div>
+                <div class="disciplina surgir">
+                    <h3>Pesquisa e Inovação</h3>
+                    <p>O contexto das viagens, o planejamento e o dashboard com os indicadores.</p>
+                    <span class="disciplina-onde">demonstração</span>
+                </div>
+                <div class="disciplina surgir">
+                    <h3>Socioemocional</h3>
+                    <p>Linha da vida, valores, dificuldade, superação e gratidão.</p>
+                    <span class="disciplina-onde">slides 3 a 6 e 17 a 19</span>
+                </div>
+            </div>
+            <div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+        </div>
+    </section>
+
     <section class="slide noite">
         <h2 class="titulo arq-titulo">Do clique ao <span>banco</span></h2>
         <div class="arquitetura">
@@ -322,6 +370,7 @@
                 <span class="camada-rotulo">BANCO DE DADOS</span>
                 <h3>MySQL</h3>
                 <p>Numa VM Lubuntu no VirtualBox, só com o banco</p>
+                <span class="camada-rotulo camada-so">SISTEMAS OPERACIONAIS</span>
                 <code>6 tabelas · script-tabelas.sql</code>
             </div>
         </div>
@@ -398,7 +447,9 @@
                     <p>Fotos do Sobre mim (sem destino = família)</p>
                 </div>
             </div>
-            <p class="tabelas-legenda surgir"><span class="tabela-selo">ASSOCIATIVA</span> liga duas tabelas num relacionamento N:N: um usuário tem vários carimbos e um destino carimba vários usuários.</p>
+            <pre class="tabelas-sql surgir"><code>SELECT d.pais, c.valor_voo, c.valor_diaria FROM custo AS c
+  JOIN destino AS d ON c.fk_destino = d.id WHERE c.fk_tipo_viagem = 2;</code></pre>
+            <p class="tabelas-legenda surgir"><span class="tabela-selo">ASSOCIATIVA</span> liga duas tabelas num relacionamento N:N.</p>
             <div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
         </div>
     </section>
@@ -413,7 +464,7 @@
             <table class="recursos-codigo surgir">
                 <tbody>
                     <tr>
-                        <th>Funções e operações matemáticas</th>
+                        <th>Variáveis, funções e contas</th>
                         <td><code>public/js/custos.js:1</code></td>
                         <td>calcularCustoPorPessoa: voo + diária × dias</td>
                     </tr>
@@ -506,7 +557,7 @@
                     <li class="surgir"><strong>Planejar:</strong> backlog, cartões do Trello e especificação das telas.</li>
                     <li class="surgir"><strong>Entender:</strong> tirar dúvidas e explicar erros do meu código.</li>
                     <li class="surgir"><strong>Revisar:</strong> comparar abordagens e achar falhas antes da entrega.</li>
-                    <li class="surgir"><strong>Criar arte:</strong> ajudar nos sprites em pixel art do jogo.</li>
+                    <li class="surgir"><strong>Gerar sprites:</strong> os sprites em pixel art do jogo.</li>
                     <li class="surgir"><strong>Documentar:</strong> organizar a documentação no padrão ABNT.</li>
                 </ul>
                 <div class="ia-lado">
@@ -516,42 +567,6 @@
             </div>
             <div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
         </div>
-    </section>
-
-    <section class="slide noite">
-        <h2 class="titulo gosto-titulo">O meu <span>jeito</span> no site</h2>
-        <p class="gosto-texto surgir">Pixel art de fliperama, um corgi viajante e uma skin para cada país, com as cores e a fonte do lugar.</p>
-        <div class="skins">
-            <div class="skin surgir" style="--fundo: #2B1A12; --botao: #E76F51; --fonte: 'Jersey 20'; --tam: 50px; --tam-botao: 28px">
-                <p class="skin-pais">Chile</p>
-                <span class="skin-botao">Jersey 20</span>
-            </div>
-            <div class="skin surgir" style="--fundo: #2A0C1B; --botao: #74ACDF; --fonte: 'Jersey 15'; --tam: 50px; --tam-botao: 28px">
-                <p class="skin-pais">Argentina</p>
-                <span class="skin-botao">Jersey 15</span>
-            </div>
-            <div class="skin surgir" style="--fundo: #2A0A0A; --botao: #F1BF00; --fonte: 'Silkscreen'; --tam: 30px; --tam-botao: 19px">
-                <p class="skin-pais">Espanha</p>
-                <span class="skin-botao">Silkscreen</span>
-            </div>
-            <div class="skin surgir" style="--fundo: #0A1F3D; --botao: #6FB1E8; --fonte: 'Jersey 10'; --tam: 50px; --tam-botao: 28px">
-                <p class="skin-pais">Portugal</p>
-                <span class="skin-botao">Jersey 10</span>
-            </div>
-            <div class="skin surgir" style="--fundo: #1C1F26; --botao: #F25C5C; --fonte: 'Handjet'; --tam: 50px; --tam-botao: 28px">
-                <p class="skin-pais">Gibraltar</p>
-                <span class="skin-botao">Handjet</span>
-            </div>
-            <div class="skin surgir" style="--fundo: #06282B; --botao: #1CC5B7; --fonte: 'Pixelify Sans'; --tam: 36px; --tam-botao: 22px">
-                <p class="skin-pais">Moçambique</p>
-                <span class="skin-botao">Pixelify Sans</span>
-            </div>
-            <div class="skin surgir" style="--fundo: #120B3A; --botao: #FF7AB6; --fonte: 'Jersey 25'; --tam: 50px; --tam-botao: 28px">
-                <p class="skin-pais">Estados Unidos</p>
-                <span class="skin-botao">Jersey 25</span>
-            </div>
-        </div>
-        <p class="gosto-frase surgir">O que eu mais gosto é o jogo: cada fase guarda um pedaço de uma viagem de verdade, e cada carimbo pinta o site inteiro com as cores daquele país.</p>
     </section>
 
     <section class="slide demo">
@@ -594,7 +609,7 @@
             <h2 class="titulo">Quem ajudou no <span>código</span></h2>
             <ul class="agradecimentos">
                 <li class="surgir"><strong>Fabricio Lima</strong> o JumpGoat, a base do meu jogo (licença MIT)</li>
-                <li class="surgir"><strong>Igor</strong> <span class="preencher em-linha">[ por quê ]</span></li>
+                <li class="surgir"><strong>Igor</strong> a ajuda com a sidebar</li>
                 <li class="surgir"><strong>web-data-viz</strong> a API que serviu de base</li>
                 <li class="surgir"><strong>Chart.js</strong> os gráficos do dashboard</li>
                 <li class="surgir"><strong>Fontes pixel (licença OFL)</strong> Press Start 2P, VT323, Jersey, Silkscreen, Handjet e Pixelify Sans</li>
@@ -618,9 +633,9 @@
                 <div class="gratidao-bloco surgir">
                     <span class="gratidao-rotulo">PROFESSORES</span>
                     <ul class="gratidao-nomes">
-                        <li class="preencher">[ nome do professor ]</li>
-                        <li class="preencher">[ nome do professor ]</li>
-                        <li class="preencher">[ nome do professor ]</li>
+                        <li>Claudio Frizzarini</li>
+                        <li>Julia Lima</li>
+                        <li>Thiago</li>
                     </ul>
                     <p>Pelo caminho e pelas revisões de cada semana.</p>
                 </div>

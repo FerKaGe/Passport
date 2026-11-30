@@ -472,6 +472,14 @@ img {
   font-size: inherit;
 }
 
+.ola-frase {
+  margin-top: 40px;
+  font-family: var(--fonte-titulo);
+  font-size: 34px;
+  line-height: 1.4;
+  color: var(--ouro);
+}
+
 .ola .preencher:last-child {
   margin-top: 40px;
 }
@@ -906,6 +914,47 @@ img {
   align-items: center;
 }
 
+.disciplinas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 48px;
+}
+
+.disciplina {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  background: var(--papel-escuro);
+  border: 5px solid var(--contorno);
+  box-shadow: 8px 8px 0 var(--contorno);
+}
+
+.disciplina h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 17px;
+  font-weight: normal;
+  line-height: 1.45;
+  color: var(--vermelho);
+  margin-bottom: 14px;
+}
+
+.disciplina p {
+  flex: 1;
+  font-size: 32px;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.disciplina-onde {
+  align-self: flex-start;
+  padding: 6px 10px;
+  background: var(--tinta);
+  color: var(--ouro);
+  font-family: var(--fonte-titulo);
+  font-size: 12px;
+}
+
 .camada {
   height: 560px;
   padding: 40px 36px;
@@ -922,6 +971,13 @@ img {
   font-family: var(--fonte-titulo);
   font-size: 14px;
   margin-bottom: 30px;
+}
+
+.camada-so {
+  margin: 18px 0 0;
+  font-size: 12px;
+  white-space: nowrap;
+  background: #FF6B5E;
 }
 
 .camada h3 {
@@ -974,7 +1030,7 @@ img {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 22px;
-  margin-top: 64px;
+  margin-top: 40px;
   align-items: start;
 }
 
@@ -1019,8 +1075,20 @@ img {
   right: 10px;
 }
 
+.tabelas-sql {
+  margin-top: 30px;
+  padding: 12px 20px;
+  background: var(--tinta);
+  color: var(--papel);
+  border: 4px solid var(--contorno);
+  font-family: var(--fonte-texto);
+  font-size: 28px;
+  line-height: 1.1;
+  white-space: pre;
+}
+
 .tabelas-legenda {
-  margin-top: 70px;
+  margin-top: 20px;
   font-size: 34px;
   color: var(--tinta-suave);
 }
@@ -1512,6 +1580,13 @@ img {
 .gratidao-nomes {
   list-style: none;
   margin-bottom: 26px;
+}
+
+.gratidao-nomes li {
+  font-size: 40px;
+  line-height: 1.1;
+  padding: 8px 0;
+  border-bottom: 3px dashed var(--papel-sombra);
 }
 
 .gratidao-nomes .preencher {
