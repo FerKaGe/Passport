@@ -1353,8 +1353,37 @@ img {
   box-shadow: 10px 10px 0 var(--vermelho);
 }
 
-.ia-lado .preencher {
-  min-height: 250px;
+.ia-exemplo {
+  position: relative;
+  padding: 44px 32px 22px;
+  border: 5px solid var(--tinta);
+  background: var(--papel);
+  box-shadow: 10px 10px 0 var(--ouro);
+}
+
+.ia-exemplo-rotulo {
+  position: absolute;
+  top: -20px;
+  left: 24px;
+  padding: 6px 14px;
+  background: var(--vermelho);
+  color: var(--papel);
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
+}
+
+.ia-exemplo p {
+  font-size: 31px;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.ia-exemplo strong {
+  font-family: var(--fonte-titulo);
+  font-size: 17px;
+  font-weight: normal;
+  color: var(--vermelho);
+  margin-right: 8px;
 }
 
 @font-face {
