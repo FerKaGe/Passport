@@ -973,6 +973,13 @@ img {
   margin-bottom: 30px;
 }
 
+.camada-so {
+  margin: 18px 0 0;
+  font-size: 12px;
+  white-space: nowrap;
+  background: #FF6B5E;
+}
+
 .camada h3 {
   font-family: var(--fonte-titulo);
   font-size: 34px;
