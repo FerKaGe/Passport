@@ -35,6 +35,21 @@
             </div>
         </section>
 
+        <section class="painel" aria-labelledby="h2_familia">
+            <h2 id="h2_familia">Minha família</h2>
+            <div class="carrossel" aria-label="Fotos de família">
+                <figure class="carrossel-quadro">
+                    <img id="img_carrossel_familia" src="" alt="" />
+                    <figcaption id="fig_legenda_familia">Carregando as fotos...</figcaption>
+                </figure>
+                <div class="carrossel-controles">
+                    <button class="carrossel-seta" onclick="mudarFoto('familia', -1)" aria-label="Foto anterior">&lt;</button>
+                    <span id="span_contador_familia" class="carrossel-contador"></span>
+                    <button class="carrossel-seta" onclick="mudarFoto('familia', 1)" aria-label="Próxima foto">&gt;</button>
+                </div>
+            </div>
+        </section>
+
         <section class="numeros" aria-label="As viagens em números">
             <article class="kpi">
                 <small>Países visitados</small>
@@ -75,6 +90,17 @@
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-atacama.png" alt="Cartão-postal do jogo: Atacama, Chile" />
                     </div>
+                    <div class="carrossel" aria-label="Fotos de Atacama">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel_1" src="" alt="" />
+                            <figcaption id="fig_legenda_1">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(1, -1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador_1" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(1, 1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
+                    </div>
                 </article>
                 <article id="viagem-2" class="viagem-vida">
                     <header class="viagem-vida-topo">
@@ -91,6 +117,17 @@
                             <p class="viagem-vida-dica"><b>Dica:</b> reserve as visitas às vinícolas com antecedência e, se for dirigir, combine quem não vai beber.</p>
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-mendoza.png" alt="Cartão-postal do jogo: Mendoza, Argentina" />
+                    </div>
+                    <div class="carrossel" aria-label="Fotos de Mendoza">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel_2" src="" alt="" />
+                            <figcaption id="fig_legenda_2">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(2, -1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador_2" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(2, 1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
                     </div>
                 </article>
                 <article id="viagem-3" class="viagem-vida">
@@ -109,6 +146,17 @@
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-espanha.png" alt="Cartão-postal do jogo: Espanha" />
                     </div>
+                    <div class="carrossel" aria-label="Fotos de Espanha">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel_3" src="" alt="" />
+                            <figcaption id="fig_legenda_3">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(3, -1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador_3" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(3, 1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
+                    </div>
                 </article>
                 <article id="viagem-4" class="viagem-vida">
                     <header class="viagem-vida-topo">
@@ -125,6 +173,17 @@
                             <p class="viagem-vida-dica"><b>Dica:</b> prove o pastel de Belém na fonte e faça o passeio de barco pelas grutas do Algarve.</p>
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-portugal.png" alt="Cartão-postal do jogo: Portugal" />
+                    </div>
+                    <div class="carrossel" aria-label="Fotos de Portugal">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel_4" src="" alt="" />
+                            <figcaption id="fig_legenda_4">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(4, -1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador_4" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(4, 1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
                     </div>
                 </article>
                 <article id="viagem-5" class="viagem-vida">
@@ -143,6 +202,17 @@
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-gibraltar.png" alt="Cartão-postal do jogo: Gibraltar" />
                     </div>
+                    <div class="carrossel" aria-label="Fotos de Gibraltar">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel_5" src="" alt="" />
+                            <figcaption id="fig_legenda_5">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(5, -1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador_5" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(5, 1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
+                    </div>
                 </article>
                 <article id="viagem-6" class="viagem-vida">
                     <header class="viagem-vida-topo">
@@ -160,6 +230,17 @@
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-mocambique.png" alt="Cartão-postal do jogo: Maputo e Ponta do Ouro, Moçambique" />
                     </div>
+                    <div class="carrossel" aria-label="Fotos de Moçambique">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel_6" src="" alt="" />
+                            <figcaption id="fig_legenda_6">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(6, -1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador_6" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(6, 1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
+                    </div>
                 </article>
                 <article id="viagem-7" class="viagem-vida">
                     <header class="viagem-vida-topo">
@@ -176,6 +257,17 @@
                             <p class="viagem-vida-dica"><b>Dica:</b> compre os ingressos antes, chegue na abertura e use o app de cada parque para acompanhar as filas.</p>
                         </div>
                         <img class="viagem-vida-imagem" src="../jogo/img/inicio/cartao-orlando.png" alt="Cartão-postal do jogo: Orlando, Estados Unidos" />
+                    </div>
+                    <div class="carrossel" aria-label="Fotos de Orlando">
+                        <figure class="carrossel-quadro">
+                            <img id="img_carrossel_7" src="" alt="" />
+                            <figcaption id="fig_legenda_7">Carregando as fotos...</figcaption>
+                        </figure>
+                        <div class="carrossel-controles">
+                            <button class="carrossel-seta" onclick="mudarFoto(7, -1)" aria-label="Foto anterior">&lt;</button>
+                            <span id="span_contador_7" class="carrossel-contador"></span>
+                            <button class="carrossel-seta" onclick="mudarFoto(7, 1)" aria-label="Próxima foto">&gt;</button>
+                        </div>
                     </div>
                 </article>
             </div>
