@@ -670,6 +670,7 @@ img {
 
 .turbulencia.no-ar {
   opacity: 1;
+  pointer-events: auto;
   transform: none;
 }
 
