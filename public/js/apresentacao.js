@@ -5,6 +5,7 @@ var TEMPO_MAXIMO = 10 * 60;
 
 var slides = [];
 var slideAtual = 0;
+var passoAtual = 0;
 var segundos = 0;
 var cronometroLigado = false;
 var idDoCronometro = null;
@@ -77,6 +78,25 @@ function mostrarSlide(indice) {
     }
 
     history.replaceState(null, "", "#" + (slideAtual + 1));
+
+    passoAtual = 0;
+    mostrarPasso();
+}
+
+function mostrarPasso() {
+    var slide = slides[slideAtual];
+    var passos = slide.querySelectorAll(".passo");
+    var focos = slide.querySelectorAll("[data-foco]");
+
+    for (var i = 0; i < passos.length; i++) {
+        passos[i].classList.toggle("no-ar", i == passoAtual - 1);
+    }
+
+    for (var i = 0; i < focos.length; i++) {
+        focos[i].classList.toggle("em-foco", Number(focos[i].dataset.foco) == passoAtual);
+    }
+
+    slide.classList.toggle("com-passo", passoAtual > 0);
 }
 
 function avancar() {
@@ -84,10 +104,24 @@ function avancar() {
         ligarCronometro();
     }
 
+    var passos = slides[slideAtual].querySelectorAll(".passo");
+
+    if (passoAtual < passos.length) {
+        passoAtual++;
+        mostrarPasso();
+        return;
+    }
+
     mostrarSlide(slideAtual + 1);
 }
 
 function voltar() {
+    if (passoAtual > 0) {
+        passoAtual--;
+        mostrarPasso();
+        return;
+    }
+
     mostrarSlide(slideAtual - 1);
 }
 
@@ -212,7 +246,12 @@ function baixarApresentacao() {
 
     var slidesDaCopia = copia.querySelectorAll(".slide");
     for (var i = 0; i < slidesDaCopia.length; i++) {
-        slidesDaCopia[i].classList.remove("active", "visible");
+        slidesDaCopia[i].classList.remove("active", "visible", "com-passo");
+    }
+
+    var marcados = copia.querySelectorAll(".no-ar, .em-foco");
+    for (var i = 0; i < marcados.length; i++) {
+        marcados[i].classList.remove("no-ar", "em-foco");
     }
 
     copia.querySelector("body").classList.remove("modo-edicao");
