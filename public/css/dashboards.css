@@ -452,6 +452,10 @@ input[type="number"] {
   color: var(--cor-texto);
 }
 
+.viagem-vida-desafio {
+  border-left-style: dashed;
+}
+
 .viagem-vida-imagem {
   width: 280px;
   max-width: 100%;
