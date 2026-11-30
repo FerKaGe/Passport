@@ -770,12 +770,31 @@ img {
   margin-bottom: 30px;
 }
 
-.valor .preencher {
-  margin-bottom: 24px;
+.valor-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 34px;
+  font-weight: normal;
+  color: var(--tinta);
+  margin-bottom: 26px;
+}
+
+.valor-texto {
+  font-size: 44px;
+  line-height: 1.08;
+  margin-bottom: 30px;
 }
 
 .valor-onde {
-  min-height: 250px;
+  padding-top: 24px;
+  border-top: 4px dashed var(--papel-sombra);
+  font-size: 38px;
+  line-height: 1.08;
+  color: var(--tinta-suave);
+}
+
+.valor-onde strong {
+  font-weight: normal;
+  color: var(--vermelho);
 }
 
 .ods-lista {
