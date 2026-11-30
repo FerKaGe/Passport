@@ -15,6 +15,8 @@ function iniciarApresentacao() {
     slides = document.querySelectorAll(".slide");
 
     numerarPaginas();
+    desenharSetas();
+    document.fonts.ready.then(desenharSetas);
     montarProgresso();
     ajustarPalco();
     mostrarSlide(lerSlideDoEndereco());
@@ -32,6 +34,45 @@ function numerarPaginas() {
             var numero = i + 1;
             numeros[j].innerHTML = numero < 10 ? "0" + numero : numero;
         }
+    }
+}
+
+function desenharSetas() {
+    var quadros = document.querySelectorAll(".setas");
+
+    for (var i = 0; i < quadros.length; i++) {
+        var svg = quadros[i];
+        var area = svg.parentElement;
+        var ligacoes = svg.dataset.ligacoes.split(" ");
+        var topoBase = 100000;
+        var tabelas = area.querySelectorAll("[data-tabela]");
+
+        for (var t = 0; t < tabelas.length; t++) {
+            topoBase = Math.min(topoBase, tabelas[t].offsetTop);
+        }
+
+        var html = `<defs>
+            <marker id="ponta-${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 Z" class="ponta"/></marker>
+            <marker id="ponta-associativa-${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 Z" class="ponta-associativa"/></marker>
+        </defs>`;
+
+        for (var l = 0; l < ligacoes.length; l++) {
+            var partes = ligacoes[l].split(":");
+            var nomes = partes[0].split(">");
+            var origem = area.querySelector(`[data-tabela="${nomes[0]}"]`);
+            var destino = area.querySelector(`[data-tabela="${nomes[1]}"]`);
+            var faixa = Number(partes[1]);
+            var xOrigem = origem.offsetLeft + origem.offsetWidth / 2 + Number(partes[2]);
+            var xDestino = destino.offsetLeft + destino.offsetWidth / 2 + Number(partes[3]);
+            var yFaixa = topoBase - 18 - faixa * 24;
+            var ehAssociativa = origem.classList.contains("associativa");
+            var classe = ehAssociativa ? "seta-associativa" : "";
+            var ponta = ehAssociativa ? `ponta-associativa-${i}` : `ponta-${i}`;
+
+            html += `<path class="${classe}" marker-end="url(#${ponta})" d="M ${xOrigem} ${origem.offsetTop} V ${yFaixa} H ${xDestino} V ${destino.offsetTop - 2}"/>`;
+        }
+
+        svg.innerHTML = html;
     }
 }
 

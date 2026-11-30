@@ -383,9 +383,10 @@
                 <span>PASSPORT · BANCO DE DADOS</span>
                 <span>PÁG. <span class="numero-pagina"></span></span>
             </div>
-            <h2 class="titulo">O <span>banco</span> por dentro</h2>
+            <h2 class="titulo banco-titulo">O <span>banco</span> por dentro</h2>
             <div class="tabelas">
-                <div class="tabela surgir">
+                <svg class="setas" aria-hidden="true" data-ligacoes="custo>tipo_viagem:0:-40:40 custo>destino:0:40:-60 carimbo>destino:0:-40:60 carimbo>usuario:0:40:-40 usuario>tipo_viagem:1:-15:-15 usuario>destino:2:15:-20 foto>destino:3:0:20"></svg>
+                <div class="tabela surgir" data-tabela="tipo_viagem">
                     <h3>tipo_viagem</h3>
                     <ul>
                         <li>id</li>
@@ -394,7 +395,7 @@
                     </ul>
                     <p>Aventura, low cost ou exclusiva</p>
                 </div>
-                <div class="tabela associativa surgir">
+                <div class="tabela associativa surgir" data-tabela="custo">
                     <span class="tabela-selo">ASSOCIATIVA</span>
                     <h3>custo</h3>
                     <ul>
@@ -405,7 +406,7 @@
                     </ul>
                     <p>Liga destino e tipo de viagem</p>
                 </div>
-                <div class="tabela surgir">
+                <div class="tabela surgir" data-tabela="destino">
                     <h3>destino</h3>
                     <ul>
                         <li>id</li>
@@ -416,7 +417,7 @@
                     </ul>
                     <p>Os 7 lugares e a skin de cada um</p>
                 </div>
-                <div class="tabela associativa surgir">
+                <div class="tabela associativa surgir" data-tabela="carimbo">
                     <span class="tabela-selo">ASSOCIATIVA</span>
                     <h3>carimbo</h3>
                     <ul>
@@ -426,7 +427,7 @@
                     </ul>
                     <p>Liga usuário e destino</p>
                 </div>
-                <div class="tabela surgir">
+                <div class="tabela surgir" data-tabela="usuario">
                     <h3>usuario</h3>
                     <ul>
                         <li>id</li>
@@ -436,7 +437,7 @@
                     </ul>
                     <p>Quem se cadastra no site</p>
                 </div>
-                <div class="tabela surgir">
+                <div class="tabela surgir" data-tabela="foto">
                     <h3>foto</h3>
                     <ul>
                         <li>id</li>
@@ -449,8 +450,7 @@
             </div>
             <pre class="tabelas-sql surgir"><code>SELECT d.pais, c.valor_voo, c.valor_diaria FROM custo AS c
   JOIN destino AS d ON c.fk_destino = d.id WHERE c.fk_tipo_viagem = 2;</code></pre>
-            <p class="tabelas-legenda surgir"><span class="tabela-selo">ASSOCIATIVA</span> liga duas tabelas num relacionamento N:N.</p>
-            <div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+<div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
         </div>
     </section>
 
@@ -562,7 +562,12 @@
                 </ul>
                 <div class="ia-lado">
                     <p class="ia-regra surgir">Se eu não sei explicar, não entra no projeto.</p>
-                    <p class="preencher surgir">[ um exemplo concreto: o que pedi, o que mudei e o que aprendi ]</p>
+                    <div class="ia-exemplo surgir">
+                        <span class="ia-exemplo-rotulo">USO REAL</span>
+                        <p><strong>Pedi:</strong> o personagem do jogo em pixel art, correndo e pulando.</p>
+                        <p><strong>Recebi:</strong> um script em Python que desenha o corgi ponto por ponto.</p>
+                        <p><strong>Aprendi:</strong> um sprite é uma grade de pontos com uma paleta de cores.</p>
+                    </div>
                 </div>
             </div>
             <div class="mrz">P&lt;BRAPASSPORT&lt;&lt;FERNANDO&lt;MATEUS&lt;SANTOS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
@@ -653,18 +658,34 @@
     </section>
 
     <section class="slide noite fim">
-        <img class="fim-logo surgir" src="jogo/img/interface/logo.png" alt="Passport: carimbe o mundo">
-        <div class="fim-carimbos">
-                <img class="carimbar" style="--giro: -10deg" src="jogo/img/carimbos/atacama.png" alt="Carimbo atacama">
-                <img class="carimbar" style="--giro: 6deg" src="jogo/img/carimbos/mendoza.png" alt="Carimbo mendoza">
-                <img class="carimbar" style="--giro: -4deg" src="jogo/img/carimbos/espanha.png" alt="Carimbo espanha">
-                <img class="carimbar" style="--giro: 9deg" src="jogo/img/carimbos/portugal.png" alt="Carimbo portugal">
-                <img class="carimbar" style="--giro: -7deg" src="jogo/img/carimbos/gibraltar.png" alt="Carimbo gibraltar">
-                <img class="carimbar" style="--giro: 4deg" src="jogo/img/carimbos/mocambique.png" alt="Carimbo mocambique">
-                <img class="carimbar" style="--giro: -12deg" src="jogo/img/carimbos/orlando.png" alt="Carimbo orlando">
+        <div class="conclusao">
+            <div class="passaporte-aberto">
+                <div class="folha folha-cheia">
+                    <span class="folha-rotulo">PÁGINAS 1 A 7 · CARIMBADAS</span>
+                    <div class="folha-carimbos">
+                    <img class="carimbar" style="--giro: -10deg" src="jogo/img/carimbos/atacama.png" alt="Carimbo atacama">
+                    <img class="carimbar" style="--giro: 6deg" src="jogo/img/carimbos/mendoza.png" alt="Carimbo mendoza">
+                    <img class="carimbar" style="--giro: -4deg" src="jogo/img/carimbos/espanha.png" alt="Carimbo espanha">
+                    <img class="carimbar" style="--giro: 9deg" src="jogo/img/carimbos/portugal.png" alt="Carimbo portugal">
+                    <img class="carimbar" style="--giro: -7deg" src="jogo/img/carimbos/gibraltar.png" alt="Carimbo gibraltar">
+                    <img class="carimbar" style="--giro: 4deg" src="jogo/img/carimbos/mocambique.png" alt="Carimbo mocambique">
+                    <img class="carimbar" style="--giro: -12deg" src="jogo/img/carimbos/orlando.png" alt="Carimbo orlando">
+                    </div>
+                    <p class="folha-frase surgir">“Cada carimbo desse site mudou um pouco o jeito como eu vejo o mundo.”</p>
+                </div>
+                <div class="folha folha-vazia">
+                    <span class="folha-rotulo">PÁGINA 8 · EM BRANCO</span>
+                    <div class="carimbo-vazio surgir" style="transition-delay: 0.9s">
+                        <span>?</span>
+                        <strong>O próximo carimbo é seu</strong>
+                    </div>
+                    <p class="folha-pergunta surgir" style="transition-delay: 1.2s">Qual seria o primeiro carimbo do passaporte de vocês?</p>
+                    <p class="folha-preco surgir" style="transition-delay: 1.5s">Mendoza · low cost · 7 dias<br><span>a partir de R$ 2.590</span></p>
+                </div>
+            </div>
+            <p class="conclusao-frase surgir" style="transition-delay: 1.9s">Viajar cabe no planejamento: escolha o tipo, veja quanto custa e embarque.</p>
+            <p class="conclusao-fim surgir" style="transition-delay: 2.2s">Obrigado! Perguntas? <span>github.com/FerKaGe/Passport</span></p>
         </div>
-        <h2 class="fim-titulo surgir">Obrigado! Perguntas?</h2>
-        <p class="fim-sub surgir">github.com/FerKaGe/Passport</p>
     </section>
 
         </main>
