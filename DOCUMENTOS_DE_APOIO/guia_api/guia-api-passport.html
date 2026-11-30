@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport: guia da API</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fundo: #0B132B;
+  --fundo-2: #111C3D;
+  --painel: #16234A;
+  --painel-2: #1C2B58;
+  --borda: #2A3B6E;
+  --texto: #E8ECF7;
+  --apagado: #9AA7C7;
+  --ouro: #E0B04A;
+  --front: #5DA9F6;
+  --back: #E0B04A;
+  --banco: #4CC38A;
+  --perigo: #F2727A;
+  --codigo-fundo: #0A1024;
+  --titulo: "VT323", "Courier New", monospace;
+  --texto-fonte: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "Consolas", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--texto-fonte); font-size: 17px; line-height: 1.6; }
+a { color: var(--ouro); }
+code { font-family: var(--mono); font-size: .88em; background: var(--codigo-fundo); padding: 1px 6px; border-radius: 4px; color: #FFD98A; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; letter-spacing: .5px; line-height: 1.1; margin: 0 0 .4em; }
+h1 { font-size: 64px; color: var(--ouro); }
+h2 { font-size: 46px; color: var(--ouro); }
+h3 { font-size: 30px; }
+p { margin: 0 0 1em; }
+
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+nav.menu { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--fundo-2); border-right: 1px solid var(--borda); padding: 28px 18px; }
+nav.menu .marca { font-family: var(--titulo); font-size: 34px; color: var(--ouro); margin-bottom: 4px; }
+nav.menu .sub { color: var(--apagado); font-size: 14px; margin-bottom: 22px; }
+nav.menu a { display: block; color: var(--texto); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 15px; }
+nav.menu a:hover { background: var(--painel); }
+nav.menu a.ativo { background: var(--painel-2); color: var(--ouro); }
+nav.menu .grupo { color: var(--apagado); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 18px 12px 6px; }
+main { padding: 48px 64px 120px; max-width: 1280px; }
+section.bloco { padding: 32px 0 48px; border-bottom: 1px solid var(--borda); scroll-margin-top: 12px; }
+.lead { font-size: 20px; color: var(--apagado); max-width: 860px; }
+
+/* ---------- caixas ---------- */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 18px 0; }
+.cartao { background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 20px 22px; }
+.cartao h3 { font-size: 26px; margin-bottom: 8px; }
+.cartao p:last-child { margin-bottom: 0; }
+.dica { border-left: 4px solid var(--ouro); background: var(--painel); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 18px 0; }
+.alerta { border-left-color: var(--perigo); }
+.etq { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .6px; padding: 2px 9px; border-radius: 99px; text-transform: uppercase; vertical-align: middle; }
+.etq.front { background: rgba(93,169,246,.18); color: var(--front); }
+.etq.back { background: rgba(224,176,74,.18); color: var(--back); }
+.etq.banco { background: rgba(76,195,138,.18); color: var(--banco); }
+
+table.tab { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 15px; }
+table.tab th, table.tab td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+table.tab th { color: var(--apagado); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+table.tab tr:hover td { background: rgba(255,255,255,.02); }
+
+/* ---------- diagrama geral ---------- */
+.zonas { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 18px; margin: 24px 0 10px; }
+.zona { border: 2px dashed var(--borda); border-radius: 16px; padding: 16px; position: relative; }
+.zona > .nome { font-family: var(--titulo); font-size: 26px; margin-bottom: 10px; }
+.zona.front { border-color: rgba(93,169,246,.5); } .zona.front > .nome { color: var(--front); }
+.zona.back { border-color: rgba(224,176,74,.5); } .zona.back > .nome { color: var(--back); }
+.zona.banco { border-color: rgba(76,195,138,.5); } .zona.banco > .nome { color: var(--banco); }
+.zona .onde { font-size: 13px; color: var(--apagado); margin-top: -8px; margin-bottom: 12px; }
+.pecas { display: flex; flex-direction: column; gap: 10px; }
+.zona.back .pecas { flex-direction: row; flex-wrap: wrap; }
+.zona.front .peca, .zona.banco .peca { flex: none; }
+.peca { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 10px 12px; font-size: 14px; flex: 1 1 140px; }
+.peca b { display: block; font-family: var(--mono); font-size: 14px; color: var(--texto); }
+.peca span { color: var(--apagado); font-size: 13px; }
+
+/* ---------- trilha (lane) ---------- */
+.trilha-wrap { background: var(--fundo-2); border: 1px solid var(--borda); border-radius: 16px; padding: 22px 22px 16px; margin: 18px 0; }
+.trilha { position: relative; display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; padding-top: 14px; }
+.trilha::before { content: ""; position: absolute; left: 5.5%; right: 5.5%; top: 42px; height: 3px; background: var(--borda); }
+.no { position: relative; text-align: center; cursor: pointer; z-index: 1; }
+.no .bola { width: 56px; height: 56px; margin: 0 auto 8px; border-radius: 50%; border: 3px solid var(--borda); background: var(--painel); display: grid; place-items: center; font-size: 22px; transition: transform .25s, border-color .25s, box-shadow .25s; }
+.no .rot { font-size: 13px; color: var(--apagado); line-height: 1.25; }
+.no.front .bola { border-color: rgba(93,169,246,.55); }
+.no.back .bola { border-color: rgba(224,176,74,.55); }
+.no.banco .bola { border-color: rgba(76,195,138,.55); }
+.no.atual .bola { transform: scale(1.14); box-shadow: 0 0 0 6px rgba(224,176,74,.18); }
+.no.front.atual .bola { border-color: var(--front); box-shadow: 0 0 0 6px rgba(93,169,246,.2); }
+.no.back.atual .bola { border-color: var(--back); }
+.no.banco.atual .bola { border-color: var(--banco); box-shadow: 0 0 0 6px rgba(76,195,138,.2); }
+.no.atual .rot { color: var(--texto); font-weight: 600; }
+.no.inativo { opacity: .3; cursor: default; }
+.pacote { position: absolute; top: -12px; width: 18px; height: 18px; margin-left: -9px; border-radius: 6px; background: var(--ouro); box-shadow: 0 0 14px var(--ouro); z-index: 2; transition: left .55s cubic-bezier(.6,.05,.3,1), background .3s; pointer-events: none; display: grid; place-items: center; font-size: 11px; color: #0B132B; font-weight: 800; }
+.pacote.volta { background: var(--banco); box-shadow: 0 0 14px var(--banco); }
+.legenda-trilha { display: flex; gap: 18px; margin-top: 14px; font-size: 13px; color: var(--apagado); flex-wrap: wrap; }
+.legenda-trilha i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* ---------- fluxos ---------- */
+.abas { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 4px; }
+.aba { background: var(--painel); color: var(--texto); border: 1px solid var(--borda); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 15px; font-family: inherit; }
+.aba:hover { border-color: var(--ouro); }
+.aba.ativa { background: var(--ouro); color: #0B132B; border-color: var(--ouro); font-weight: 700; }
+.passo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; margin-top: 10px; }
+.passo-texto .num { font-family: var(--titulo); color: var(--apagado); font-size: 22px; }
+.passo-texto h3 { font-size: 34px; margin-bottom: 4px; }
+.passo-texto .arquivo { font-family: var(--mono); font-size: 14px; color: var(--ouro); margin-bottom: 14px; display: block; }
+.passo-texto .explica { font-size: 17px; }
+.passo-texto .explica ul { padding-left: 20px; margin: 6px 0 12px; }
+.passo-texto .explica li { margin-bottom: 6px; }
+.porque { margin-top: 14px; background: rgba(224,176,74,.08); border: 1px solid rgba(224,176,74,.35); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.porque b { color: var(--ouro); }
+.controles { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.btn { background: var(--painel-2); color: var(--texto); border: 1px solid var(--borda); padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; font-family: inherit; }
+.btn:hover:not(:disabled) { border-color: var(--ouro); }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn.prim { background: var(--ouro); color: #0B132B; border-color: var(--ouro); font-weight: 700; }
+.contador { color: var(--apagado); font-size: 14px; }
+.atalho { color: var(--apagado); font-size: 13px; margin-left: auto; }
+kbd { font-family: var(--mono); font-size: 12px; background: var(--painel-2); border: 1px solid var(--borda); border-bottom-width: 2px; padding: 1px 6px; border-radius: 4px; }
+
+/* ---------- código ---------- */
+.codigo { background: var(--codigo-fundo); border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
+.codigo .cab { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: #0E1631; border-bottom: 1px solid var(--borda); font-family: var(--mono); font-size: 13px; color: var(--apagado); }
+.codigo .cab .pontos { display: flex; gap: 6px; } .codigo .cab .pontos i { width: 10px; height: 10px; border-radius: 50%; background: var(--borda); display: inline-block; }
+.codigo pre { margin: 0; padding: 14px 0; overflow: auto; max-height: 520px; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+.codigo .linha { display: flex; padding-right: 18px; }
+.codigo .linha .n { flex: 0 0 52px; text-align: right; padding-right: 16px; color: #4A5A88; user-select: none; }
+.codigo .linha .t { white-space: pre; color: #D6DEF5; }
+.codigo .linha.marca { background: rgba(224,176,74,.10); box-shadow: inset 3px 0 0 var(--ouro); }
+.tk-c { color: #6B7BA8; font-style: italic; }
+.tk-s { color: #9FDB8E; }
+.tk-n { color: #F7A86B; }
+.tk-k { color: #C79BFF; }
+.tk-q { color: #6FC3FF; font-weight: 600; }
+.tk-t { color: #FF8FA8; }
+.resultado { margin-top: 12px; }
+.resultado table { border-collapse: collapse; font-family: var(--mono); font-size: 13px; width: 100%; }
+.resultado th, .resultado td { border: 1px solid var(--borda); padding: 5px 8px; text-align: left; }
+.resultado th { background: #0E1631; color: var(--banco); }
+.resultado .tit { font-size: 13px; color: var(--apagado); margin-bottom: 6px; }
+
+/* ---------- banco (ER) ---------- */
+.er { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 40px; margin: 20px 0; position: relative; }
+.tabela-er { background: var(--painel); border: 1px solid rgba(76,195,138,.45); border-radius: 12px; overflow: hidden; font-family: var(--mono); font-size: 13px; }
+.tabela-er .tn { background: rgba(76,195,138,.16); color: var(--banco); padding: 8px 12px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; }
+.tabela-er .tn small { color: var(--apagado); font-weight: 400; }
+.tabela-er ul { list-style: none; margin: 0; padding: 8px 12px; }
+.tabela-er li { padding: 2px 0; color: var(--texto); }
+.tabela-er li .pk { color: var(--ouro); } .tabela-er li .fk { color: var(--front); }
+.tabela-er .nota { border-top: 1px solid var(--borda); padding: 8px 12px; font-family: var(--texto-fonte); color: var(--apagado); font-size: 13px; }
+.rel { text-align: center; color: var(--apagado); font-size: 14px; align-self: center; }
+
+/* ---------- treino ---------- */
+.treino-passo { background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 22px 24px; margin: 16px 0; display: grid; grid-template-columns: 70px 1fr; gap: 6px 18px; }
+.treino-passo .grande { font-family: var(--titulo); font-size: 56px; color: var(--ouro); line-height: .9; grid-row: span 3; }
+.treino-passo h3 { margin: 0; font-size: 30px; }
+.treino-passo .camada { margin-bottom: 4px; }
+.gabarito { margin-top: 10px; }
+.gabarito > button { background: transparent; color: var(--ouro); border: 1px dashed var(--ouro); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 15px; }
+.gabarito .conteudo { display: none; margin-top: 12px; }
+.gabarito.aberto .conteudo { display: block; }
+.gabarito.aberto > button { border-style: solid; }
+.checklist { list-style: none; padding: 0; margin: 12px 0; }
+.checklist li { padding: 10px 14px; border: 1px solid var(--borda); border-radius: 10px; margin-bottom: 8px; background: var(--painel); }
+.checklist label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.checklist input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--banco); }
+.checklist li.ok { border-color: rgba(76,195,138,.55); }
+.checklist li.ok span { color: var(--apagado); text-decoration: line-through; }
+.barra { height: 10px; background: var(--painel); border-radius: 99px; overflow: hidden; border: 1px solid var(--borda); }
+.barra > div { height: 100%; width: 0; background: var(--banco); transition: width .3s; }
+
+/* ---------- flashcards ---------- */
+.flash-area { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.flash { perspective: 1400px; height: 330px; cursor: pointer; }
+.flash .dentro { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+.flash.virado .dentro { transform: rotateY(180deg); }
+.flash .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 34px 40px; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--borda); overflow: auto; }
+.flash .frente { background: linear-gradient(135deg, var(--painel-2), var(--painel)); }
+.flash .frente .q { font-family: var(--titulo); font-size: 40px; line-height: 1.15; color: var(--texto); }
+.flash .frente .dica-virar { color: var(--apagado); font-size: 14px; margin-top: 18px; }
+.flash .verso { background: var(--painel); transform: rotateY(180deg); font-size: 18px; }
+.flash .verso .rotulo { color: var(--banco); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.flash-ctrl { display: flex; gap: 12px; align-items: center; }
+
+/* ---------- impressão / misc ---------- */
+.topo-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+.selo { width: 220px; height: 220px; border: 4px double var(--ouro); border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--titulo); color: var(--ouro); font-size: 30px; transform: rotate(-8deg); margin: 0 auto; line-height: 1.05; }
+.selo small { display: block; font-size: 18px; color: var(--apagado); }
+.roteiro-estudo { counter-reset: r; list-style: none; padding: 0; }
+.roteiro-estudo li { counter-increment: r; padding: 10px 0 10px 52px; position: relative; border-bottom: 1px dashed var(--borda); }
+.passos-setup { counter-reset: s; list-style: none; padding: 0; }
+.passos-setup li { counter-increment: s; padding: 12px 0 12px 52px; position: relative; border-bottom: 1px dashed var(--borda); }
+.passos-setup li::before { content: counter(s); position: absolute; left: 0; top: 10px; width: 34px; height: 34px; border-radius: 50%; background: var(--painel-2); border: 1px solid var(--banco); color: var(--banco); display: grid; place-items: center; font-family: var(--titulo); font-size: 22px; }
+.roteiro-estudo li::before { content: counter(r); position: absolute; left: 0; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: var(--painel-2); border: 1px solid var(--ouro); color: var(--ouro); display: grid; place-items: center; font-family: var(--titulo); font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="menu" id="menu">
+  <div class="marca">PASSPORT</div>
+  <div class="sub">Guia de apoio da API · main cff2551</div>
+  <a href="#inicio">Comece aqui</a>
+  <a href="#rodar">0. Rodar na sua máquina</a>
+  <div class="grupo">Entender</div>
+  <a href="#mapa">1. O mapa geral</a>
+  <a href="#pecas">2. As peças da API</a>
+  <a href="#banco">3. O banco</a>
+  <div class="grupo">Seguir o caminho</div>
+  <a href="#fluxos">4. Fluxos passo a passo</a>
+  <a href="#rotas">5. Todas as rotas</a>
+  <div class="grupo">Praticar</div>
+  <a href="#treino">6. Exercício: nova rota</a>
+  <a href="#perguntas">7. Perguntas para fixar</a>
+  <a href="#cutucar">8. Limitações e próximos passos</a>
+</nav>
+
+<main>
+
+<!-- ================= INÍCIO ================= -->
+<section class="bloco" id="inicio">
+  <div class="topo-hero">
+    <div>
+      <h1>Do clique ao banco</h1>
+      <p class="lead">Este guia mostra, com o código de verdade do Passport, o caminho que cada dado faz: da tela, pelo <code>fetch</code>, pela API em Node, até o MySQL, e de volta para a tela.</p>
+      <p class="lead">Serve para quem vai <b>usar ou estender a API</b>: criar uma rota nova, uma KPI, uma tela que lê do banco. Todas as linhas citadas são da <b>main</b> do GitHub (commit <code>cff2551</code>). Se o código mudar, os números podem andar um pouco.</p>
+    </div>
+    <div class="selo">CARIMBADO<small>front → back → banco</small></div>
+  </div>
+  <h3 style="margin-top:28px">Um caminho sugerido</h3>
+  <ol class="roteiro-estudo">
+    <li><b>Rodar na sua máquina:</b> suba o banco e a API antes de tudo. Ler código que você consegue testar é muito mais fácil.</li>
+    <li><b>Mapa geral:</b> entenda as três zonas (navegador, API, banco) e as pecinhas de cada uma.</li>
+    <li><b>Peças da API:</b> <code>app.js</code>, <code>.env</code>, <code>config.js</code>, GET/POST/PUT e a proteção contra SQL injection.</li>
+    <li><b>Fluxos:</b> percorra os 7 fluxos com as setas <kbd>←</kbd> <kbd>→</kbd>. Em cada passo, abra o arquivo no editor e ache a linha.</li>
+    <li><b>Exercício:</b> crie a rota e a KPI "Recorde no jogo" passando por todas as camadas. Tente cada passo antes de abrir o gabarito.</li>
+    <li><b>Perguntas:</b> use os cartões para conferir se os conceitos ficaram.</li>
+  </ol>
+</section>
+
+<!-- ================= RODAR ================= -->
+<section class="bloco" id="rodar">
+  <h2>0. Rodar na sua máquina</h2>
+  <p class="lead">Você precisa de <b>Node.js</b> (com o npm) e de um <b>MySQL</b>, que pode estar na sua máquina ou numa VM.</p>
+  <ol class="passos-setup">
+    <li><b>Baixe o projeto</b> e entre na pasta: <code>git clone https://github.com/FerKaGe/Passport.git</code> e <code>cd Passport</code>.</li>
+    <li><b>Instale as dependências:</b> <code>npm install</code>. Isso lê o <code>package.json</code> e baixa <code>express</code>, <code>mysql2</code>, <code>dotenv</code>, <code>cors</code> e <code>nodemon</code> para a pasta <code>node_modules/</code>.</li>
+    <li><b>Crie o banco:</b> rode o arquivo <code>src/database/script-tabelas.sql</code> inteiro no MySQL Workbench (ou no terminal com <code>mysql -u seu_usuario -p &lt; src/database/script-tabelas.sql</code>). Ele cria o banco <code>passport</code>, as tabelas e os dados iniciais.</li>
+    <li><b>Configure a conexão:</b> copie o <code>.env.example</code> com o nome <code>.env.dev</code> e preencha usuário e senha do seu MySQL. Se o MySQL estiver numa VM, troque <code>DB_HOST</code> pelo IP dela. A seção 2 explica cada linha.</li>
+    <li><b>Ligue a API:</b> <code>npm start</code> (ou <code>npm run dev</code>, que reinicia sozinho a cada arquivo salvo). Abra <code>http://localhost:3333</code> no navegador.</li>
+    <li><b>Teste uma rota direto:</b> abra <code>http://localhost:3333/viagens/tipos</code>. Se aparecer um JSON com Aventura, Low cost e Exclusiva, o caminho inteiro (navegador → API → MySQL → volta) está funcionando.</li>
+  </ol>
+  <div class="dica"><b>Deu erro?</b> <code>ECONNREFUSED</code> ou <code>Access denied</code> no terminal do Node quase sempre é o <code>.env.dev</code>: confira host, usuário, senha e se o MySQL está ligado. <code>Unknown database 'passport'</code> quer dizer que o script do passo 3 não rodou.</div>
+</section>
+
+<!-- ================= MAPA GERAL ================= -->
+<section class="bloco" id="mapa">
+  <h2>1. O mapa geral</h2>
+  <p class="lead">O navegador <b>nunca</b> fala direto com o MySQL. Ele pede para a API, a API pergunta ao banco, e a resposta volta em JSON pelo mesmo caminho.</p>
+
+  <div class="zonas">
+    <div class="zona front">
+      <div class="nome">Navegador</div>
+      <div class="onde">pasta <code>public/</code></div>
+      <div class="pecas">
+        <div class="peca"><b>HTML</b><span>a tela, com <code>onload</code>, <code>onclick</code>, <code>onsubmit</code></span></div>
+        <div class="peca"><b>JS da página</b><span>valida, chama <code>fetch</code>, escreve com <code>innerHTML</code></span></div>
+        <div class="peca"><b>sessionStorage</b><span>quem está logado</span></div>
+      </div>
+    </div>
+    <div class="zona back">
+      <div class="nome">Servidor Node (API)</div>
+      <div class="onde"><code>app.js</code> + pasta <code>src/</code></div>
+      <div class="pecas">
+        <div class="peca"><b>app.js</b><span>liga o servidor e distribui as URLs</span></div>
+        <div class="peca"><b>routes/</b><span>URL + método → função</span></div>
+        <div class="peca"><b>controllers/</b><span>lê, valida, responde</span></div>
+        <div class="peca"><b>models/</b><span>escreve o SQL</span></div>
+        <div class="peca"><b>database/config.js</b><span>conecta e executa</span></div>
+        <div class="peca"><b>.env.dev</b><span>senha e endereço do banco</span></div>
+      </div>
+    </div>
+    <div class="zona banco">
+      <div class="nome">MySQL</div>
+      <div class="onde">na VM Lubuntu</div>
+      <div class="pecas">
+        <div class="peca"><b>banco passport</b><span>5 tabelas</span></div>
+        <div class="peca"><b>script-tabelas.sql</b><span>cria tudo do zero</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">A viagem de uma requisição</h3>
+  <p>Aperte <b>Próximo passo</b> para levar o pacote uma camada adiante. Ele vai do navegador até o banco (amarelo) e volta com a resposta (verde). Exemplo real: o Dashboard pedindo os custos do tipo <b>Low cost</b>.</p>
+  <div class="trilha-wrap">
+    <div class="trilha" id="trilha-demo"></div>
+    <p id="demo-texto" style="margin:18px 4px 4px; min-height:54px; font-size:17px"></p>
+    <div class="controles">
+      <button class="btn" id="demo-voltar">← Voltar</button>
+      <button class="btn prim" id="demo-play">Próximo passo →</button>
+      <span class="atalho">GET /viagens/custos/2</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PEÇAS ================= -->
+<section class="bloco" id="pecas">
+  <h2>2. As peças da API</h2>
+  <p class="lead">A arquitetura é a da <b>web-data-viz</b> da SPTech. Cada camada tem uma só tarefa: isso facilita entender e mexer sem quebrar o resto.</p>
+
+  <div class="cartoes">
+    <div class="cartao"><span class="etq back">rota</span><h3>Só liga</h3><p>Diz qual função do controller atende <b>este método + este caminho</b>. Sem regra nenhuma.</p></div>
+    <div class="cartao"><span class="etq back">controller</span><h3>Confere e responde</h3><p>Lê <code>req.params</code> e <code>req.body</code>, valida, chama o model e escolhe a resposta: <code>res.json</code> ou <code>res.status(400/403/500)</code>.</p></div>
+    <div class="cartao"><span class="etq back">model</span><h3>Só o SQL</h3><p>Monta a instrução e chama <code>database.executar</code>. Devolve uma Promise.</p></div>
+  </div>
+
+  <h3>app.js: a porta de entrada</h3>
+  <div class="codigo" data-snip="p-app" data-marca="2,4,8,24,25,26,28,30,31,32,33,36"></div>
+  <div class="cartoes">
+    <div class="cartao"><h3>Linhas 2 e 4</h3><p>A variável <code>ambiente_processo</code> e o <b>operador ternário</b> escolhem qual arquivo ler: <code>.env.dev</code> (desenvolvimento) ou <code>.env</code> (produção).</p></div>
+    <div class="cartao"><h3>Linhas 24 a 28</h3><p><code>express.json()</code> transforma o corpo JSON em <code>req.body</code>. <code>express.static</code> entrega os arquivos de <code>public/</code>. <code>cors()</code> libera chamadas de outra origem.</p></div>
+    <div class="cartao"><h3>Linhas 30 a 34</h3><p>Cada <code>app.use("/prefixo", router)</code> manda tudo que começa com aquele prefixo para um arquivo de rotas. Ex.: <code>/viagens/...</code> vai para <code>routes/viagens.js</code>.</p></div>
+  </div>
+
+  <h3>.env: onde ficam as senhas</h3>
+  <div class="codigo" data-snip="p-env"></div>
+  <div class="dica">O <code>.env.dev</code> está no <code>.gitignore</code>, então a senha do banco <b>não vai para o GitHub</b>. No repositório só vai o <code>.env.example</code>, que é um modelo sem senha. O <code>dotenv</code> (<code>app.js:8</code>) joga cada linha em <code>process.env</code>.</div>
+
+  <h3>config.js: quem fala com o MySQL</h3>
+  <div class="codigo" data-snip="p-config" data-marca="5,6,7,8,9,20,22,25,28"></div>
+  <div class="cartoes">
+    <div class="cartao"><h3>Linhas 4 a 10</h3><p>Os dados da conexão saem do <code>.env</code> via <code>process.env</code>.</p></div>
+    <div class="cartao"><h3>Linhas 19 a 33</h3><p>Abre a conexão, roda o SQL, fecha. Deu erro: <code>reject</code> e o controller cai no <code>.catch</code>. Deu certo: <code>resolve</code> e cai no <code>.then</code>.</p></div>
+    <div class="cartao"><h3>O que volta</h3><p>Num <b>SELECT</b> volta um <b>vetor de objetos</b>, um por linha. Num <b>INSERT/UPDATE</b> volta um objeto com <code>affectedRows</code>.</p></div>
+  </div>
+
+  <h3>GET, POST e PUT</h3>
+  <table class="tab">
+    <tr><th>Método</th><th>Serve para</th><th>Onde vão os dados</th><th>No Passport</th></tr>
+    <tr><td><b>GET</b></td><td>Ler. Não muda nada no banco.</td><td>Na URL → <code>req.params</code></td><td><code>/viagens/custos/2</code>, <code>/carimbos/skins/1</code></td></tr>
+    <tr><td><b>POST</b></td><td>Criar, ou mandar algo sigiloso (senha)</td><td>No corpo → <code>req.body</code></td><td><code>/usuarios/cadastrar</code>, <code>/usuarios/autenticar</code>, <code>/carimbos/registrar</code></td></tr>
+    <tr><td><b>PUT</b></td><td>Atualizar algo que já existe</td><td>Id na URL + valor no corpo</td><td><code>/usuarios/tipo/1</code>, <code>/usuarios/skin/1</code></td></tr>
+  </table>
+  <div class="dica"><b>Por que o login é POST?</b> No GET a senha iria na URL e ficaria no histórico do navegador. No POST ela vai no corpo da requisição.</div>
+
+  <h3>O sufixo "Server"</h3>
+  <p>O front manda <code>emailServer</code> e o controller lê <code>req.body.emailServer</code>. <b>Os dois nomes têm que ser iguais</b>, senão chega <code>undefined</code>. É convenção da web-data-viz para mostrar o que viaja até o servidor.</p>
+
+  <h3>Proteção contra SQL injection</h3>
+  <div class="cartoes">
+    <div class="cartao"><span class="etq back">texto livre</span><h3>Placeholder ?</h3><p>No login e no cadastro (<code>usuarioModel.js:9</code> e <code>:17</code>) o SQL usa <code>?</code>. O mysql2 coloca o valor <b>escapado</b> no lugar.</p></div>
+    <div class="cartao"><span class="etq back">ids</span><h3>Number + isNaN</h3><p>Nas outras rotas o controller converte com <code>Number()</code>. Se vier <code>1; DROP TABLE usuario</code>, vira <code>NaN</code> e a API responde <b>400</b> antes de chegar no SQL.</p></div>
+  </div>
+
+  <h3>Sessão no navegador</h3>
+  <div class="cartoes">
+    <div class="cartao"><span class="etq front">sessionStorage</span><h3>Quem está logado</h3><p>Gravado no login (<code>login.html:128-131</code>): e-mail, nome, id e tipo de viagem. Some quando a aba fecha.</p></div>
+    <div class="cartao"><span class="etq front">localStorage</span><h3>A skin</h3><p>Gravada em <code>skins.js:26-31</code> para o site já abrir com a cor certa.</p></div>
+    <div class="cartao"><span class="etq front">validarSessao()</span><h3>A "tranca"</h3><p>Roda no <code>onload</code> de toda página logada (<code>sessao.js:2-13</code>). Sem e-mail e nome, manda para o login. É por isso que só a Home é pública.</p></div>
+  </div>
+</section>
+
+<!-- ================= BANCO ================= -->
+<section class="bloco" id="banco">
+  <h2>3. O banco</h2>
+  <p class="lead">Seis tabelas, criadas por <code>src/database/script-tabelas.sql</code>. Duas delas (<b>custo</b> e <b>carimbo</b>) são tabelas associativas: ligam outras duas numa relação N para N.</p>
+  <div class="er">
+    <div class="tabela-er"><div class="tn">tipo_viagem <small>linhas 5-9</small></div><ul><li><span class="pk">PK</span> id</li><li>nome</li><li>descricao</li></ul><div class="nota">Aventura, Low cost, Exclusiva</div></div>
+    <div class="rel">← <b>custo</b> liga cada destino a cada tipo →<br><small>7 destinos × 3 tipos = 21 linhas</small></div>
+    <div class="tabela-er"><div class="tn">destino <small>linhas 11-23</small></div><ul><li><span class="pk">PK</span> id</li><li>pais, cidades</li><li>inicio_viagem, fim_viagem</li><li>melhor_epoca</li><li>moeda, cotacao_real</li><li>cor_fundo, cor_botao, fonte <small style="color:var(--apagado)">(skin)</small></li></ul></div>
+
+    <div class="tabela-er"><div class="tn">custo <small>linhas 36-45</small></div><ul><li><span class="pk">PK</span> id</li><li><span class="fk">FK</span> fk_destino</li><li><span class="fk">FK</span> fk_tipo_viagem</li><li>valor_voo, valor_diaria</li></ul><div class="nota">UNIQUE (fk_destino, fk_tipo_viagem): um preço por destino e tipo</div></div>
+    <div class="tabela-er"><div class="tn">usuario <small>linhas 25-34</small></div><ul><li><span class="pk">PK</span> id</li><li>nome</li><li>email <small style="color:var(--apagado)">UNIQUE</small></li><li>senha</li><li><span class="fk">FK</span> fk_tipo_viagem</li><li><span class="fk">FK</span> fk_skin → destino</li></ul></div>
+    <div class="tabela-er"><div class="tn">carimbo <small>linhas 47-55</small></div><ul><li><span class="pk">PK</span><span class="fk"> FK</span> fk_usuario</li><li><span class="pk">PK</span><span class="fk"> FK</span> fk_destino</li><li>data_conquista</li><li>pontuacao</li></ul><div class="nota">PK composta: um carimbo por país por usuário. Liga <b>usuario</b> a <b>destino</b> (N para N).</div></div>
+    <div class="tabela-er"><div class="tn">foto <small>linhas 57-63</small></div><ul><li><span class="pk">PK</span> id</li><li><span class="fk">FK</span> fk_destino <small style="color:var(--apagado)">(pode ser NULL)</small></li><li>caminho</li><li>legenda</li></ul><div class="nota">Guarda o caminho do WebP, não a imagem. NULL = foto de família.</div></div>
+  </div>
+</section>
+
+<!-- ================= FLUXOS ================= -->
+<section class="bloco" id="fluxos">
+  <h2>4. Fluxos passo a passo</h2>
+  <p class="lead">Escolha um fluxo (são 7) e ande com <kbd>←</kbd> <kbd>→</kbd> (ou clique nas bolinhas). O pacote mostra em que camada você está, e o código ao lado é o do projeto, com as linhas reais.</p>
+  <div class="abas" id="abas"></div>
+  <div class="trilha-wrap">
+    <div class="trilha" id="trilha-fluxo"></div>
+    <div class="legenda-trilha">
+      <span><i style="background:var(--front)"></i>Navegador (public/)</span>
+      <span><i style="background:var(--back)"></i>API Node (src/)</span>
+      <span><i style="background:var(--banco)"></i>MySQL</span>
+    </div>
+  </div>
+  <div class="passo">
+    <div class="passo-texto">
+      <div class="num" id="f-num"></div>
+      <h3 id="f-titulo"></h3>
+      <span class="arquivo" id="f-arquivo"></span>
+      <div class="explica" id="f-explica"></div>
+      <div class="porque" id="f-porque"></div>
+      <div class="controles">
+        <button class="btn" id="f-ant">← Anterior</button>
+        <button class="btn prim" id="f-prox">Próximo →</button>
+        <span class="contador" id="f-cont"></span>
+      </div>
+    </div>
+    <div>
+      <div class="codigo" id="f-codigo"></div>
+      <div class="resultado" id="f-resultado"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROTAS ================= -->
+<section class="bloco" id="rotas">
+  <h2>5. Todas as rotas numa tabela</h2>
+  <table class="tab">
+    <tr><th>Método</th><th>URL</th><th>Rota</th><th>Controller</th><th>Model</th><th>Tabelas</th><th>Quem chama</th></tr>
+    <tr><td>POST</td><td><code>/usuarios/cadastrar</code></td><td>usuarios.js:7</td><td>cadastrar :43</td><td>cadastrar :15</td><td>usuario</td><td>cadastro.html:152</td></tr>
+    <tr><td>POST</td><td><code>/usuarios/autenticar</code></td><td>usuarios.js:11</td><td>autenticar :3</td><td>autenticar :3</td><td>usuario + destino</td><td>login.html:115</td></tr>
+    <tr><td>PUT</td><td><code>/usuarios/tipo/:idUsuario</code></td><td>usuarios.js:15</td><td>salvarTipoViagem :73</td><td>salvarTipoViagem :23</td><td>usuario</td><td>dashboard.js:88</td></tr>
+    <tr><td>PUT</td><td><code>/usuarios/skin/:idUsuario</code></td><td>usuarios.js:19</td><td>salvarSkin :91</td><td>salvarSkin :31 / limparSkin :41</td><td>usuario, carimbo</td><td>skins.js:181</td></tr>
+    <tr><td>GET</td><td><code>/viagens/tipos</code></td><td>viagens.js:6</td><td>listarTipos :3</td><td>listarTipos :3</td><td>tipo_viagem</td><td>cadastro, dashboard, calculadora</td></tr>
+    <tr><td>GET</td><td><code>/viagens/destinos</code></td><td>viagens.js:10</td><td>listarDestinos :14</td><td>listarDestinos :11</td><td>destino</td><td>home.js:27, sobre.js:7</td></tr>
+    <tr><td>GET</td><td><code>/viagens/custos/:idTipoViagem</code></td><td>viagens.js:14</td><td>listarCustos :25</td><td>listarCustos :24</td><td>custo + destino</td><td>dashboard.js:42, calculadora.js:37</td></tr>
+    <tr><td>POST</td><td><code>/carimbos/registrar</code></td><td>carimbos.js:6</td><td>registrar :3</td><td>buscar :3 + registrar :12</td><td>carimbo</td><td>jogo.js:273</td></tr>
+    <tr><td>GET</td><td><code>/carimbos/skins/:idUsuario</code></td><td>carimbos.js:10</td><td>listarSkins :32</td><td>listarSkins :22</td><td>destino + carimbo</td><td>dashboard.js:57, skins.js:83, sobre.js:41</td></tr>
+    <tr><td>GET</td><td><code>/fotos/:idDestino</code></td><td>fotos.js:10</td><td>listarPorDestino :3</td><td>listarPorDestino :3</td><td>foto + destino</td><td>sobre.js:106</td></tr>
+    <tr><td>GET</td><td><code>/fotos/familia</code></td><td>fotos.js:6</td><td>listarFamilia :20</td><td>listarFamilia :15</td><td>foto</td><td>sobre.js:106</td></tr>
+  </table>
+    <h3>Códigos de resposta</h3>
+  <table class="tab">
+    <tr><th>Código</th><th>Quando</th><th>Exemplo</th></tr>
+    <tr><td><b>200</b></td><td>Deu certo (<code>res.json</code>)</td><td>Qualquer busca que funcionou</td></tr>
+    <tr><td><b>400</b></td><td>Dado inválido, barrado no controller</td><td>id que não é número</td></tr>
+    <tr><td><b>403</b></td><td>Proibido</td><td>Login errado; skin bloqueada</td></tr>
+    <tr><td><b>500</b></td><td>Erro no banco</td><td>E-mail repetido no cadastro (UNIQUE)</td></tr>
+  </table>
+  <p>No front, <code>resposta.ok</code> só é <code>true</code> para os códigos de 200 a 299.</p>
+</section>
+
+<!-- ================= TREINO ================= -->
+<section class="bloco" id="treino">
+  <h2>6. Exercício: criar a KPI "Recorde no jogo"</h2>
+  <p class="lead">Um 5º card no Dashboard com a <b>maior pontuação</b> do usuário no jogo e <b>em que país</b> foi. Ela precisa de rota nova com SQL próprio, então você passa por <b>todas</b> as camadas. É o mesmo roteiro para qualquer rota que você for criar.</p>
+  <div class="dica">Faça numa branch separada: <code>git checkout -b treino-kpi</code>. No fim, <code>git checkout main</code> e <code>git branch -D treino-kpi</code>. <b>Regra:</b> tente cada passo antes de abrir o gabarito.</div>
+
+
+  <div id="treino-passos"></div>
+
+  <h3 style="margin-top:30px">Checklist para qualquer rota nova</h3>
+  <div class="barra"><div id="barra-check"></div></div>
+  <ul class="checklist" id="checklist"></ul>
+
+  <h3 style="margin-top:30px">Para praticar depois</h3>
+  <div class="cartoes">
+    <div class="cartao"><span class="etq front">só front</span><h3>Destino mais caro</h3><p>Use o vetor <code>destinos</code> que já existe em <code>mostrarDados()</code>. Copie a lógica do mais barato (<code>dashboard.js:127-128</code> e <code>148-151</code>) trocando <code>&lt;</code> por <code>&gt;</code>. Nem toda KPI precisa ir ao banco: às vezes o dado já está na memória.</p></div>
+    <div class="cartao"><span class="etq banco">agregação</span><h3>Média da diária</h3><p><code>GET /viagens/media/:idTipoViagem</code> com <code>SELECT ROUND(AVG(valor_diaria), 2) AS media FROM custo WHERE fk_tipo_viagem = ...</code>. O resultado vem como texto: use <code>Number()</code>. Chame de novo em <code>trocarTipo()</code>.</p></div>
+    <div class="cartao"><span class="etq back">escrita</span><h3>Destino favorito</h3><p><code>ALTER TABLE usuario ADD fk_favorito INT</code>, rota <code>PUT /usuarios/favorito/:idUsuario</code> com <code>{ idDestinoServer }</code>, copiando o padrão de <code>salvarSkin</code>.</p></div>
+  </div>
+</section>
+
+<!-- ================= PERGUNTAS ================= -->
+<section class="bloco" id="perguntas">
+  <h2>7. Perguntas para fixar</h2>
+  <p class="lead">Tente responder antes de virar. Clique no cartão (ou <kbd>espaço</kbd>) para ver a resposta; <kbd>←</kbd> <kbd>→</kbd> trocam de pergunta quando o mouse está aqui.</p>
+  <div class="flash-area">
+    <div class="flash" id="flash"><div class="dentro">
+      <div class="face frente"><div class="q" id="flash-q"></div><div class="dica-virar">Clique para ver a resposta</div></div>
+      <div class="face verso"><div class="rotulo">Resposta</div><div id="flash-r"></div></div>
+    </div></div>
+    <div class="flash-ctrl">
+      <button class="btn" id="flash-ant">← Anterior</button>
+      <button class="btn prim" id="flash-prox">Próxima →</button>
+      <span class="contador" id="flash-cont"></span>
+      <button class="btn" id="flash-mist" style="margin-left:auto">Embaralhar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUTUCAR ================= -->
+<section class="bloco" id="cutucar">
+  <h2>8. Limitações conhecidas e próximos passos</h2>
+  <p class="lead">O projeto segue a arquitetura base da web-data-viz. Estes pontos funcionam, mas valem atenção se você for usar a API num projeto seu.</p>
+  <div class="cartoes">
+    <div class="cartao"><h3><code>res.render("index")</code></h3><p>Em <code>routes/index.js</code>. O projeto não tem view engine, mas nunca quebra: o <code>express.static</code> (<code>app.js:26</code>) vem antes do <code>indexRouter</code> (<code>app.js:30</code>) e já entrega o <code>index.html</code>. É herança do legado.</p></div>
+    <div class="cartao"><h3>Senha em texto puro</h3><p>Segue a arquitetura base. Próximo passo: guardar um hash (bcrypt) e comparar o hash no login.</p></div>
+    <div class="cartao"><h3>A API não confere o login</h3><p>A sessão vive no <code>sessionStorage</code>. Dá para chamar <code>/carimbos/skins/1</code> direto. Próximo passo: token no servidor (JWT).</p></div>
+    <div class="cartao"><h3><code>config.js:24-28</code></h3><p>Com erro, chama <code>reject</code> e depois <code>resolve</code>. Não dá problema porque a Promise só aceita o primeiro, mas o ideal seria um <code>return</code> depois do <code>reject</code>.</p></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- =====================================================================
+     TRECHOS DE CÓDIGO (copiados da main cff2551)
+     ===================================================================== -->
+<script type="text/plain" id="p-app" data-arquivo="app.js" data-inicio="1">// var ambiente_processo = 'producao';
+var ambiente_processo = 'desenvolvimento';
+
+var caminho_env = ambiente_processo === 'producao' ? '.env' : '.env.dev';
+// Acima, temos o uso do operador ternário para definir o caminho do arquivo .env
+// A sintaxe do operador ternário é: condição ? valor_se_verdadeiro : valor_se_falso
+
+require("dotenv").config({ path: caminho_env });
+
+var express = require("express");
+var cors = require("cors");
+var path = require("path");
+var PORTA_APP = process.env.APP_PORT;
+var HOST_APP = process.env.APP_HOST;
+
+var app = express();
+
+var indexRouter = require("./src/routes/index");
+var usuarioRouter = require("./src/routes/usuarios");
+var viagensRouter = require("./src/routes/viagens");
+var carimbosRouter = require("./src/routes/carimbos");
+var fotosRouter = require("./src/routes/fotos");
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(express.static(path.join(__dirname, "public")));
+
+app.use(cors());
+
+app.use("/", indexRouter);
+app.use("/usuarios", usuarioRouter);
+app.use("/viagens", viagensRouter);
+app.use("/carimbos", carimbosRouter);
+app.use("/fotos", fotosRouter);
+
+app.listen(PORTA_APP, function () {</script>
+
+<script type="text/plain" id="p-env" data-arquivo=".env.example (copie como .env.dev)" data-inicio="11">AMBIENTE_PROCESSO=desenvolvimento
+
+# Configurações de conexão com o banco de dados
+# DB_HOST: o endereço da máquina onde o MySQL roda (o IP da VM, ou localhost)
+DB_HOST=localhost
+DB_DATABASE='passport'
+DB_USER='seu_usuario'
+DB_PASSWORD='sua_senha'
+DB_PORT=3306
+
+# Configurações do servidor de aplicação
+APP_PORT=3333
+APP_HOST=localhost</script>
+
+<script type="text/plain" id="p-config" data-arquivo="src/database/config.js" data-inicio="1">var mysql = require("mysql2");
+
+// CONEXÃO DO BANCO MYSQL SERVER
+var mySqlConfig = {
+    host: process.env.DB_HOST,
+    database: process.env.DB_DATABASE,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    port: process.env.DB_PORT
+};
+
+function executar(instrucao, valores) {
+
+    if (process.env.AMBIENTE_PROCESSO !== "producao" && process.env.AMBIENTE_PROCESSO !== "desenvolvimento") {
+        console.log("\nO AMBIENTE (produção OU desenvolvimento) NÃO FOI DEFINIDO EM .env OU dev.env OU app.js\n");
+        return Promise.reject("AMBIENTE NÃO CONFIGURADO EM .env");
+    }
+
+    return new Promise(function (resolve, reject) {
+        var conexao = mysql.createConnection(mySqlConfig);
+        conexao.connect();
+        conexao.query(instrucao, valores, function (erro, resultados) {
+            conexao.end();
+            if (erro) {
+                reject(erro);
+            }
+            console.log(resultados);
+            resolve(resultados);
+        });
+        conexao.on('error', function (erro) {
+            return ("ERRO NO MySQL SERVER: ", erro.sqlMessage);
+        });
+    });
+}</script>
+
+<!-- ---------- LOGIN ---------- -->
+<script type="text/plain" id="l-form" data-arquivo="public/login.html" data-inicio="52"><form class="formulario" onsubmit="entrar(); return false;" novalidate></script>
+
+<script type="text/plain" id="l-valida" data-arquivo="public/login.html" data-inicio="98">function entrar() {
+    cardErro.style.display = "none";
+    div_erros_login.style.display = "none";
+
+    aguardar();
+
+    var emailVar = email_input.value;
+    var senhaVar = senha_input.value;
+
+    if (emailVar == "" || senhaVar == "") {
+        cardErro.style.display = "block";
+        mensagem_erro.innerHTML = "Preencha o e-mail e a senha para entrar.";
+        finalizarAguardar();
+        setTimeout(sumirMensagem, 5000);
+        return false;
+    }</script>
+
+<script type="text/plain" id="l-fetch" data-arquivo="public/login.html" data-inicio="115">fetch("/usuarios/autenticar", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        emailServer: emailVar,
+        senhaServer: senhaVar
+    })
+}).then(function (resposta) {</script>
+
+<script type="text/plain" id="app-usuarios" data-arquivo="app.js" data-inicio="19">var usuarioRouter = require("./src/routes/usuarios");
+var viagensRouter = require("./src/routes/viagens");
+var carimbosRouter = require("./src/routes/carimbos");
+var fotosRouter = require("./src/routes/fotos");
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(express.static(path.join(__dirname, "public")));
+
+app.use(cors());
+
+app.use("/", indexRouter);
+app.use("/usuarios", usuarioRouter);
+app.use("/viagens", viagensRouter);
+app.use("/carimbos", carimbosRouter);</script>
+
+<script type="text/plain" id="r-usuarios" data-arquivo="src/routes/usuarios.js" data-inicio="1">var express = require("express");
+var router = express.Router();
+
+var usuarioController = require("../controllers/usuarioController");
+
+//Recebendo os dados do html e direcionando para a função cadastrar de usuarioController.js
+router.post("/cadastrar", function (req, res) {
+    usuarioController.cadastrar(req, res);
+})
+
+router.post("/autenticar", function (req, res) {
+    usuarioController.autenticar(req, res);
+});
+
+router.put("/tipo/:idUsuario", function (req, res) {
+    usuarioController.salvarTipoViagem(req, res);
+});
+
+router.put("/skin/:idUsuario", function (req, res) {
+    usuarioController.salvarSkin(req, res);
+});
+
+module.exports = router;</script>
+
+<script type="text/plain" id="l-ctrl" data-arquivo="src/controllers/usuarioController.js" data-inicio="3">function autenticar(req, res) {
+    var email = req.body.emailServer;
+    var senha = req.body.senhaServer;
+
+    if (typeof email != "string" || typeof senha != "string") {res.status(400).send("E-mail e senha precisam ser textos!")} else {
+        usuarioModel.autenticar(email, senha)
+            .then(
+                function (resultadoAutenticar) {
+                    console.log(`\nResultados encontrados: ${resultadoAutenticar.length}`);
+                    console.log(`Resultados: ${JSON.stringify(resultadoAutenticar)}`); // transforma JSON em String
+
+                    if (resultadoAutenticar.length == 1) {
+                        res.json({
+                            id: resultadoAutenticar[0].id,
+                            email: resultadoAutenticar[0].email,
+                            nome: resultadoAutenticar[0].nome,
+                            tipoViagem: resultadoAutenticar[0].fk_tipo_viagem,
+                            skin: {
+                                id: resultadoAutenticar[0].fk_skin,
+                                corFundo: resultadoAutenticar[0].cor_fundo,
+                                corBotao: resultadoAutenticar[0].cor_botao,
+                                fonte: resultadoAutenticar[0].fonte
+                            }
+                        });
+                    } else if (resultadoAutenticar.length == 0) {
+                        res.status(403).send("Email e/ou senha inválido(s)");
+                    } else {
+                        res.status(403).send("Mais de um usuário com o mesmo login e senha!");
+                    }
+                }
+            ).catch(
+                function (erro) {
+                    console.log(erro);
+                    console.log("\nHouve um erro ao realizar o login! Erro: ", erro.sqlMessage);
+                    res.status(500).json(erro.sqlMessage);
+                }
+            );
+    }
+}</script>
+
+<script type="text/plain" id="l-model" data-arquivo="src/models/usuarioModel.js" data-inicio="3">function autenticar(email, senha) {
+        var instrucaoSql= `
+        SELECT u.id, u.nome, u.email, u.fk_tipo_viagem, u.fk_skin,
+               d.cor_fundo, d.cor_botao, d.fonte
+        FROM usuario AS u
+        LEFT JOIN destino AS d ON u.fk_skin = d.id
+        WHERE u.email = ? AND u.senha = ?;
+    `;
+    console.log("Executando a instrução SQL de login para o e-mail: " + email);
+    return database.executar(instrucaoSql, [email, senha]);
+}</script>
+
+<script type="text/plain" id="l-sql" data-arquivo="o que o MySQL recebe (os ? já trocados)" data-inicio="1">SELECT u.id, u.nome, u.email, u.fk_tipo_viagem, u.fk_skin,
+       d.cor_fundo, d.cor_botao, d.fonte
+FROM usuario AS u
+LEFT JOIN destino AS d ON u.fk_skin = d.id
+WHERE u.email = 'viajante@email.com' AND u.senha = 'Senha#123';</script>
+
+<script type="text/plain" id="l-resp" data-arquivo="resposta JSON que chega no front" data-inicio="1">{
+    "id": 1,
+    "email": "viajante@email.com",
+    "nome": "Viajante",
+    "tipoViagem": 2,
+    "skin": { "id": 3, "corFundo": "#2A0A0A", "corBotao": "#F1BF00", "fonte": "Silkscreen" }
+}</script>
+
+<script type="text/plain" id="l-front" data-arquivo="public/login.html" data-inicio="124">}).then(function (resposta) {
+
+    if (resposta.ok) {
+        resposta.json().then(json => {
+            sessionStorage.EMAIL_USUARIO = json.email;
+            sessionStorage.NOME_USUARIO = json.nome;
+            sessionStorage.ID_USUARIO = json.id;
+            sessionStorage.TIPO_VIAGEM_USUARIO = json.tipoViagem;
+
+            if (json.skin.id == null) {
+                guardarSkin(SKIN_PADRAO);
+            } else {
+                guardarSkin(json.skin);
+            }
+
+            setTimeout(function () {
+                window.location = "./dashboard/dashboard.html";
+            }, 1000);
+
+        });
+
+    } else {
+        resposta.text().then(texto => {
+            console.error(texto);
+            finalizarAguardar(texto);
+        });
+    }</script>
+
+<!-- ---------- CADASTRO ---------- -->
+<script type="text/plain" id="c-valida" data-arquivo="public/cadastro.html" data-inicio="123">var nomeVar = nome_input.value;
+var emailVar = email_input.value;
+var senhaVar = senha_input.value;
+var confirmacaoSenhaVar = confirmacao_senha_input.value;
+var tipoViagemVar = tipo_viagem_select.value;
+
+// Verificando se há algum campo em branco
+if (
+  nomeVar == "" ||
+  emailVar == "" ||
+  senhaVar == "" ||
+  confirmacaoSenhaVar == "" ||
+  tipoViagemVar == ""
+) {
+  mostrarMensagem("Preencha todos os campos para se cadastrar.", "negado");
+  return false;
+}
+
+if (!senhaEhForte(senhaVar)) {
+  mostrarMensagem("A senha ainda não é forte: confira as regras embaixo do campo.", "negado");
+  return false;
+}
+
+if (senhaVar != confirmacaoSenhaVar) {
+  mostrarMensagem("A senha e a confirmação da senha estão diferentes.", "negado");
+  return false;
+}</script>
+
+<script type="text/plain" id="c-senha" data-arquivo="public/cadastro.html" data-inicio="190">function analisarSenha(senha) {
+  var temMaiuscula = false;
+  var temMinuscula = false;
+  var temNumero = false;
+  var temEspecial = false;
+
+  for (var i = 0; i < senha.length; i++) {
+    var caractere = senha[i];
+
+    var ehMaiuscula = caractere != caractere.toLowerCase();
+    var ehMinuscula = caractere != caractere.toUpperCase();
+    var ehNumero = caractere >= "0" && caractere <= "9";
+
+    if (ehMaiuscula) {
+      temMaiuscula = true;
+    } else if (ehMinuscula) {
+      temMinuscula = true;
+    } else if (ehNumero) {
+      temNumero = true;
+    } else if (caractere != " ") {
+      temEspecial = true;
+    }
+  }
+
+  return {
+    tamanho: senha.length >= SENHA_MINIMO && senha.length <= SENHA_MAXIMO,
+    maiuscula: temMaiuscula,
+    minuscula: temMinuscula,
+    numero: temNumero,
+    especial: temEspecial
+  };
+}</script>
+
+<script type="text/plain" id="c-fetch" data-arquivo="public/cadastro.html" data-inicio="152">fetch("/usuarios/cadastrar", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    // crie um atributo que recebe o valor recuperado aqui
+    // Agora vá para o arquivo routes/usuario.js
+    nomeServer: nomeVar,
+    emailServer: emailVar,
+    senhaServer: senhaVar,
+    tipoViagemServer: tipoViagemVar
+  }),
+})</script>
+
+<script type="text/plain" id="c-ctrl" data-arquivo="src/controllers/usuarioController.js" data-inicio="43">function cadastrar(req, res) {
+    // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
+    var nome = req.body.nomeServer;
+    var email = req.body.emailServer;
+    var senha = req.body.senhaServer;
+    var tipoViagem = Number(req.body.tipoViagemServer);
+
+    // Faça as validações dos valores
+    if (typeof nome != "string" || typeof email != "string" || typeof senha != "string") { res.status(400).send("Nome, e-mail e senha precisam ser textos!")
+    } else if (isNaN(tipoViagem)) {
+        res.status(400).send("Escolha um tipo de viagem!");
+    } else {
+        usuarioModel.cadastrar(nome, email, senha, tipoViagem)
+            .then(
+                function (resultado) {
+                    res.json(resultado);
+                }
+            ).catch(
+                function (erro) {
+                    console.log(erro);
+                    console.log(
+                        "\nHouve um erro ao realizar o cadastro! Erro: ",
+                        erro.sqlMessage
+                    );
+                    res.status(500).json(erro.sqlMessage);
+                }
+            );
+    }
+}</script>
+
+<script type="text/plain" id="c-model" data-arquivo="src/models/usuarioModel.js" data-inicio="15">function cadastrar(nome, email, senha, tipoViagem) {
+        var instrucaoSql = `
+        INSERT INTO usuario (nome, email, senha, fk_tipo_viagem) VALUES (?, ?, ?, ?);
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql, [nome, email, senha, tipoViagem]);
+}</script>
+
+<script type="text/plain" id="c-sql" data-arquivo="o que o MySQL recebe" data-inicio="1">INSERT INTO usuario (nome, email, senha, fk_tipo_viagem)
+VALUES ('Viajante', 'viajante@email.com', 'Senha#123', 2);</script>
+
+<script type="text/plain" id="c-resp" data-arquivo="resposta JSON (resultado de um INSERT)" data-inicio="1">{
+    "fieldCount": 0,
+    "affectedRows": 1,
+    "insertId": 1,
+    "info": "",
+    "serverStatus": 2,
+    "warningStatus": 0
+}</script>
+
+<script type="text/plain" id="c-front" data-arquivo="public/cadastro.html" data-inicio="166">.then(function (resposta) {
+  console.log("resposta: ", resposta);
+
+  if (resposta.ok) {
+    mostrarMensagem("Cadastro realizado com sucesso! Indo para a tela de login...", "aprovado");
+
+    setTimeout(() => {
+      window.location = "login.html";
+    }, 2000);
+  } else {
+    throw "Houve um erro ao tentar realizar o cadastro!";
+  }
+})
+.catch(function (resposta) {
+  console.log(`#ERRO: ${resposta}`);
+  mostrarMensagem("Não foi possível fazer o cadastro. Tente de novo.", "negado");
+});</script>
+
+<!-- ---------- DASHBOARD: CUSTOS ---------- -->
+<script type="text/plain" id="d-onload" data-arquivo="public/dashboard/dashboard.html + public/js/dashboard.js" data-inicio="1"><!-- dashboard.html, linha 24 -->
+<body class="glass-sidebar-page" onload="montarSidebar('dashboard'), validarSessao(), carregarDashboard()">
+
+// dashboard.js, linhas 10 a 13
+function carregarDashboard() {
+    carregarTiposDeViagem();
+    carregarCarimbos();
+}</script>
+
+<script type="text/plain" id="d-tipos" data-arquivo="public/js/dashboard.js" data-inicio="15">function carregarTiposDeViagem() {
+    fetch("/viagens/tipos")
+        .then(function (resposta) {
+            return resposta.json();
+        })
+        .then(function (tipos) {
+            var tipoPreferido = Number(sessionStorage.TIPO_VIAGEM_USUARIO);
+            var html = "";
+
+            for (var i = 0; i < tipos.length; i++) {
+                if (tipos[i].id == tipoPreferido) {
+                    html += `<option value="${tipos[i].id}" selected>${tipos[i].nome}</option>`;
+                } else {
+                    html += `<option value="${tipos[i].id}">${tipos[i].nome}</option>`;
+                }
+            }
+
+            select_tipo.innerHTML = html;
+            carregarCustos(select_tipo.value);
+        })</script>
+
+<script type="text/plain" id="d-fetch" data-arquivo="public/js/dashboard.js" data-inicio="41">function carregarCustos(idTipoViagem) {
+    fetch("/viagens/custos/" + idTipoViagem)
+        .then(function (resposta) {
+            return resposta.json();
+        })
+        .then(function (resultado) {
+            destinos = resultado;
+            mostrarDados();
+        })
+        .catch(function (erro) {
+            mostrarAviso("Não foi possível buscar os custos no banco.");
+            console.log(erro);
+        });
+}</script>
+
+<script type="text/plain" id="r-viagens" data-arquivo="src/routes/viagens.js" data-inicio="1">var express = require("express");
+var router = express.Router();
+
+var viagemController = require("../controllers/viagemController");
+
+router.get("/tipos", function (req, res) {
+    viagemController.listarTipos(req, res);
+});
+
+router.get("/destinos", function (req, res) {
+    viagemController.listarDestinos(req, res);
+});
+
+router.get("/custos/:idTipoViagem", function (req, res) {
+    viagemController.listarCustos(req, res);
+});
+
+module.exports = router;</script>
+
+<script type="text/plain" id="d-ctrl" data-arquivo="src/controllers/viagemController.js" data-inicio="25">function listarCustos(req, res) {
+    var idTipoViagem = Number(req.params.idTipoViagem);
+
+    if (isNaN(idTipoViagem)) {
+        res.status(400).send("O tipo de viagem precisa ser um número");
+    } else {
+        viagemModel.listarCustos(idTipoViagem)
+            .then(function (resultado) {
+                res.json(resultado);
+            })
+            .catch(function (erro) {
+                console.log("\nHouve um erro ao listar os custos! Erro: ", erro.sqlMessage);
+                res.status(500).json(erro.sqlMessage);
+            });
+    }
+}</script>
+
+<script type="text/plain" id="d-model" data-arquivo="src/models/viagemModel.js" data-inicio="24">function listarCustos(idTipoViagem) {
+    var instrucaoSql = `
+        SELECT d.id, d.pais, d.cidades, d.melhor_epoca, d.moeda, d.cotacao_real,
+               DATE_FORMAT(d.inicio_viagem, '%m/%Y') AS ida,
+               DATE_FORMAT(d.fim_viagem, '%m/%Y') AS volta,
+               c.valor_voo, c.valor_diaria
+        FROM custo AS c
+        JOIN destino AS d ON c.fk_destino = d.id
+        WHERE c.fk_tipo_viagem = ${idTipoViagem}
+        ORDER BY d.inicio_viagem;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}</script>
+
+<script type="text/plain" id="d-sql" data-arquivo="o que o MySQL recebe (tipo 2 = Low cost)" data-inicio="1">SELECT d.id, d.pais, d.cidades, d.melhor_epoca, d.moeda, d.cotacao_real,
+       DATE_FORMAT(d.inicio_viagem, '%m/%Y') AS ida,
+       DATE_FORMAT(d.fim_viagem, '%m/%Y') AS volta,
+       c.valor_voo, c.valor_diaria
+FROM custo AS c
+JOIN destino AS d ON c.fk_destino = d.id
+WHERE c.fk_tipo_viagem = 2
+ORDER BY d.inicio_viagem;</script>
+
+<script type="text/plain" id="d-resp" data-arquivo="resposta JSON (primeiros 2 de 7 objetos)" data-inicio="1">[
+    {
+        "id": 1, "pais": "Chile", "cidades": "Atacama",
+        "melhor_epoca": "Março a maio e setembro a novembro",
+        "moeda": "CLP", "cotacao_real": "0.005800",
+        "ida": "11/2016", "volta": "02/2017",
+        "valor_voo": "1900.00", "valor_diaria": "230.00"
+    },
+    {
+        "id": 2, "pais": "Argentina", "cidades": "Mendoza",
+        "melhor_epoca": "Março e abril (vindima)",
+        "moeda": "ARS", "cotacao_real": "0.005500",
+        "ida": "12/2023", "volta": "01/2024",
+        "valor_voo": "1400.00", "valor_diaria": "170.00"
+    }
+]</script>
+
+<script type="text/plain" id="d-calc" data-arquivo="public/js/dashboard.js" data-inicio="120">    var dias = lerDias();
+    var voo = voosPorTipo[lerNomeDoTipo()];
+
+    var nomes = [];
+    var voos = [];
+    var hospedagens = [];
+
+    var indiceMaisBarato = 0;
+    var menorCusto = calcularCustoPorPessoa(destinos[0].valor_voo, destinos[0].valor_diaria, dias);
+    var indiceVooMaisBarato = 0;
+
+    var linhasDaTabela = "";
+
+    for (var i = 0; i < destinos.length; i++) {
+        var destino = destinos[i];
+        var hospedagem = Number(destino.valor_diaria) * dias;
+        var porPessoa = calcularCustoPorPessoa(destino.valor_voo, destino.valor_diaria, dias);
+        var naMoedaLocal = converterParaMoedaLocal(porPessoa, destino.cotacao_real);
+
+        var quando = destino.ida;
+        if (destino.volta != destino.ida) {
+            quando += " a " + destino.volta;
+        }
+
+        nomes.push(destino.pais);
+        voos.push(Number(destino.valor_voo));
+        hospedagens.push(hospedagem);
+
+        if (porPessoa < menorCusto) {
+            menorCusto = porPessoa;
+            indiceMaisBarato = i;
+        }
+
+        if (Number(destino.valor_voo) < Number(destinos[indiceVooMaisBarato].valor_voo)) {
+            indiceVooMaisBarato = i;
+        }</script>
+
+<script type="text/plain" id="d-custos" data-arquivo="public/js/custos.js" data-inicio="1">function calcularCustoPorPessoa(valorVoo, valorDiaria, dias) {
+    return Number(valorVoo) + Number(valorDiaria) * Number(dias);
+}
+
+function calcularCustoTotal(custoPorPessoa, pessoas) {
+    return custoPorPessoa * Number(pessoas);
+}
+
+function converterParaMoedaLocal(valorEmReais, cotacao) {
+    return valorEmReais / Number(cotacao);
+}
+
+function formatarDinheiro(valor, moeda) {
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: moeda });
+}</script>
+
+<script type="text/plain" id="d-kpis" data-arquivo="public/js/dashboard.js" data-inicio="170">    var maisBarato = destinos[indiceMaisBarato];
+    var vooMaisBarato = destinos[indiceVooMaisBarato];
+
+    b_kpi_barato.innerHTML = maisBarato.pais;
+    span_kpi_barato.innerHTML = formatarDinheiro(menorCusto, "BRL") + " por pessoa";
+
+    b_kpi_voo.innerHTML = vooMaisBarato.pais;
+    span_kpi_voo.innerHTML = formatarDinheiro(Number(vooMaisBarato.valor_voo), "BRL") + " ida e volta";
+
+    b_kpi_epoca.innerHTML = maisBarato.melhor_epoca;
+    span_kpi_epoca.innerHTML = "para ir a " + maisBarato.pais;
+
+    caption_tipo.innerHTML = "Tipo de viagem: <b>" + lerNomeDoTipo() + "</b> · " + dias + " dias · voo na classe " + voo.classe.toLowerCase();
+    th_voo.innerHTML = "Voo (" + voo.classe + ")";
+    span_legenda_voo.innerHTML = "Classe " + voo.classe.toLowerCase() + ", " + voo.criterio + ".";
+    th_hospedagem.innerHTML = "Hospedagem (" + dias + " dias)";
+    tbody_destinos.innerHTML = linhasDaTabela;
+    h2_grafico.innerHTML = "Custo por pessoa em " + dias + " dias";
+
+    desenharGrafico(nomes, voos, hospedagens, dias);</script>
+
+<script type="text/plain" id="d-graf" data-arquivo="public/js/dashboard.js" data-inicio="197">function desenharGrafico(nomes, voos, hospedagens, dias) {
+    if (grafico != null) {
+        grafico.destroy();
+    }
+
+    var corTexto = lerVariavelCss("--cor-texto");
+    var corGrade = lerVariavelCss("--cor-borda");
+
+    Chart.defaults.font.family = lerVariavelCss("--fonte-texto");
+    Chart.defaults.font.size = 16;
+    Chart.defaults.color = corTexto;
+
+    grafico = new Chart(canvas_custos, {
+        type: "bar",
+        data: {
+            labels: nomes,
+            datasets: [
+                { label: "Voo (ida e volta)", data: voos, backgroundColor: lerVariavelCss("--cor-destaque") },
+                { label: "Hospedagem (" + dias + " dias)", data: hospedagens, backgroundColor: lerVariavelCss("--cor-texto-apagado") }
+            ]
+        },
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    stacked: true,</script>
+
+<script type="text/plain" id="d-dias" data-arquivo="public/dashboard/dashboard.html + public/js/dashboard.js" data-inicio="1"><!-- dashboard.html, linhas 42 a 44 -->
+<label><input type="radio" name="dias" value="7" checked onchange="mostrarDados()"> 7</label>
+<label><input type="radio" name="dias" value="15" onchange="mostrarDados()"> 15</label>
+<label><input type="radio" name="dias" value="30" onchange="mostrarDados()"> 30</label>
+
+// dashboard.js, linhas 99 a 109
+function lerDias() {
+    var opcoes = document.getElementsByName("dias");
+
+    for (var i = 0; i < opcoes.length; i++) {
+        if (opcoes[i].checked) {
+            return Number(opcoes[i].value);
+        }
+    }
+
+    return 7;
+}</script>
+
+<!-- ---------- KPI CARIMBOS ---------- -->
+<script type="text/plain" id="k-html" data-arquivo="public/dashboard/dashboard.html" data-inicio="66"><article class="kpi">
+    <small>Seus carimbos</small>
+    <b id="span_kpi_carimbos">...</b>
+    <div id="div_kpi_selos" class="selos-mini"></div>
+    <a href="../jogo/inicio.html">Ganhar mais no jogo</a>
+</article></script>
+
+<script type="text/plain" id="k-fetch" data-arquivo="public/js/dashboard.js" data-inicio="56">function carregarCarimbos() {
+    fetch("/carimbos/skins/" + sessionStorage.ID_USUARIO)
+        .then(function (resposta) {
+            return resposta.json();
+        })</script>
+
+<script type="text/plain" id="r-carimbos" data-arquivo="src/routes/carimbos.js" data-inicio="1">var express = require("express");
+var router = express.Router();
+
+var carimboController = require("../controllers/carimboController");
+
+router.post("/registrar", function (req, res) {
+    carimboController.registrar(req, res);
+});
+
+router.get("/skins/:idUsuario", function (req, res) {
+    carimboController.listarSkins(req, res);
+});
+
+module.exports = router;</script>
+
+<script type="text/plain" id="k-ctrl" data-arquivo="src/controllers/carimboController.js" data-inicio="32">function listarSkins(req, res) {
+    var idUsuario = Number(req.params.idUsuario);
+
+    if (isNaN(idUsuario)) {
+        res.status(400).send("O id do usuário precisa ser um número");
+    } else {
+        carimboModel.listarSkins(idUsuario)
+            .then(function (resultado) {
+                res.json(resultado);
+            })
+            .catch(function (erro) {
+                console.log("\nHouve um erro ao listar as skins! Erro: ", erro.sqlMessage);
+                res.status(500).json(erro.sqlMessage);
+            });
+    }
+}</script>
+
+<script type="text/plain" id="k-model" data-arquivo="src/models/carimboModel.js" data-inicio="22">function listarSkins(idUsuario) {
+    var instrucaoSql = `
+        SELECT d.id, d.pais, d.cor_fundo, d.cor_botao, d.fonte,
+               c.fk_destino IS NOT NULL AS liberada
+        FROM destino AS d
+        LEFT JOIN carimbo AS c ON c.fk_destino = d.id AND c.fk_usuario = ${idUsuario}
+        ORDER BY d.id;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}</script>
+
+<script type="text/plain" id="k-sql" data-arquivo="o que o MySQL recebe (usuário 1)" data-inicio="1">SELECT d.id, d.pais, d.cor_fundo, d.cor_botao, d.fonte,
+       c.fk_destino IS NOT NULL AS liberada
+FROM destino AS d
+LEFT JOIN carimbo AS c ON c.fk_destino = d.id AND c.fk_usuario = 1
+ORDER BY d.id;</script>
+
+<script type="text/plain" id="k-front" data-arquivo="public/js/dashboard.js" data-inicio="61">        .then(function (lista) {
+            var quantos = 0;
+            var quadradinhos = "";
+
+            for (var i = 0; i < lista.length; i++) {
+                if (lista[i].liberada == 1) {
+                    quantos++;
+                    quadradinhos += `<span class="selo-mini cheio" title="${lista[i].pais}"></span>`;
+                } else {
+                    quadradinhos += `<span class="selo-mini" title="${lista[i].pais}"></span>`;
+                }
+            }
+
+            span_kpi_carimbos.innerHTML = quantos + " de " + lista.length;
+            div_kpi_selos.innerHTML = quadradinhos;
+        })
+        .catch(function (erro) {
+            span_kpi_carimbos.innerHTML = "?";
+            console.log(erro);
+        });
+}</script>
+
+<!-- ---------- JOGO ---------- -->
+<script type="text/plain" id="j-fases" data-arquivo="public/js/fases.js" data-inicio="23">var fases = [
+    {
+        idDestino: 1,
+        nome: "Atacama",
+        pais: "Chile",
+        fundo: PASTA_FUNDOS + "atacama.png",
+        carimbo: PASTA_CARIMBOS + "atacama.png",
+        bandeira: PASTA_BANDEIRAS + "atacama.png",
+        cartao: PASTA_INICIO + "cartao-atacama.png",
+        tempoTravessia: 1800,
+        meta: 5,
+        obstaculos: [obstaculoCacto, obstaculoPedra]
+    },</script>
+
+<script type="text/plain" id="j-laco" data-arquivo="public/js/jogo.js" data-inicio="165">function lacoDoJogo(horario) {
+    if (estado != "jogando") {
+        lacoLigado = false;
+        return;
+    }
+
+    if (horarioAnterior != 0) {
+        var segundos = (horario - horarioAnterior) / 1000;
+        milhas += segundos * MILHAS_POR_SEGUNDO;
+    }
+    horarioAnterior = horario;
+
+    span_milhas.innerHTML = Math.floor(milhas);
+
+    if (houveColisao()) {
+        gameOver();
+        lacoLigado = false;
+        return;
+    }
+
+    requestAnimationFrame(lacoDoJogo);
+}
+
+function houveColisao() {
+    var viajanteEsquerda = img_viajante.offsetLeft + FOLGA_VIAJANTE;
+    var viajanteDireita = img_viajante.offsetLeft + img_viajante.offsetWidth - FOLGA_VIAJANTE;
+
+    var obstaculoEsquerda = img_obstaculo.offsetLeft + obstaculoAtual.folga;
+    var obstaculoDireita = img_obstaculo.offsetLeft + img_obstaculo.offsetWidth - obstaculoAtual.folga;
+
+    var alturaDoPulo = Number(window.getComputedStyle(img_viajante).bottom.replace("px", ""));
+
+    var alturaDoObstaculo = obstaculoAtual.altura - obstaculoAtual.folga;
+
+    var cruzouNaHorizontal = obstaculoEsquerda < viajanteDireita && obstaculoDireita > viajanteEsquerda;
+
+    var estaBaixo = alturaDoPulo < alturaDoObstaculo;
+
+    return cruzouNaHorizontal && estaBaixo;
+}</script>
+
+<script type="text/plain" id="j-carimbo" data-arquivo="public/js/jogo.js" data-inicio="226">function aoObstaculoDarVolta() {
+    if (estado != "jogando") {
+        return;
+    }
+
+    obstaculosPulados++;
+
+    if (obstaculosPulados >= fases[indiceFase].meta) {
+        darCarimbo();
+    } else {
+        sortearObstaculo();
+    }
+
+    atualizarPainel();
+}
+
+function darCarimbo() {
+    var fase = fases[indiceFase];
+
+    carimbos.push(fase.pais);
+    milhasNoCheckpoint = milhas;
+
+    img_obstaculo.classList.remove("andando");
+
+    div_carimbo.innerHTML = `
+        <img src="${fase.carimbo}" alt="" />
+        <p id="p_carimbo">CARIMBADO!<br><b>${fase.pais.toUpperCase()}</b></p>
+    `;
+    div_carimbo.style.display = "block";
+
+    registrarCarimbo(fase.idDestino, Math.floor(milhas));</script>
+
+<script type="text/plain" id="j-fetch" data-arquivo="public/js/jogo.js" data-inicio="272">function registrarCarimbo(idDestino, pontuacao) {
+    fetch("/carimbos/registrar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            idUsuarioServer: sessionStorage.ID_USUARIO,
+            idDestinoServer: idDestino,
+            pontuacaoServer: pontuacao
+        })
+    })</script>
+
+<script type="text/plain" id="j-ctrl" data-arquivo="src/controllers/carimboController.js" data-inicio="3">function registrar(req, res) {
+    var idUsuario = Number(req.body.idUsuarioServer);
+    var idDestino = Number(req.body.idDestinoServer);
+    var pontuacao = Number(req.body.pontuacaoServer);
+
+    if (isNaN(idUsuario) || isNaN(idDestino) || isNaN(pontuacao)) {
+        res.status(400).send("Usuário, destino e pontuação precisam ser números");
+        return;
+    }
+
+    carimboModel.buscar(idUsuario, idDestino)
+        .then(function (carimbosEncontrados) {
+            var novo = carimbosEncontrados.length == 0;
+
+            carimboModel.registrar(idUsuario, idDestino, pontuacao)
+                .then(function () {
+                    res.json({ novo: novo });
+                })
+                .catch(function (erro) {
+                    console.log("\nHouve um erro ao registrar o carimbo! Erro: ", erro.sqlMessage);
+                    res.status(500).json(erro.sqlMessage);
+                });
+        })
+        .catch(function (erro) {
+            console.log("\nHouve um erro ao buscar o carimbo! Erro: ", erro.sqlMessage);
+            res.status(500).json(erro.sqlMessage);
+        });
+}</script>
+
+<script type="text/plain" id="j-model" data-arquivo="src/models/carimboModel.js" data-inicio="3">function buscar(idUsuario, idDestino) {
+    var instrucaoSql = `
+        SELECT fk_destino FROM carimbo
+        WHERE fk_usuario = ${idUsuario} AND fk_destino = ${idDestino};
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function registrar(idUsuario, idDestino, pontuacao) {
+    var instrucaoSql = `
+        INSERT INTO carimbo (fk_usuario, fk_destino, pontuacao)
+        VALUES (${idUsuario}, ${idDestino}, ${pontuacao})
+        ON DUPLICATE KEY UPDATE pontuacao = GREATEST(pontuacao, ${pontuacao});
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}</script>
+
+<script type="text/plain" id="j-sql" data-arquivo="o que o MySQL recebe (usuário 1 carimbou o Chile com 812 milhas)" data-inicio="1">SELECT fk_destino FROM carimbo
+WHERE fk_usuario = 1 AND fk_destino = 1;
+
+INSERT INTO carimbo (fk_usuario, fk_destino, pontuacao)
+VALUES (1, 1, 812)
+ON DUPLICATE KEY UPDATE pontuacao = GREATEST(pontuacao, 812);</script>
+
+<script type="text/plain" id="j-front" data-arquivo="public/js/jogo.js" data-inicio="282">        .then(function (resposta) {
+            if (!resposta.ok) {
+                throw "Erro " + resposta.status;
+            }
+            return resposta.json();
+        })
+        .then(function (resultado) {
+            if (resultado.novo) {
+                p_carimbo.innerHTML += `<br><span class="skin-liberada">SKIN LIBERADA!</span>`;
+
+                montarSeletorDeSkins();
+            }
+        })
+        .catch(function (erro) {
+            console.log("Não foi possível gravar o carimbo no banco: ", erro);
+        });
+}</script>
+
+<script type="text/plain" id="k-resp" data-arquivo="resposta JSON (2 de 7 objetos) + onde o front lê" data-inicio="1">[
+    { "id": 1, "pais": "Chile", "cor_fundo": "#2B1A12", "cor_botao": "#E76F51", "fonte": "Jersey 20", "liberada": 1 },
+    { "id": 3, "pais": "Espanha", "cor_fundo": "#2A0A0A", "cor_botao": "#F1BF00", "fonte": "Silkscreen", "liberada": 0 }
+]
+
+// dashboard.js, linhas 58 a 60: transforma o texto da resposta em vetor
+.then(function (resposta) {
+    return resposta.json();
+})</script>
+
+<script type="text/plain" id="j-resp" data-arquivo="resposta JSON + onde o front lê (jogo.js, linhas 282 a 287)" data-inicio="1">{ "novo": true }
+
+// jogo.js: confere o status e transforma o texto em objeto
+.then(function (resposta) {
+    if (!resposta.ok) {
+        throw "Erro " + resposta.status;
+    }
+    return resposta.json();
+})</script>
+
+<!-- ---------- SKINS ---------- -->
+<script type="text/plain" id="s-trocar" data-arquivo="public/js/skins.js" data-inicio="158">function trocarSkin(id) {
+    var skin = buscarSkin(id);
+
+    if (!skin.liberada) {
+        p_skin_aviso.innerHTML = `Ganhe o carimbo de ${skin.nome} no jogo para liberar esta skin.`;
+        return;
+    }
+
+    aplicarSkin(skin);
+    guardarSkin(skin);
+    salvarSkinNoBanco(skin.id);</script>
+
+<script type="text/plain" id="s-fetch" data-arquivo="public/js/skins.js" data-inicio="180">function salvarSkinNoBanco(idDestino) {
+    fetch("/usuarios/skin/" + sessionStorage.ID_USUARIO, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idDestinoServer: idDestino })
+    }).catch(function (erro) {
+        console.log("Não foi possível salvar a skin no banco: ", erro);
+    });
+}</script>
+
+<script type="text/plain" id="s-ctrl" data-arquivo="src/controllers/usuarioController.js" data-inicio="91">function salvarSkin(req, res) {
+    var idUsuario = Number(req.params.idUsuario);
+    var idDestino = Number(req.body.idDestinoServer);
+
+    if (isNaN(idUsuario) || isNaN(idDestino)) {
+        res.status(400).send("Usuário e skin precisam ser números");
+        return;
+    }
+
+    var promessa;
+    if (idDestino == 0) {
+        promessa = usuarioModel.limparSkin(idUsuario);
+    } else {
+        promessa = usuarioModel.salvarSkin(idUsuario, idDestino);
+    }
+
+    promessa
+        .then(function (resultado) {
+            if (resultado.affectedRows == 0) {
+                res.status(403).send("Essa skin ainda está bloqueada: ganhe o carimbo do destino no jogo.");
+            } else {
+                res.json({ idDestino: idDestino });
+            }
+        })</script>
+
+<script type="text/plain" id="s-model" data-arquivo="src/models/usuarioModel.js" data-inicio="31">function salvarSkin(idUsuario, idDestino) {
+    var instrucaoSql = `
+        UPDATE usuario SET fk_skin = ${idDestino}
+        WHERE id = ${idUsuario}
+          AND EXISTS (SELECT 1 FROM carimbo WHERE fk_usuario = ${idUsuario} AND fk_destino = ${idDestino});
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function limparSkin(idUsuario) {
+    var instrucaoSql = `
+        UPDATE usuario SET fk_skin = NULL WHERE id = ${idUsuario};
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}</script>
+
+<script type="text/plain" id="s-aplicar" data-arquivo="public/js/skins.js" data-inicio="10">function aplicarSkin(skin) {
+    var html = document.documentElement;
+
+    html.setAttribute("data-skin", skin.id);
+
+    if (skin.id == SKIN_PADRAO.id) {
+        html.style.removeProperty("--cor-fundo");
+        html.style.removeProperty("--cor-destaque");
+        html.style.removeProperty("--fonte-texto");
+    } else {
+        html.style.setProperty("--cor-fundo", skin.corFundo);
+        html.style.setProperty("--cor-destaque", skin.corBotao);
+        html.style.setProperty("--fonte-texto", `"${skin.fonte}", sans-serif`);
+    }
+}</script>
+
+<!-- ---------- CARROSSEL ---------- -->
+<script type="text/plain" id="f-html" data-arquivo="public/dashboard/sobre.html" data-inicio="94"><div class="carrossel" aria-label="Fotos de Atacama">
+    <figure class="carrossel-quadro">
+        <img id="img_carrossel_1" src="" alt="" />
+        <figcaption id="fig_legenda_1">Carregando as fotos...</figcaption>
+    </figure>
+    <div class="carrossel-controles">
+        <button class="carrossel-seta" onclick="mudarFoto(1, -1)" aria-label="Foto anterior">&lt;</button>
+        <span id="span_contador_1" class="carrossel-contador"></span>
+        <button class="carrossel-seta" onclick="mudarFoto(1, 1)" aria-label="Próxima foto">&gt;</button>
+    </div>
+</div></script>
+
+<script type="text/plain" id="f-onload" data-arquivo="public/js/sobre.js" data-inicio="1">var ID_ATACAMA = 1;
+var ID_MENDOZA = 2;
+var ID_ESPANHA = 3;
+var ID_PORTUGAL = 4;
+var ID_GIBRALTAR = 5;
+var ID_MOCAMBIQUE = 6;
+var ID_ORLANDO = 7;
+var carrosseis = [];
+var temporizadorCarrossel;
+
+function carregarSobre() {
+    carregarNumeros();
+    carregarMapaDeCarimbos();
+    carregarFotos(ID_ATACAMA);
+    carregarFotos(ID_MENDOZA);
+    carregarFotos(ID_ESPANHA);
+    carregarFotos(ID_PORTUGAL);
+    carregarFotos(ID_GIBRALTAR);
+    carregarFotos(ID_MOCAMBIQUE);
+    carregarFotos(ID_ORLANDO);
+    carregarFotos("familia");
+    iniciarTemporizador();
+}</script>
+
+<script type="text/plain" id="f-fetch" data-arquivo="public/js/sobre.js" data-inicio="105">function carregarFotos(idDestino) {
+    fetch("/fotos/" + idDestino)</script>
+
+<script type="text/plain" id="f-app" data-arquivo="app.js" data-inicio="18">var indexRouter = require("./src/routes/index");
+var usuarioRouter = require("./src/routes/usuarios");
+var viagensRouter = require("./src/routes/viagens");
+var carimbosRouter = require("./src/routes/carimbos");
+var fotosRouter = require("./src/routes/fotos");
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(express.static(path.join(__dirname, "public")));
+
+app.use(cors());
+
+app.use("/", indexRouter);
+app.use("/usuarios", usuarioRouter);
+app.use("/viagens", viagensRouter);
+app.use("/carimbos", carimbosRouter);
+app.use("/fotos", fotosRouter);</script>
+
+<script type="text/plain" id="f-rota" data-arquivo="src/routes/fotos.js" data-inicio="1">var express = require("express");
+var router = express.Router();
+
+var fotoController = require("../controllers/fotoController");
+
+router.get("/familia", function (req, res) {
+    fotoController.listarFamilia(req, res);
+});
+
+router.get("/:idDestino", function (req, res) {
+    fotoController.listarPorDestino(req, res);
+});
+
+module.exports = router;</script>
+
+<script type="text/plain" id="f-ctrl" data-arquivo="src/controllers/fotoController.js" data-inicio="3">function listarPorDestino(req, res) {
+    var idDestino = Number(req.params.idDestino);
+
+    if (isNaN(idDestino)) {
+        res.status(400).send("O destino precisa ser um número");
+    } else {
+        fotoModel.listarPorDestino(idDestino)
+            .then(function (resultado) {
+                res.json(resultado);
+            })
+            .catch(function (erro) {
+                console.log("\nHouve um erro ao listar as fotos! Erro: ", erro.sqlMessage);
+                res.status(500).json(erro.sqlMessage);
+            });
+    }
+}</script>
+
+<script type="text/plain" id="f-model" data-arquivo="src/models/fotoModel.js" data-inicio="3">function listarPorDestino(idDestino) {
+    var instrucaoSql = `
+        SELECT f.id, f.caminho, f.legenda, d.pais, d.cidades
+        FROM foto AS f
+        JOIN destino AS d ON f.fk_destino = d.id
+        WHERE f.fk_destino = ?
+        ORDER BY f.id;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql + "\nCom o destino: " + idDestino);
+    return database.executar(instrucaoSql, [idDestino]);
+}
+
+function listarFamilia() {
+    var instrucaoSql = `
+        SELECT id, caminho, legenda
+        FROM foto
+        WHERE fk_destino IS NULL
+        ORDER BY id;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}</script>
+
+<script type="text/plain" id="f-sql" data-arquivo="o que o MySQL recebe (destino 1 = Chile) + a tabela" data-inicio="1">SELECT f.id, f.caminho, f.legenda, d.pais, d.cidades
+FROM foto AS f
+JOIN destino AS d ON f.fk_destino = d.id
+WHERE f.fk_destino = 1
+ORDER BY f.id;
+
+-- a tabela (script-tabelas.sql, linhas 57 a 63)
+CREATE TABLE foto (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    fk_destino INT,
+    caminho VARCHAR(120) NOT NULL,
+    legenda VARCHAR(80),
+    FOREIGN KEY (fk_destino) REFERENCES destino(id)
+);</script>
+
+<script type="text/plain" id="f-resp" data-arquivo="resposta JSON + onde o front lê (sobre.js, linhas 107 a 112)" data-inicio="1">[
+    { "id": 1, "caminho": "/assets/img/viagens/chile/embarque-em-guarulhos.webp",
+      "legenda": "Embarque no aeroporto de Guarulhos", "pais": "Chile", "cidades": "Atacama" },
+    { "id": 2, "caminho": "/assets/img/viagens/chile/lagoa-e-vulcoes.webp",
+      "legenda": "Lagoa e vulcões no altiplano, Atacama, 2017", "pais": "Chile", "cidades": "Atacama" }
+]
+
+.then(function (resposta) {
+    if (!resposta.ok) {
+        throw "Erro " + resposta.status;
+    }
+    return resposta.json();
+})</script>
+
+<script type="text/plain" id="f-objeto" data-arquivo="public/js/sobre.js" data-inicio="113">        .then(function (lista) {
+            if (lista.length == 0) {
+                document.getElementById("fig_legenda_" + idDestino).innerHTML = "Nenhuma foto cadastrada ainda.";
+                return;
+            }
+
+            var carrossel = {
+                idDestino: idDestino,
+                fotos: lista,
+                atual: 0
+            };
+            carrosseis.push(carrossel);
+            mostrarFoto(carrossel);
+        })
+        .catch(function (erro) {
+            console.log("Erro ao buscar as fotos: ", erro);
+            document.getElementById("fig_legenda_" + idDestino).innerHTML = "Não foi possível carregar as fotos.";
+        });
+}
+
+function buscarCarrossel(idDestino) {
+    for (var i = 0; i < carrosseis.length; i++) {
+        if (carrosseis[i].idDestino == idDestino) {
+            return carrosseis[i];
+        }
+    }
+    return null;
+}
+
+function mostrarFoto(carrossel) {
+    var foto = carrossel.fotos[carrossel.atual];
+    var id = carrossel.idDestino;
+
+    document.getElementById("img_carrossel_" + id).src = foto.caminho;
+    document.getElementById("img_carrossel_" + id).alt = foto.legenda;
+    document.getElementById("fig_legenda_" + id).innerHTML = foto.legenda;
+    document.getElementById("span_contador_" + id).innerHTML = (carrossel.atual + 1) + " / " + carrossel.fotos.length;
+}</script>
+
+<script type="text/plain" id="f-passar" data-arquivo="public/js/sobre.js" data-inicio="152">function passarFoto(carrossel, passo) {
+    carrossel.atual = carrossel.atual + passo;
+
+    if (carrossel.atual >= carrossel.fotos.length) {
+        carrossel.atual = 0;
+    } else if (carrossel.atual < 0) {
+        carrossel.atual = carrossel.fotos.length - 1;
+    }
+
+    mostrarFoto(carrossel);
+}
+
+function mudarFoto(idDestino, passo) {
+    var carrossel = buscarCarrossel(idDestino);
+
+    if (carrossel == null) {
+        return;
+    }
+
+    passarFoto(carrossel, passo);
+    iniciarTemporizador();
+}
+
+function iniciarTemporizador() {
+    clearInterval(temporizadorCarrossel);
+    temporizadorCarrossel = setInterval(function () {
+        for (var i = 0; i < carrosseis.length; i++) {
+            passarFoto(carrosseis[i], 1);
+        }
+    }, 5000);
+}</script>
+
+<!-- ---------- TREINO (gabaritos) ---------- -->
+<script type="text/plain" id="t-sql" data-arquivo="MySQL Workbench / terminal da VM" data-inicio="1">USE passport;
+
+SELECT d.pais, c.pontuacao
+FROM carimbo AS c
+JOIN destino AS d ON c.fk_destino = d.id
+WHERE c.fk_usuario = 1
+ORDER BY c.pontuacao DESC
+LIMIT 1;
+
+-- sem carimbos para testar? crie um na mão:
+INSERT INTO carimbo (fk_usuario, fk_destino, pontuacao) VALUES (1, 3, 2340);</script>
+
+<script type="text/plain" id="t-model" data-arquivo="src/models/carimboModel.js (depois da linha 32)" data-inicio="33">function buscarRecorde(idUsuario) {
+    var instrucaoSql = `
+        SELECT d.pais, c.pontuacao
+        FROM carimbo AS c
+        JOIN destino AS d ON c.fk_destino = d.id
+        WHERE c.fk_usuario = ${idUsuario}
+        ORDER BY c.pontuacao DESC
+        LIMIT 1;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+module.exports = {
+    buscar,
+    registrar,
+    listarSkins,
+    buscarRecorde
+};</script>
+
+<script type="text/plain" id="t-ctrl" data-arquivo="src/controllers/carimboController.js (depois da linha 47)" data-inicio="48">function buscarRecorde(req, res) {
+    var idUsuario = Number(req.params.idUsuario);
+
+    if (isNaN(idUsuario)) {
+        res.status(400).send("O id do usuário precisa ser um número");
+    } else {
+        carimboModel.buscarRecorde(idUsuario)
+            .then(function (resultado) {
+                res.json(resultado);
+            })
+            .catch(function (erro) {
+                console.log("\nHouve um erro ao buscar o recorde! Erro: ", erro.sqlMessage);
+                res.status(500).json(erro.sqlMessage);
+            });
+    }
+}
+
+module.exports = {
+    registrar,
+    listarSkins,
+    buscarRecorde
+};</script>
+
+<script type="text/plain" id="t-rota" data-arquivo="src/routes/carimbos.js (antes do module.exports)" data-inicio="14">router.get("/recorde/:idUsuario", function (req, res) {
+    carimboController.buscarRecorde(req, res);
+});
+
+module.exports = router;</script>
+
+<script type="text/plain" id="t-html" data-arquivo="public/dashboard/dashboard.html (depois da linha 71)" data-inicio="72"><article class="kpi">
+    <small>Recorde no jogo</small>
+    <b id="b_kpi_recorde">...</b>
+    <span id="span_kpi_recorde"></span>
+</article></script>
+
+<script type="text/plain" id="t-js" data-arquivo="public/js/dashboard.js" data-inicio="10">function carregarDashboard() {
+    carregarTiposDeViagem();
+    carregarCarimbos();
+    carregarRecorde();
+}
+
+// ... e a função nova, depois de carregarCarimbos:
+
+function carregarRecorde() {
+    fetch("/carimbos/recorde/" + sessionStorage.ID_USUARIO)
+        .then(function (resposta) {
+            if (!resposta.ok) {
+                throw "Erro " + resposta.status;
+            }
+            return resposta.json();
+        })
+        .then(function (resultado) {
+            if (resultado.length == 0) {
+                b_kpi_recorde.innerHTML = "0 milhas";
+                span_kpi_recorde.innerHTML = "jogue para ter um recorde";
+            } else {
+                b_kpi_recorde.innerHTML = resultado[0].pontuacao.toLocaleString("pt-BR") + " milhas";
+                span_kpi_recorde.innerHTML = "em " + resultado[0].pais;
+            }
+        })
+        .catch(function (erro) {
+            b_kpi_recorde.innerHTML = "?";
+            console.log(erro);
+        });
+}</script>
+
+<script>
+/* =====================================================================
+   destaque de sintaxe simples
+   ===================================================================== */
+var PALAVRAS_JS = "var|function|return|if|else|for|new|true|false|null|undefined|require|this|throw|typeof";
+var PALAVRAS_SQL = "SELECT|FROM|WHERE|AND|OR|JOIN|LEFT|ON|AS|ORDER|BY|DESC|LIMIT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|EXISTS|IS|NOT|NULL|DUPLICATE|KEY|GREATEST|DATE_FORMAT|USE|COUNT|AVG|ROUND|YEAR";
+var RE_TOKENS = new RegExp(
+  "(\\/\\/.*$|--.*$|<!--.*?-->|#\\s.*$)" +
+  "|(`(?:\\\\.|[^`\\\\])*`|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')" +
+  "|(</?[a-z]+)" +
+  "|\\b(" + PALAVRAS_SQL + ")\\b" +
+  "|\\b(" + PALAVRAS_JS + ")\\b" +
+  "|\\b(\\d+(?:\\.\\d+)?)\\b",
+  "gm"
+);
+
+function escapar(t) {
+  return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function destacarLinha(linha) {
+  var saida = "";
+  var ultimo = 0;
+  linha.replace(RE_TOKENS, function (m, com, str, tag, sql, js, num, pos) {
+    saida += escapar(linha.slice(ultimo, pos));
+    var classe = com ? "tk-c" : str ? "tk-s" : tag ? "tk-t" : sql ? "tk-q" : js ? "tk-k" : "tk-n";
+    saida += '<span class="' + classe + '">' + escapar(m) + "</span>";
+    ultimo = pos + m.length;
+    return m;
+  });
+  return saida + escapar(linha.slice(ultimo));
+}
+
+function montarCodigo(caixa, idTrecho, marcadas) {
+  var fonte = document.getElementById(idTrecho);
+  if (!fonte) { caixa.innerHTML = ""; return; }
+  var inicio = Number(fonte.dataset.inicio || 1);
+  var texto = fonte.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+  var linhas = texto.split("\n");
+  var html = '<div class="cab"><span>' + escapar(fonte.dataset.arquivo) + '</span><span class="pontos"><i></i><i></i><i></i></span></div><pre>';
+  for (var i = 0; i < linhas.length; i++) {
+    var n = inicio + i;
+    var marca = marcadas && marcadas.indexOf(n) >= 0 ? " marca" : "";
+    html += '<div class="linha' + marca + '"><span class="n">' + n + '</span><span class="t">' + destacarLinha(linhas[i]) + " </span></div>";
+  }
+  caixa.innerHTML = html + "</pre>";
+}
+
+function lerMarcadas(texto) {
+  if (!texto) return [];
+  var lista = [];
+  texto.split(",").forEach(function (parte) {
+    var p = parte.split("-");
+    var a = Number(p[0]), b = Number(p[1] || p[0]);
+    for (var x = a; x <= b; x++) lista.push(x);
+  });
+  return lista;
+}
+
+document.querySelectorAll(".codigo[data-snip]").forEach(function (c) {
+  montarCodigo(c, c.dataset.snip, lerMarcadas(c.dataset.marca));
+});
+
+/* =====================================================================
+   trilha de camadas
+   ===================================================================== */
+var NOS = [
+  { id: "tela",   rot: "Tela (HTML)",   ic: "🖥️", cam: "front" },
+  { id: "js",     rot: "JS + fetch",    ic: "📨", cam: "front" },
+  { id: "app",    rot: "app.js",        ic: "🚪", cam: "back" },
+  { id: "rota",   rot: "Rota",          ic: "🧭", cam: "back" },
+  { id: "ctrl",   rot: "Controller",    ic: "🛂", cam: "back" },
+  { id: "model",  rot: "Model",         ic: "📝", cam: "back" },
+  { id: "sql",    rot: "MySQL",         ic: "🗄️", cam: "banco" },
+  { id: "resp",   rot: "Resposta JSON", ic: "📦", cam: "back" },
+  { id: "render", rot: "Tela atualizada", ic: "✨", cam: "front" }
+];
+
+function montarTrilha(el, aoClicar) {
+  var html = "";
+  NOS.forEach(function (n, i) {
+    html += '<div class="no ' + n.cam + '" data-i="' + i + '"><div class="bola">' + n.ic + '</div><div class="rot">' + n.rot + "</div></div>";
+  });
+  html += '<div class="pacote"></div>';
+  el.innerHTML = html;
+  if (aoClicar) {
+    el.querySelectorAll(".no").forEach(function (no) {
+      no.addEventListener("click", function () { aoClicar(Number(no.dataset.i)); });
+    });
+  }
+}
+
+function marcarTrilha(el, indice, voltando, usados) {
+  el.querySelectorAll(".no").forEach(function (no, i) {
+    no.classList.toggle("atual", i == indice);
+    no.classList.toggle("inativo", usados ? usados.indexOf(i) < 0 : false);
+  });
+  var pacote = el.querySelector(".pacote");
+  var largura = 100 / NOS.length;
+  pacote.style.left = (largura * indice + largura / 2) + "%";
+  pacote.classList.toggle("volta", !!voltando);
+}
+
+/* ---------- demo do mapa geral ---------- */
+var DEMO = [
+  "O Dashboard abre. O <code>onload</code> do &lt;body&gt; chama <code>carregarDashboard()</code>.",
+  "O JS faz <code>fetch(\"/viagens/custos/2\")</code>. É um <b>GET</b>: o 2 (Low cost) vai na própria URL.",
+  "O <code>app.js</code> vê que a URL começa com <code>/viagens</code> e entrega para <code>routes/viagens.js</code>.",
+  "A rota casa <code>/custos/:idTipoViagem</code> e chama <code>viagemController.listarCustos</code>. O 2 vira <code>req.params.idTipoViagem</code>.",
+  "O controller faz <code>Number(\"2\")</code>, confere com <code>isNaN</code> e chama o model.",
+  "O model monta o SELECT com JOIN entre <b>custo</b> e <b>destino</b> e chama <code>database.executar</code>.",
+  "O MySQL executa e devolve 7 linhas, uma por destino.",
+  "Na volta, o controller faz <code>res.json(resultado)</code>: as 7 linhas viram um vetor de objetos em JSON.",
+  "O front recebe em <code>resposta.json()</code>, guarda em <code>destinos</code> e <code>mostrarDados()</code> desenha KPIs, tabela e gráfico."
+];
+var trilhaDemo = document.getElementById("trilha-demo");
+montarTrilha(trilhaDemo);
+marcarTrilha(trilhaDemo, 0, false);
+document.getElementById("demo-texto").innerHTML = DEMO[0];
+var demoPasso = 0;
+function mostrarDemo() {
+  marcarTrilha(trilhaDemo, demoPasso, demoPasso >= 7);
+  document.getElementById("demo-texto").innerHTML = "<b>" + (demoPasso + 1) + " de " + NOS.length + ".</b> " + DEMO[demoPasso];
+  document.getElementById("demo-voltar").disabled = demoPasso == 0;
+  document.getElementById("demo-play").textContent = demoPasso == NOS.length - 1 ? "↺ Recomeçar" : "Próximo passo →";
+}
+document.getElementById("demo-play").addEventListener("click", function () {
+  demoPasso = demoPasso == NOS.length - 1 ? 0 : demoPasso + 1;
+  mostrarDemo();
+});
+document.getElementById("demo-voltar").addEventListener("click", function () {
+  if (demoPasso > 0) { demoPasso--; mostrarDemo(); }
+});
+mostrarDemo();
+
+/* =====================================================================
+   fluxos
+   ===================================================================== */
+var FLUXOS = [
+  {
+    nome: "Login",
+    passos: [
+      { no: 0, t: "O formulário", s: "l-form", m: [52],
+        e: "<p>Ao clicar em ENTRAR, o <code>onsubmit</code> chama <code>entrar()</code>. O <code>return false</code> impede o navegador de recarregar a página.</p>",
+        b: "Por que <code>return false</code>? Sem ele, o formulário faria o envio padrão e a página recarregaria antes do fetch terminar." },
+      { no: 1, t: "Validação no front", s: "l-valida", m: [107, 108, 109, 110, 111, 112, 113],
+        e: "<p>Lê os inputs pelo <b>id</b> (<code>email_input.value</code>). Se algum estiver vazio, mostra a mensagem e some em 5 segundos com <code>setTimeout</code>.</p>",
+        b: "Onde tem <b>setTimeout</b>? Aqui (linha 112) e no redirecionamento depois do login (linha 139)." },
+      { no: 1, t: "O fetch", s: "l-fetch", m: [116, 121, 122],
+        e: "<ul><li><b>Método POST</b>, porque leva senha.</li><li><code>Content-Type: application/json</code> avisa que o corpo é JSON.</li><li><code>JSON.stringify</code> transforma o objeto em texto para viajar.</li></ul>" },
+      { no: 2, t: "app.js encaminha", s: "app-usuarios", m: [24, 31],
+        e: "<p>A linha 24 (<code>express.json()</code>) transforma o corpo em <code>req.body</code>. A linha 31 manda tudo que começa com <code>/usuarios</code> para <code>routes/usuarios.js</code>.</p>" },
+      { no: 3, t: "A rota", s: "r-usuarios", m: [11, 12, 13],
+        e: "<p><code>router.post(\"/autenticar\")</code> junta com o prefixo e fica <code>POST /usuarios/autenticar</code>. Só chama o controller.</p>" },
+      { no: 4, t: "O controller", s: "l-ctrl", m: [4, 5, 7, 14, 15, 27, 28],
+        e: "<ul><li>Pega <code>req.body.emailServer</code> e <code>senhaServer</code> (mesmos nomes do front).</li><li>Se não forem texto, <b>400</b>.</li><li>Se o banco achar <b>1 linha</b>, monta o JSON do usuário com a skin dentro.</li><li><b>0 linhas</b>: <b>403</b>, e-mail ou senha errados.</li></ul>" },
+      { no: 5, t: "O model", s: "l-model", m: [9, 12],
+        e: "<p>Os <code>?</code> são <b>placeholders</b>: o mysql2 troca pelos valores do vetor <code>[email, senha]</code>, escapando aspas. É a proteção contra SQL injection no login.</p>",
+        b: "Por que <b>LEFT JOIN</b>? Quem nunca escolheu skin tem <code>fk_skin</code> NULL. Com JOIN comum essa pessoa não voltaria e não conseguiria logar." },
+      { no: 6, t: "No MySQL", s: "l-sql", m: [],
+        e: "<p>Isto é o que de fato roda no banco. Volta um vetor com <b>uma linha</b> se o e-mail e a senha baterem.</p>",
+        r: { tit: "resultado no MySQL", cab: ["id", "nome", "email", "fk_tipo_viagem", "fk_skin", "cor_fundo", "cor_botao", "fonte"], lin: [["1", "Viajante", "viajante@email.com", "2", "3", "#2A0A0A", "#F1BF00", "Silkscreen"]] } },
+      { no: 7, t: "A resposta", s: "l-resp", m: [],
+        e: "<p>O controller transforma a linha num objeto do jeito que o front precisa, com a skin agrupada. O status é <b>200</b>, então <code>resposta.ok</code> é <code>true</code>.</p>" },
+      { no: 8, t: "O front guarda e entra", s: "l-front", m: [126, 128, 129, 130, 131, 133, 139, 140],
+        e: "<ul><li>Grava e-mail, nome, id e tipo no <b>sessionStorage</b>.</li><li>Grava a skin no <b>localStorage</b> (ou a padrão, se vier null).</li><li>Depois de 1 s vai para o Dashboard.</li><li>Se deu erro, lê o texto do 403 e mostra na tela.</li></ul>",
+        b: "No Dashboard, <code>validarSessao()</code> lê esse sessionStorage. Sem ele, volta para o login." }
+    ]
+  },
+  {
+    nome: "Cadastro",
+    passos: [
+      { no: 0, t: "Validação dos campos", s: "c-valida", m: [130, 131, 132, 133, 134, 135, 141, 146],
+        e: "<p>O formulário chama <code>cadastrar()</code> pelo <code>onsubmit</code> (linha 48). Antes de chamar a API, confere: nada vazio, senha forte e confirmação igual.</p>" },
+      { no: 0, t: "A senha forte (laço)", s: "c-senha", m: [196, 203, 205, 207, 209],
+        e: "<p>Um <b>for</b> passa por cada caractere e marca o que encontrou. Truque: se a letra muda quando vira minúscula, ela era maiúscula.</p><p>Devolve um <b>objeto</b> com 5 regras. <code>senhaEhForte</code> exige todas <code>true</code>.</p>",
+        b: "Bom exemplo de <b>laço de repetição + objeto</b> trabalhando juntos: o laço preenche o objeto, e o objeto resume o resultado." },
+      { no: 1, t: "O fetch", s: "c-fetch", m: [153, 160, 161, 162, 163],
+        e: "<p><b>POST</b> com nome, e-mail, senha e tipo de viagem no corpo. Os nomes com <code>Server</code> são os que o controller vai ler.</p>" },
+      { no: 2, t: "app.js encaminha", s: "app-usuarios", m: [24, 31],
+        e: "<p>A linha 31 manda tudo que começa com <code>/usuarios</code> para o arquivo de rotas certo.</p>" },
+      { no: 3, t: "A rota", s: "r-usuarios", m: [7, 8, 9],
+        e: "<p><code>app.js:31</code> manda <code>/usuarios</code> para cá. <code>router.post(\"/cadastrar\")</code> chama <code>usuarioController.cadastrar</code>.</p>" },
+      { no: 4, t: "O controller", s: "c-ctrl", m: [45, 46, 47, 48, 51, 52, 55],
+        e: "<ul><li>Lê os 4 campos de <code>req.body</code>.</li><li>Valida no servidor também: textos e tipo numérico. Se não, <b>400</b>.</li><li>O front pode ser burlado, então o back confere de novo.</li></ul>" },
+      { no: 5, t: "O model", s: "c-model", m: [17, 20],
+        e: "<p><code>INSERT</code> com 4 placeholders <code>?</code>, porque nome, e-mail e senha são texto livre.</p>" },
+      { no: 6, t: "No MySQL", s: "c-sql", m: [],
+        e: "<p>Se o e-mail já existir, a coluna <code>email UNIQUE</code> (script, linha 28) faz o MySQL recusar. O controller cai no <code>.catch</code> e responde <b>500</b>.</p>" },
+      { no: 7, t: "A resposta", s: "c-resp", m: [],
+        e: "<p>Num INSERT o mysql2 não devolve linhas, e sim um <b>resumo</b>: <code>affectedRows: 1</code> (1 linha criada) e <code>insertId</code> (o id novo).</p>" },
+      { no: 8, t: "O front avisa e redireciona", s: "c-front", m: [169, 170, 172, 173],
+        e: "<p><code>resposta.ok</code> → carimbo APROVADO e, depois de 2 s, vai para o login. Senão, mostra a mensagem de erro.</p>" }
+    ]
+  },
+  {
+    nome: "Dashboard: gráfico e KPIs",
+    passos: [
+      { no: 0, t: "A tela abre", s: "d-onload", m: [2, 6, 7],
+        e: "<p>O <code>onload</code> chama 3 funções em ordem: monta a sidebar, confere a sessão e carrega o dashboard. <code>carregarDashboard</code> dispara duas buscas: os tipos (que depois busca os custos) e os carimbos.</p>" },
+      { no: 1, t: "Primeiro: os tipos", s: "d-tipos", m: [16, 24, 25, 26, 32, 33],
+        e: "<p><code>GET /viagens/tipos</code> traz Aventura, Low cost e Exclusiva. Um <b>for</b> monta os <code>&lt;option&gt;</code> e deixa marcado o tipo que o usuário escolheu no cadastro.</p><p>Quando termina, a linha 33 chama <code>carregarCustos</code> com o tipo selecionado.</p>" },
+      { no: 1, t: "O fetch dos custos", s: "d-fetch", m: [42, 47, 48],
+        e: "<p><b>GET</b> com o id do tipo na URL: <code>/viagens/custos/2</code>. O resultado fica guardado na variável global <code>destinos</code> e chama <code>mostrarDados()</code>.</p>" },
+      { no: 2, t: "app.js encaminha", s: "app-usuarios", m: [24, 32],
+        e: "<p>A linha 32 manda tudo que começa com <code>/viagens</code> para o arquivo de rotas certo.</p>" },
+      { no: 3, t: "A rota", s: "r-viagens", m: [14, 15, 16],
+        e: "<p><code>app.js:32</code> manda <code>/viagens</code> para cá. O <code>:idTipoViagem</code> é um <b>parâmetro de rota</b>: o Express guarda o 2 em <code>req.params.idTipoViagem</code>.</p>" },
+      { no: 4, t: "O controller", s: "d-ctrl", m: [26, 28, 29, 31, 33],
+        e: "<p><code>Number()</code> + <code>isNaN</code>: se alguém mandar <code>/viagens/custos/abc</code>, responde <b>400</b> sem tocar no banco. É isso que permite usar <code>${}</code> no SQL com segurança.</p>" },
+      { no: 5, t: "O model", s: "d-model", m: [30, 31, 32, 33],
+        e: "<ul><li><b>JOIN</b> entre <code>custo</code> (preços) e <code>destino</code> (país, moeda, época).</li><li><b>WHERE</b> filtra o tipo escolhido.</li><li><code>DATE_FORMAT</code> já entrega a data como <code>11/2016</code>.</li></ul>" },
+      { no: 6, t: "No MySQL", s: "d-sql", m: [],
+        e: "<p>Volta uma linha por destino, ordenadas pela data da viagem.</p>",
+        r: { tit: "resultado (3 de 7 linhas, colunas principais)", cab: ["id", "pais", "melhor_epoca", "moeda", "cotacao_real", "valor_voo", "valor_diaria"], lin: [["1", "Chile", "Março a maio e set. a nov.", "CLP", "0.005800", "1900.00", "230.00"], ["2", "Argentina", "Março e abril (vindima)", "ARS", "0.005500", "1400.00", "170.00"], ["3", "Espanha", "Abril a junho e set. a out.", "EUR", "6.200000", "3900.00", "290.00"]] } },
+      { no: 7, t: "A resposta", s: "d-resp", m: [],
+        e: "<p>Um <b>vetor de objetos</b>. Repare: os valores <code>DECIMAL</code> chegam como <b>texto</b> (<code>\"1900.00\"</code>). Por isso o front usa <code>Number()</code> em todo cálculo.</p>" },
+      { no: 8, t: "Cálculo no front", s: "d-calc", m: [120, 127, 128, 133, 136, 137, 144, 148, 149, 150, 153, 154],
+        e: "<ul><li><b>Por pessoa</b> = voo + diária × dias.</li><li><b>Mais barato</b>: começa supondo o primeiro e, no for, troca se achar menor.</li><li><b>Voo mais barato</b>: o mesmo algoritmo, olhando só o voo.</li><li>Os vetores <code>nomes</code>, <code>voos</code>, <code>hospedagens</code> recebem <code>push</code> para o gráfico.</li></ul>" },
+      { no: 8, t: "As fórmulas (custos.js)", s: "d-custos", m: [2, 10, 14],
+        e: "<p>As contas ficam num arquivo separado porque a Calculadora usa as mesmas funções. <code>toLocaleString(\"pt-BR\", { currency: \"BRL\" })</code> formata <b>R$ 6.200,00</b>.</p>" },
+      { no: 8, t: "As KPIs na tela", s: "d-kpis", m: [173, 174, 176, 177, 179, 180],
+        e: "<ul><li><b>Destino mais barato</b>: país e custo por pessoa.</li><li><b>Voo mais barato</b>: país e valor do voo.</li><li><b>Melhor época</b>: a época <b>do destino mais barato</b>, não é um cálculo novo.</li></ul><p>Tudo com <code>innerHTML</code> nos ids do HTML.</p>" },
+      { no: 8, t: "O gráfico (Chart.js)", s: "d-graf", m: [198, 199, 209, 210, 212, 214, 215, 219, 224],
+        e: "<ul><li>Apaga o gráfico velho antes (<code>destroy</code>), senão desenha um em cima do outro.</li><li><code>type: \"bar\"</code> + <code>indexAxis: \"y\"</code> = barras <b>deitadas</b>.</li><li><code>stacked: true</code> = <b>empilhadas</b>: voo + hospedagem = total.</li><li>As cores vêm das variáveis CSS da skin.</li></ul>" },
+      { no: 8, t: "Trocar 7/15/30 dias", s: "d-dias", m: [2, 3, 4, 9, 11, 12],
+        e: "<p>Os radios chamam <code>mostrarDados()</code> direto. Como os dados já estão em <code>destinos</code>, <b>não vai ao banco de novo</b>: só recalcula. Por isso é instantâneo.</p>",
+        b: "Trocar o <b>tipo</b> é diferente: chama <code>trocarTipo()</code>, que salva com <code>PUT /usuarios/tipo/:id</code> e busca os custos de novo." }
+    ]
+  },
+  {
+    nome: "Dashboard: KPI de carimbos",
+    passos: [
+      { no: 0, t: "O card no HTML", s: "k-html", m: [68, 69],
+        e: "<p>O card tem dois lugares com id: o número (<code>span_kpi_carimbos</code>) e os quadradinhos (<code>div_kpi_selos</code>).</p>" },
+      { no: 1, t: "O fetch", s: "k-fetch", m: [57],
+        e: "<p><b>GET</b> com o id do usuário logado, que veio do <code>sessionStorage</code>: <code>/carimbos/skins/1</code>.</p>" },
+      { no: 2, t: "app.js encaminha", s: "app-usuarios", m: [24, 33],
+        e: "<p>A linha 33 manda tudo que começa com <code>/carimbos</code> para o arquivo de rotas certo.</p>" },
+      { no: 3, t: "A rota", s: "r-carimbos", m: [10, 11, 12],
+        e: "<p><code>app.js:33</code> manda <code>/carimbos</code> para cá. A mesma rota serve a KPI, o seletor de skins da sidebar e o mapa do Sobre mim.</p>" },
+      { no: 4, t: "O controller", s: "k-ctrl", m: [33, 35, 38],
+        e: "<p>Mesmo padrão: <code>Number</code>, <code>isNaN</code>, chama o model, <code>res.json</code>.</p>" },
+      { no: 5, t: "O model", s: "k-model", m: [25, 27],
+        e: "<ul><li><b>LEFT JOIN</b> para trazer <b>os 7 destinos</b>, inclusive os sem carimbo.</li><li><code>IS NOT NULL AS liberada</code> vira 1 (tem carimbo) ou 0 (não tem).</li></ul>",
+        b: "Por que o filtro do usuário fica no <b>ON</b> e não no <b>WHERE</b>? No WHERE, as linhas sem carimbo (NULL) seriam cortadas e o LEFT JOIN viraria um JOIN comum." },
+      { no: 6, t: "No MySQL", s: "k-sql", m: [],
+        e: "<p>Exemplo: usuário 1 tem carimbo do Chile e da Argentina.</p>",
+        r: { tit: "resultado (colunas principais)", cab: ["id", "pais", "liberada"], lin: [["1", "Chile", "1"], ["2", "Argentina", "1"], ["3", "Espanha", "0"], ["4", "Portugal", "0"], ["5", "Gibraltar", "0"], ["6", "Moçambique", "0"], ["7", "Estados Unidos", "0"]] } },
+      { no: 7, t: "A resposta", s: "k-resp", m: [7, 8, 9],
+        e: "<p>O controller faz <code>res.json(resultado)</code> e o vetor de 7 objetos viaja como texto. No front, <code>resposta.json()</code> transforma esse texto de volta em vetor, que chega no próximo <code>.then</code> como <code>lista</code>.</p><p>Repare: <code>liberada</code> vem como <b>1 ou 0</b>, porque o MySQL não tem true/false de verdade.</p>" },
+      { no: 8, t: "O front conta e desenha", s: "k-front", m: [65, 66, 67, 68, 74, 75],
+        e: "<p>Um <b>for</b> conta quantos têm <code>liberada == 1</code> e monta um quadradinho cheio ou vazio para cada país. Resultado: <b>2 de 7</b>.</p>" }
+    ]
+  },
+  {
+    nome: "Jogo: ganhar carimbo",
+    passos: [
+      { no: 0, t: "As fases (vetor de objetos)", s: "j-fases", m: [25, 32, 33, 34],
+        e: "<ul><li>Cada fase é um <b>objeto</b> no vetor <code>fases</code>.</li><li><code>idDestino</code> é o <b>id da tabela destino</b>: é a ponte entre o jogo e o banco.</li><li><code>tempoTravessia</code> cai a cada fase, então o obstáculo fica mais rápido.</li><li><code>meta</code> = quantos obstáculos pular para ganhar o carimbo.</li></ul>" },
+      { no: 0, t: "O laço do jogo e a colisão", s: "j-laco", m: [173, 179, 185, 199, 201, 203],
+        e: "<ul><li>O movimento é feito por <b>animação CSS</b>; o JS só observa.</li><li><code>requestAnimationFrame</code> chama <code>lacoDoJogo</code> a cada quadro: soma milhas pelo tempo que passou e testa a colisão.</li><li>Colisão = as caixas se cruzam na horizontal <b>e</b> o viajante está mais baixo que o obstáculo.</li></ul>" },
+      { no: 0, t: "Checkpoint: o carimbo", s: "j-carimbo", m: [231, 233, 234, 245, 256],
+        e: "<p>Cada vez que o obstáculo termina uma travessia, soma 1. Ao bater a <code>meta</code>, <code>darCarimbo()</code> faz <code>carimbos.push</code>, mostra o carimbo e chama <code>registrarCarimbo</code> com as milhas como pontuação.</p>" },
+      { no: 1, t: "O fetch", s: "j-fetch", m: [274, 277, 278, 279],
+        e: "<p><b>POST</b> com 3 dados no corpo: quem (id do usuário), onde (idDestino da fase) e quanto (pontuação).</p>" },
+      { no: 2, t: "app.js encaminha", s: "app-usuarios", m: [24, 33],
+        e: "<p>A linha 33 manda tudo que começa com <code>/carimbos</code> para o arquivo de rotas certo.</p>" },
+      { no: 3, t: "A rota", s: "r-carimbos", m: [6, 7, 8],
+        e: "<p><code>POST /carimbos/registrar</code> → <code>carimboController.registrar</code>.</p>" },
+      { no: 4, t: "O controller (2 queries)", s: "j-ctrl", m: [4, 5, 6, 8, 13, 15, 17, 19],
+        e: "<ol><li>Valida os 3 números.</li><li>Primeiro <code>buscar</code>: já existia esse carimbo? Se veio vazio, <code>novo = true</code>.</li><li>Dentro do <code>.then</code>, chama <code>registrar</code>.</li><li>Responde <code>{ novo: true }</code> ou <code>{ novo: false }</code>.</li></ol>",
+        b: "Por que uma query dentro do <code>.then</code> da outra? Para garantir a ordem: só grava depois de saber se é novo." },
+      { no: 5, t: "Os models", s: "j-model", m: [5, 6, 14, 15, 16],
+        e: "<p>O <code>INSERT ... ON DUPLICATE KEY UPDATE</code>: a PK de carimbo é <code>(fk_usuario, fk_destino)</code>. Se a pessoa já tinha esse carimbo, em vez de erro ele <b>atualiza</b>, e o <code>GREATEST</code> fica com a <b>maior</b> pontuação.</p>" },
+      { no: 6, t: "No MySQL", s: "j-sql", m: [],
+        e: "<p>Primeira vez no Chile: o SELECT não acha nada (carimbo novo) e o INSERT cria a linha. Na segunda vez, o SELECT acha e o INSERT vira UPDATE.</p>",
+        r: { tit: "tabela carimbo depois", cab: ["fk_usuario", "fk_destino", "data_conquista", "pontuacao"], lin: [["1", "1", "2026-11-28 15:02:11", "812"]] } },
+      { no: 7, t: "A resposta", s: "j-resp", m: [1, 5, 6, 7, 8],
+        e: "<p>O controller responde <code>res.json({ novo: novo })</code>. No front, primeiro confere <code>resposta.ok</code> (se for 400 ou 500, lança erro e cai no <code>.catch</code>), depois <code>resposta.json()</code> transforma o texto em objeto.</p>",
+        b: "Por que este fetch confere <code>resposta.ok</code> e o do KPI não? O do KPI é do legado mais simples; conferir o <code>ok</code> é o jeito mais seguro, porque um 500 também tem corpo e o <code>.then</code> rodaria com o erro." },
+      { no: 8, t: "O front libera a skin", s: "j-front", m: [289, 290, 292],
+        e: "<p>Se <code>novo</code>, escreve SKIN LIBERADA! e chama <code>montarSeletorDeSkins()</code>, que busca <code>/carimbos/skins</code> de novo e tira o cadeado.</p>" }
+    ]
+  },
+  {
+    nome: "Sobre mim: carrossel",
+    passos: [
+      { no: 0, t: "O carrossel no HTML", s: "f-html", m: [96, 97, 100, 101, 102],
+        e: "<p>Cada carrossel tem uma imagem, uma legenda, um contador e duas setas. Os <b>ids terminam com o id do destino</b> (<code>img_carrossel_1</code> é o Chile). É assim que o JS sabe em qual carrossel escrever.</p><p>As setas chamam <code>mudarFoto(1, -1)</code> e <code>mudarFoto(1, 1)</code>: destino 1, voltar ou avançar uma foto.</p>",
+        b: "Por que o id no fim do nome? Assim um só código JS serve para os 8 carrosséis: basta montar o id com o número do destino." },
+      { no: 1, t: "Ao abrir: um fetch por destino", s: "f-onload", m: [8, 9, 14, 21, 22],
+        e: "<ul><li>O <code>onload</code> do <code>sobre.html</code> (linha 22) chama <code>carregarSobre()</code>.</li><li>Ela chama <code>carregarFotos</code> <b>8 vezes</b>: os 7 destinos e <code>\"familia\"</code>.</li><li><code>carrosseis</code> é um <b>vetor</b> que vai guardar um objeto por carrossel.</li><li><code>iniciarTemporizador()</code> liga a troca automática.</li></ul>" },
+      { no: 1, t: "O fetch", s: "f-fetch", m: [106],
+        e: "<p><b>GET</b> com o destino na URL: <code>/fotos/1</code>. Para a família, a URL fica <code>/fotos/familia</code>.</p>" },
+      { no: 2, t: "app.js encaminha", s: "f-app", m: [22, 34],
+        e: "<p>Como <code>/fotos</code> é um <b>arquivo de rotas novo</b>, precisou das duas linhas no <code>app.js</code>: o <code>require</code> (linha 22) e o <code>app.use</code> (linha 34).</p>" },
+      { no: 3, t: "A rota (a ordem importa)", s: "f-rota", m: [6, 10],
+        e: "<p>Duas rotas GET. <code>/:idDestino</code> aceita <b>qualquer coisa</b> depois da barra, inclusive a palavra <code>familia</code>.</p><p>Por isso <code>/familia</code> vem <b>antes</b>: o Express testa as rotas de cima para baixo e usa a primeira que servir.</p>",
+        b: "Se inverter a ordem, <code>/fotos/familia</code> cai no <code>/:idDestino</code>, o <code>Number(\"familia\")</code> vira <code>NaN</code> e a resposta é <b>400</b>." },
+      { no: 4, t: "O controller", s: "f-ctrl", m: [4, 6, 7, 9, 11],
+        e: "<p>Mesmo padrão das outras rotas: <code>Number</code>, <code>isNaN</code> → 400, chama o model, <code>res.json</code>, e 500 no <code>.catch</code>.</p>" },
+      { no: 5, t: "O model", s: "f-model", m: [8, 12, 19],
+        e: "<ul><li><code>listarPorDestino</code> usa o <b>placeholder <code>?</code></b> com <code>[idDestino]</code>: o mysql2 escapa o valor.</li><li><b>JOIN</b> com <code>destino</code> para trazer o país junto.</li><li><code>listarFamilia</code> pega as fotos com <code>fk_destino IS NULL</code>: foto que não é de viagem.</li></ul>",
+        b: "Por que <code>IS NULL</code> e não <code>= NULL</code>? No SQL, nada é igual a NULL, nem o próprio NULL; para testar vazio usa <code>IS NULL</code>." },
+      { no: 6, t: "No MySQL", s: "f-sql", m: [4],
+        e: "<p>A tabela <code>foto</code> guarda só o <b>caminho</b> do arquivo, não a imagem. O arquivo WebP fica em <code>public/assets/img/viagens/&lt;pais&gt;/</code> e é entregue pelo <code>express.static</code>.</p><p><code>fk_destino</code> pode ser NULL (sem <code>NOT NULL</code>): é o que permite as fotos de família.</p>",
+        r: { tit: "resultado (3 primeiras linhas, colunas principais)", cab: ["id", "caminho", "legenda", "pais"], lin: [["1", "/assets/img/viagens/chile/embarque-em-guarulhos.webp", "Embarque no aeroporto de Guarulhos", "Chile"], ["2", "/assets/img/viagens/chile/lagoa-e-vulcoes.webp", "Lagoa e vulcões no altiplano, Atacama, 2017", "Chile"], ["3", "/assets/img/viagens/chile/lagoa-com-a-turma.webp", "Parada na lagoa com a turma, Atacama, 2017", "Chile"]] } },
+      { no: 7, t: "A resposta", s: "f-resp", m: [9, 10, 11, 12],
+        e: "<p><code>res.json</code> transforma o vetor em texto JSON. No front, <code>resposta.ok</code> confere o status e <code>resposta.json()</code> monta o vetor de volta, que chega no próximo <code>.then</code> como <code>lista</code>.</p>" },
+      { no: 8, t: "Um objeto por carrossel", s: "f-objeto", m: [114, 119, 120, 121, 122, 124, 125, 143, 146, 148, 149],
+        e: "<ul><li>Sem fotos: escreve o aviso e para.</li><li>Com fotos: cria um <b>objeto</b> com o destino, o <b>vetor</b> de fotos e a posição <code>atual</code> (começa em 0), e faz <code>push</code> no vetor <code>carrosseis</code>.</li><li><code>mostrarFoto</code> pega <code>fotos[atual]</code> e troca o <code>src</code> da imagem, a legenda e o contador (<code>1 / 4</code>).</li></ul>" },
+      { no: 8, t: "Setas, volta ao começo e setInterval", s: "f-passar", m: [153, 155, 156, 157, 158, 171, 172, 176, 177, 178, 179, 181],
+        e: "<ul><li><code>passarFoto</code> soma o passo (+1 ou -1). Passou da última, volta para a 0; antes da primeira, vai para a última. Assim o carrossel é <b>circular</b>.</li><li><code>setInterval</code> roda a cada <b>5000 ms</b> e avança <b>todos</b> os carrosséis com um <code>for</code>.</li><li>Ao clicar numa seta, <code>mudarFoto</code> chama <code>iniciarTemporizador()</code> de novo: o <code>clearInterval</code> zera a contagem, para a foto não pular logo depois do clique.</li></ul>",
+        b: "Aqui estão <b>setInterval</b>, <b>clearInterval</b>, <b>vetor de objetos</b>, <b>push</b> e <b>for</b> num lugar só. Bom trecho para estudar esses recursos funcionando juntos." }
+    ]
+  },
+  {
+    nome: "Skins",
+    passos: [
+      { no: 0, t: "Clique na skin", s: "s-trocar", m: [161, 166, 167, 168],
+        e: "<p>Se a skin está bloqueada, só avisa. Se está liberada: aplica na tela, guarda no <code>localStorage</code> e salva no banco.</p>" },
+      { no: 1, t: "O fetch", s: "s-fetch", m: [181, 182, 184],
+        e: "<p><b>PUT</b>, porque atualiza o usuário que já existe. O id vai na URL e o destino (a skin) vai no corpo.</p>" },
+      { no: 2, t: "app.js encaminha", s: "app-usuarios", m: [24, 31],
+        e: "<p>A linha 31 manda tudo que começa com <code>/usuarios</code> para o arquivo de rotas certo.</p>" },
+      { no: 3, t: "A rota", s: "r-usuarios", m: [19, 20, 21],
+        e: "<p><code>PUT /usuarios/skin/:idUsuario</code> → <code>usuarioController.salvarSkin</code>.</p>" },
+      { no: 4, t: "O controller", s: "s-ctrl", m: [92, 93, 101, 102, 104, 109, 110],
+        e: "<ul><li><code>idDestino == 0</code> é a skin padrão: chama <code>limparSkin</code> (põe NULL).</li><li>Senão, <code>salvarSkin</code>.</li><li>Se o UPDATE não mudou nenhuma linha (<code>affectedRows == 0</code>), é porque não tem o carimbo: <b>403</b>.</li></ul>" },
+      { no: 5, t: "O model", s: "s-model", m: [33, 34, 35, 43],
+        e: "<p>O <b>EXISTS</b> faz o banco só aceitar a troca se existir o carimbo daquele país. Assim, mesmo que alguém burle o front, o banco não deixa usar skin bloqueada.</p>" },
+      { no: 8, t: "A tela muda de cor", s: "s-aplicar", m: [20, 21, 22],
+        e: "<p>A skin troca 3 <b>variáveis CSS</b> no <code>&lt;html&gt;</code>. Como todo o CSS usa essas variáveis, o site inteiro muda de uma vez, inclusive o gráfico.</p>",
+        b: "No próximo login, a skin volta pelo LEFT JOIN do <code>autenticar</code>." }
+    ]
+  }
+];
+
+var fluxoAtual = 0, passoAtual = 0;
+var trilhaFluxo = document.getElementById("trilha-fluxo");
+montarTrilha(trilhaFluxo, function (indiceNo) {
+  var passos = FLUXOS[fluxoAtual].passos;
+  for (var i = 0; i < passos.length; i++) {
+    if (passos[i].no == indiceNo) { mostrarPasso(i); return; }
+  }
+});
+
+function montarAbas() {
+  var html = "";
+  FLUXOS.forEach(function (f, i) {
+    html += '<button class="aba' + (i == fluxoAtual ? " ativa" : "") + '" data-i="' + i + '">' + f.nome + "</button>";
+  });
+  var abas = document.getElementById("abas");
+  abas.innerHTML = html;
+  abas.querySelectorAll(".aba").forEach(function (b) {
+    b.addEventListener("click", function () { fluxoAtual = Number(b.dataset.i); montarAbas(); mostrarPasso(0); });
+  });
+}
+
+function mostrarPasso(i) {
+  var fluxo = FLUXOS[fluxoAtual];
+  passoAtual = i;
+  var p = fluxo.passos[i];
+  var usados = fluxo.passos.map(function (x) { return x.no; });
+  marcarTrilha(trilhaFluxo, p.no, p.no >= 7, usados);
+  document.getElementById("f-num").textContent = fluxo.nome.toUpperCase() + " · PASSO " + (i + 1);
+  document.getElementById("f-titulo").textContent = p.t;
+  var fonte = document.getElementById(p.s);
+  document.getElementById("f-arquivo").textContent = NOS[p.no].rot + "  ·  " + fonte.dataset.arquivo;
+  document.getElementById("f-explica").innerHTML = p.e;
+  var porque = document.getElementById("f-porque");
+  porque.style.display = p.b ? "block" : "none";
+  porque.innerHTML = p.b ? "<b>Para pensar:</b> " + p.b : "";
+  montarCodigo(document.getElementById("f-codigo"), p.s, p.m);
+  var res = document.getElementById("f-resultado");
+  if (p.r) {
+    var h = '<div class="tit">' + p.r.tit + "</div><table><tr>";
+    p.r.cab.forEach(function (c) { h += "<th>" + c + "</th>"; });
+    h += "</tr>";
+    p.r.lin.forEach(function (l) { h += "<tr>"; l.forEach(function (c) { h += "<td>" + c + "</td>"; }); h += "</tr>"; });
+    res.innerHTML = h + "</table>";
+  } else {
+    res.innerHTML = "";
+  }
+  document.getElementById("f-ant").disabled = i == 0;
+  var prox = document.getElementById("f-prox");
+  var ultimo = i == fluxo.passos.length - 1;
+  prox.textContent = ultimo ? (fluxoAtual < FLUXOS.length - 1 ? "Próximo fluxo →" : "Fim ✓") : "Próximo →";
+  prox.disabled = ultimo && fluxoAtual == FLUXOS.length - 1;
+  document.getElementById("f-cont").textContent = (i + 1) + " de " + fluxo.passos.length;
+}
+
+function avancar() {
+  var fluxo = FLUXOS[fluxoAtual];
+  if (passoAtual < fluxo.passos.length - 1) { mostrarPasso(passoAtual + 1); }
+  else if (fluxoAtual < FLUXOS.length - 1) { fluxoAtual++; montarAbas(); mostrarPasso(0); }
+}
+function voltar() { if (passoAtual > 0) mostrarPasso(passoAtual - 1); }
+document.getElementById("f-prox").addEventListener("click", avancar);
+document.getElementById("f-ant").addEventListener("click", voltar);
+montarAbas();
+mostrarPasso(0);
+
+/* =====================================================================
+   treino
+   ===================================================================== */
+var TREINO = [
+  { cam: "plano", t: "Planeje antes de digitar",
+    q: "<p>Responda antes de digitar: que pergunta a KPI responde? Quais tabelas? Qual método? Precisa de parâmetro? Qual URL?</p>",
+    g: "<ul><li>Pergunta: qual a minha maior pontuação e onde?</li><li>Tabelas: <code>carimbo</code> (pontuação) + <code>destino</code> (país).</li><li>Método: <b>GET</b>, só leitura.</li><li>Parâmetro: o id do usuário, na URL.</li><li>URL: <code>/carimbos/recorde/:idUsuario</code>, no router de carimbos que já existe.</li></ul>" },
+  { cam: "banco", t: "Escreva e teste o SQL no MySQL",
+    q: "<p>Escreva a consulta para o usuário 1 e rode no Workbench. Se o SQL está errado, você descobre em 10 segundos, sem ligar o Node.</p>",
+    s: "t-sql",
+    g: "<p><b>JOIN</b> (não LEFT) porque só interessa país com carimbo. <code>ORDER BY ... DESC LIMIT 1</code> ordena do maior para o menor e pega só o primeiro. Quem nunca jogou recebe <b>0 linhas</b>: guarde isso para o passo 7.</p>" },
+  { cam: "back", t: "Model: carimboModel.js",
+    q: "<p>Crie <code>buscarRecorde(idUsuario)</code> e <b>exporte</b>.</p>",
+    s: "t-model",
+    g: "<p><b>Erro comum:</b> esquecer o <code>module.exports</code>. O terminal do Node mostra <code>carimboModel.buscarRecorde is not a function</code>.</p>" },
+  { cam: "back", t: "Controller: carimboController.js",
+    q: "<p>Crie <code>buscarRecorde(req, res)</code>: leia o id da URL, valide, chame o model e responda. Exporte.</p>",
+    s: "t-ctrl",
+    g: "<p>O <code>Number</code> + <code>isNaN</code> é o que deixa usar <code>${idUsuario}</code> no SQL com segurança.</p>" },
+  { cam: "back", t: "Rota: routes/carimbos.js",
+    q: "<p>Ligue <code>GET /recorde/:idUsuario</code> ao controller.</p>",
+    s: "t-rota",
+    g: "<p>Junto com o prefixo do <code>app.js</code>, a URL completa fica <code>/carimbos/recorde/1</code>.</p>" },
+  { cam: "back", t: "app.js: precisa mexer?",
+    q: "<p>Pense antes de abrir o gabarito. Depois <b>teste a rota sozinha</b>: reinicie o Node e abra <code>http://localhost:3333/carimbos/recorde/1</code> no navegador.</p>",
+    g: "<p><b>Não.</b> O <code>app.js:33</code> já tem <code>app.use(\"/carimbos\", carimbosRouter)</code>. Só mexeria se fosse um arquivo de rotas <b>novo</b>: aí seria um <code>require</code> perto da linha 22 e um <code>app.use</code> perto da 34.</p><p>No navegador tem que aparecer <code>[{\"pais\":\"Espanha\",\"pontuacao\":2340}]</code>. Teste também <code>/carimbos/recorde/abc</code>: tem que dar a mensagem do 400.</p>" },
+  { cam: "front", t: "HTML: o card",
+    q: "<p>Crie o card em <code>dashboard.html</code>, dentro de <code>&lt;section class=\"kpis\"&gt;</code>, com ids para o JS escrever.</p>",
+    s: "t-html",
+    g: "<p>O CSS não muda: <code>.kpis</code> usa <code>repeat(auto-fit, minmax(220px, 1fr))</code> (<code>dashboards.css:131</code>) e encaixa o 5º card sozinho.</p>" },
+  { cam: "front", t: "JS: o fetch e o innerHTML",
+    q: "<p>Em <code>dashboard.js</code>, crie <code>carregarRecorde()</code> e chame dentro de <code>carregarDashboard()</code>. Trate quem nunca jogou.</p>",
+    s: "t-js",
+    g: "<p>O resultado é um <b>vetor</b> mesmo com <code>LIMIT 1</code>, por isso <code>resultado[0]</code>. <code>pontuacao</code> é INT, então chega como número; <code>toLocaleString(\"pt-BR\")</code> põe o ponto: <b>2.340</b>.</p><p><b>Teste final:</b> abra o Dashboard com F12 → aba <b>Network</b>. Confira o GET, o status 200 e o JSON. No terminal do Node, confira o SQL que o <code>console.log</code> imprimiu.</p>" }
+];
+
+var htmlTreino = "";
+TREINO.forEach(function (p, i) {
+  var etq = p.cam == "plano" ? '<span class="etq back" style="background:rgba(255,255,255,.08);color:var(--apagado)">planejar</span>' :
+            p.cam == "banco" ? '<span class="etq banco">banco</span>' :
+            p.cam == "back" ? '<span class="etq back">API</span>' : '<span class="etq front">front</span>';
+  htmlTreino += '<div class="treino-passo"><div class="grande">' + i + '</div><div class="camada">' + etq + "</div><h3>" + p.t + "</h3><div>" + p.q +
+    '<div class="gabarito"><button type="button">Mostrar gabarito</button><div class="conteudo">' +
+    (p.s ? '<div class="codigo" data-treino="' + p.s + '"></div>' : "") + '<div style="margin-top:10px">' + p.g + "</div></div></div></div></div>";
+});
+document.getElementById("treino-passos").innerHTML = htmlTreino;
+document.querySelectorAll(".codigo[data-treino]").forEach(function (c) { montarCodigo(c, c.dataset.treino); });
+document.querySelectorAll(".gabarito > button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var g = b.parentElement;
+    g.classList.toggle("aberto");
+    b.textContent = g.classList.contains("aberto") ? "Esconder gabarito" : "Mostrar gabarito";
+  });
+});
+
+/* checklist */
+var ITENS = [
+  "SQL testado no MySQL, devolvendo o esperado",
+  "Model: função criada <b>e exportada</b>",
+  "Controller: lê <code>req.params</code>/<code>req.body</code>, valida, <code>res.json</code> no .then, <code>res.status(500)</code> no .catch; exportado",
+  "Rota: método certo + caminho + chama o controller",
+  "app.js: só se for arquivo de rotas novo",
+  "Testei a URL direto no navegador antes do front",
+  "HTML: elemento com <code>id</code>",
+  "JS: <code>fetch</code> → <code>resposta.json()</code> → <code>innerHTML</code>; trata vetor vazio e erro",
+  "Função chamada no <code>onload</code> (direto ou por <code>carregarDashboard</code>)",
+  "Testei no navegador com a aba Network aberta"
+];
+var CHAVE = "passport-guia-checklist";
+var marcados = [];
+try { marcados = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) { marcados = []; }
+function pintarChecklist() {
+  var html = "";
+  ITENS.forEach(function (t, i) {
+    var ok = marcados.indexOf(i) >= 0;
+    html += '<li class="' + (ok ? "ok" : "") + '"><label><input type="checkbox" data-i="' + i + '"' + (ok ? " checked" : "") + "><span>" + t + "</span></label></li>";
+  });
+  var ul = document.getElementById("checklist");
+  ul.innerHTML = html;
+  document.getElementById("barra-check").style.width = (marcados.length / ITENS.length * 100) + "%";
+  ul.querySelectorAll("input").forEach(function (inp) {
+    inp.addEventListener("change", function () {
+      var i = Number(inp.dataset.i);
+      if (inp.checked) { marcados.push(i); } else { marcados.splice(marcados.indexOf(i), 1); }
+      try { localStorage.setItem(CHAVE, JSON.stringify(marcados)); } catch (e) {}
+      pintarChecklist();
+    });
+  });
+}
+pintarChecklist();
+
+/* =====================================================================
+   flashcards
+   ===================================================================== */
+var PERGUNTAS = [
+  ["Qual o caminho de um clique até o banco?", "A tela chama uma função JS (ex.: <code>onload</code>). Ela faz <code>fetch</code> numa URL. O <code>app.js</code> encaminha pelo prefixo para o arquivo de <b>rotas</b>. A rota chama o <b>controller</b>, que valida e chama o <b>model</b>. O model monta o SQL e chama <code>database.executar</code> no <code>config.js</code>. O MySQL devolve as linhas, o controller faz <code>res.json</code>, e o front lê com <code>resposta.json()</code> e escreve com <code>innerHTML</code>."],
+  ["Qual a diferença entre rota, controller e model?", "<b>Rota</b>: só liga método + URL a uma função. <b>Controller</b>: lê os dados da requisição, valida e escolhe a resposta e o status. <b>Model</b>: só o SQL. Cada arquivo tem uma responsabilidade; se o banco mudar, mexo só no model."],
+  ["Por que GET no dashboard e POST no login?", "GET é para ler, e os dados vão na URL. No login vai a senha, que não pode ficar na URL (histórico, logs). Então ela vai no corpo de um POST."],
+  ["O que é req.params e o que é req.body?", "<code>req.params</code> é o que vem <b>no caminho</b>: em <code>/viagens/custos/2</code>, o 2 vira <code>req.params.idTipoViagem</code>. <code>req.body</code> é o JSON do <b>corpo</b> de um POST/PUT, que o <code>express.json()</code> (<code>app.js:24</code>) transforma em objeto."],
+  ["Por que os controllers usam Number() e isNaN()?", "Para garantir que o id é número antes de entrar no SQL. Bloqueia SQL injection e devolve 400 para dado inválido. No login e no cadastro, que recebem texto livre, o model usa <code>?</code> no SQL, e o mysql2 escapa o valor."],
+  ["O que é o .env e por que ele não está no GitHub?", "Guarda o endereço, o usuário e a senha do banco, e a porta do app. Está no <code>.gitignore</code> para a senha não vazar; no repositório só vai o <code>.env.example</code>. O <code>app.js</code> escolhe <code>.env.dev</code> ou <code>.env</code> pelo ternário da linha 4."],
+  ["Se eu desligar o MySQL agora, o que acontece?", "O <code>database.executar</code> rejeita a Promise. O controller cai no <code>.catch</code> e responde 500. No front, o <code>.catch</code> do fetch mostra o aviso (\"O servidor está ligado?\") ou um \"?\" no card."],
+  ["Por que LEFT JOIN no login e em listarSkins?", "No <code>listarSkins</code> a tela precisa dos 7 países, mesmo sem carimbo, para mostrar os bloqueados. No login, quem não escolheu skin tem <code>fk_skin</code> NULL; com JOIN comum não voltaria linha nenhuma e o login falharia."],
+  ["O que faz o ON DUPLICATE KEY UPDATE?", "A PK de <code>carimbo</code> é <code>(fk_usuario, fk_destino)</code>. Se a pessoa ganha o mesmo carimbo de novo, em vez de erro de chave duplicada o MySQL atualiza a pontuação, e o <code>GREATEST</code> mantém a maior."],
+  ["Onde o projeto usa laço, vetor, objeto e setTimeout?", "<b>for</b>: <code>mostrarDados</code> (<code>dashboard.js:133</code>), <code>analisarSenha</code> (<code>cadastro.html:196</code>), sidebar (<code>sidebar.js:25</code>). <b>Vetores</b>: <code>destinos</code>, <code>nomes/voos/hospedagens</code> com <code>push</code>, <code>fases</code>. <b>Objetos</b>: cada fase, cada skin, o JSON do login. <b>setTimeout</b>: <code>login.html:139</code>, <code>jogo.js:268</code>. <b>setInterval</b>: no carrossel do Sobre mim (<code>sobre.js:177</code>, troca a foto a cada 5 s)."],
+  ["Desafio: o dashboard tem que abrir em 15 dias.", "Em <code>dashboard.html:42-43</code>, tirar o <code>checked</code> do radio de 7 e colocar no de 15. Se quiser mudar também o padrão de segurança, trocar o <code>return 7</code> de <code>lerDias()</code> (<code>dashboard.js:108</code>)."],
+  ["Desafio: a calculadora tem que aceitar até 20 pessoas.", "<code>calculadora.js:4</code>: <code>var PESSOAS_MAXIMO = 20;</code>. A mensagem de erro já usa a constante."],
+  ["Desafio: cadastrar um destino novo.", "<code>INSERT INTO destino (...)</code> e 3 linhas em <code>custo</code>, uma por tipo de viagem. O Dashboard e a Calculadora mostram sozinhos, porque montam tudo com <code>for</code> sobre o que vem do banco. Para virar fase do jogo, precisaria de um objeto novo em <code>fases.js</code> com o <code>idDestino</code> certo."],
+  ["Como o dashboard muda de 7 para 30 dias sem ir ao banco?", "Os dados ficam guardados na variável global <code>destinos</code> (<code>dashboard.js:1</code>). Os radios chamam <code>mostrarDados()</code>, que só recalcula com o que já está na memória."],
+  ["A senha do usuário está segura?", "No banco está em texto puro, como na arquitetura base da SPTech. O próximo passo seria guardar um hash (bcrypt). No front, a validação exige senha forte: de 8 a 50 caracteres, maiúscula, minúscula, número e especial."],
+  ["Como o site sabe que alguém está logado?", "No login, os dados vão para o <code>sessionStorage</code>. Toda página logada roda <code>validarSessao()</code> no <code>onload</code>; sem e-mail e nome guardados, manda para <code>login.html</code>. O botão Sair chama <code>limparSessao()</code>."]
+];
+var ordem = PERGUNTAS.map(function (_, i) { return i; });
+var cartaAtual = 0;
+var flash = document.getElementById("flash");
+function mostrarCarta() {
+  flash.classList.remove("virado");
+  var p = PERGUNTAS[ordem[cartaAtual]];
+  setTimeout(function () {
+    document.getElementById("flash-q").innerHTML = p[0];
+    document.getElementById("flash-r").innerHTML = p[1];
+  }, flash.classList.contains("virado") ? 300 : 0);
+  document.getElementById("flash-cont").textContent = (cartaAtual + 1) + " de " + PERGUNTAS.length;
+}
+flash.addEventListener("click", function () { flash.classList.toggle("virado"); });
+document.getElementById("flash-prox").addEventListener("click", function () { cartaAtual = (cartaAtual + 1) % PERGUNTAS.length; mostrarCarta(); });
+document.getElementById("flash-ant").addEventListener("click", function () { cartaAtual = (cartaAtual - 1 + PERGUNTAS.length) % PERGUNTAS.length; mostrarCarta(); });
+document.getElementById("flash-mist").addEventListener("click", function () {
+  for (var i = ordem.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = ordem[i]; ordem[i] = ordem[j]; ordem[j] = t; }
+  cartaAtual = 0; mostrarCarta();
+});
+mostrarCarta();
+
+/* =====================================================================
+   teclado e menu
+   ===================================================================== */
+function secaoVisivel() {
+  var meio = window.innerHeight / 2, achada = null;
+  document.querySelectorAll("section.bloco").forEach(function (s) {
+    var r = s.getBoundingClientRect();
+    if (r.top <= meio && r.bottom >= meio) achada = s.id;
+  });
+  return achada;
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.target.tagName == "INPUT" || ev.target.tagName == "TEXTAREA") return;
+  var sec = secaoVisivel();
+  if (sec == "perguntas") {
+    if (ev.key == "ArrowRight") { document.getElementById("flash-prox").click(); ev.preventDefault(); }
+    if (ev.key == "ArrowLeft") { document.getElementById("flash-ant").click(); ev.preventDefault(); }
+    if (ev.key == " ") { flash.classList.toggle("virado"); ev.preventDefault(); }
+  } else if (sec == "fluxos") {
+    if (ev.key == "ArrowRight") { avancar(); ev.preventDefault(); }
+    if (ev.key == "ArrowLeft") { voltar(); ev.preventDefault(); }
+  }
+});
+var links = document.querySelectorAll("nav.menu a");
+window.addEventListener("scroll", function () {
+  var sec = secaoVisivel();
+  links.forEach(function (a) { a.classList.toggle("ativo", a.getAttribute("href") == "#" + sec); });
+});
+</script>
+</body>
+</html>
