@@ -493,6 +493,51 @@ img {
   background: var(--noite);
 }
 
+.ciclos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-top: 64px;
+  list-style: none;
+}
+
+.ciclo {
+  padding: 36px 32px;
+  background: var(--papel-escuro);
+  border: 5px solid var(--contorno);
+  box-shadow: 10px 10px 0 var(--contorno);
+}
+
+.ciclo img {
+  display: block;
+  height: 72px;
+  margin-bottom: 26px;
+}
+
+.ciclo-idade {
+  display: inline-block;
+  padding: 8px 12px;
+  background: var(--tinta);
+  color: var(--ouro);
+  font-family: var(--fonte-titulo);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.ciclo h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.4;
+  color: var(--vermelho);
+  margin-bottom: 20px;
+}
+
+.ciclo p {
+  font-size: 40px;
+  line-height: 1.08;
+}
+
 .linha {
   position: relative;
   display: grid;
