@@ -189,6 +189,7 @@ erDiagram
     DESTINO ||--o{ USUARIO : "skin escolhida"
     USUARIO ||--o{ CARIMBO : conquista
     DESTINO ||--o{ CARIMBO : gera
+    DESTINO |o--o{ FOTO : "aparece em"
 
     USUARIO {
         int id PK
@@ -229,7 +230,15 @@ erDiagram
         datetime data_conquista
         int pontuacao
     }
+    FOTO {
+        int id PK
+        int fk_destino FK "NULL = família"
+        varchar caminho
+        varchar legenda
+    }
 ```
+
+A tabela `foto` guarda só o caminho da imagem (em `public/assets/img/`) e a legenda. As fotos com `fk_destino` nulo são as da família, mostradas no carrossel do topo do Sobre mim.
 
 ### 📁 Pastas
 
