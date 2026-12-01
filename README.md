@@ -246,7 +246,7 @@ A tabela `foto` guarda só o caminho da imagem (em `public/assets/img/`) e a leg
 Passport/
 ├── app.js                  # sobe o Express e liga as rotas
 ├── src/
-│   ├── routes/             # usuarios, viagens e carimbos
+│   ├── routes/             # usuarios, viagens, carimbos e fotos
 │   ├── controllers/        # validam os dados e respondem
 │   ├── models/             # o SQL de cada consulta
 │   └── database/           # conexão e script-tabelas.sql
@@ -257,6 +257,7 @@ Passport/
 │   ├── dashboard/          # dashboard, calculadora e sobre mim
 │   ├── jogo/               # telas e imagens do Jogo do Passaporte
 │   ├── css/  ·  js/        # estilos e scripts de cada tela
+│   ├── assets/img/         # fotos das viagens e da família (carrosséis)
 │   └── assets/fontes/      # fontes pixel art (licença OFL)
 ├── ferramentas/sprites/     # scripts Python que geram os sprites do jogo
 └── docs/                   # licenças e imagens deste README
