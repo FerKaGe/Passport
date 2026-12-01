@@ -176,6 +176,8 @@ flowchart LR
 | `GET` | `/viagens/custos/:idTipoViagem` | Custos de cada destino para um tipo de viagem |
 | `POST` | `/carimbos/registrar` | Grava o carimbo ganho no jogo |
 | `GET` | `/carimbos/skins/:idUsuario` | Lista as skins e quais estão liberadas |
+| `GET` | `/fotos/:idDestino` | Fotos do carrossel de um destino (Sobre mim) |
+| `GET` | `/fotos/familia` | Fotos do carrossel da família (Sobre mim) |
 
 ### 🗄️ Modelo de dados
 
@@ -187,6 +189,7 @@ erDiagram
     DESTINO ||--o{ USUARIO : "skin escolhida"
     USUARIO ||--o{ CARIMBO : conquista
     DESTINO ||--o{ CARIMBO : gera
+    DESTINO |o--o{ FOTO : "aparece em"
 
     USUARIO {
         int id PK
@@ -227,7 +230,15 @@ erDiagram
         datetime data_conquista
         int pontuacao
     }
+    FOTO {
+        int id PK
+        int fk_destino FK "NULL = família"
+        varchar caminho
+        varchar legenda
+    }
 ```
+
+A tabela `foto` guarda só o caminho da imagem (em `public/assets/img/`) e a legenda. As fotos com `fk_destino` nulo são as da família, mostradas no carrossel do topo do Sobre mim.
 
 ### 📁 Pastas
 
@@ -235,7 +246,7 @@ erDiagram
 Passport/
 ├── app.js                  # sobe o Express e liga as rotas
 ├── src/
-│   ├── routes/             # usuarios, viagens e carimbos
+│   ├── routes/             # usuarios, viagens, carimbos e fotos
 │   ├── controllers/        # validam os dados e respondem
 │   ├── models/             # o SQL de cada consulta
 │   └── database/           # conexão e script-tabelas.sql
@@ -246,6 +257,7 @@ Passport/
 │   ├── dashboard/          # dashboard, calculadora e sobre mim
 │   ├── jogo/               # telas e imagens do Jogo do Passaporte
 │   ├── css/  ·  js/        # estilos e scripts de cada tela
+│   ├── assets/img/         # fotos das viagens e da família (carrosséis)
 │   └── assets/fontes/      # fontes pixel art (licença OFL)
 ├── ferramentas/sprites/     # scripts Python que geram os sprites do jogo
 └── docs/                   # licenças e imagens deste README
