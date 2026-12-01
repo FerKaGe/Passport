@@ -176,6 +176,8 @@ flowchart LR
 | `GET` | `/viagens/custos/:idTipoViagem` | Custos de cada destino para um tipo de viagem |
 | `POST` | `/carimbos/registrar` | Grava o carimbo ganho no jogo |
 | `GET` | `/carimbos/skins/:idUsuario` | Lista as skins e quais estão liberadas |
+| `GET` | `/fotos/:idDestino` | Fotos do carrossel de um destino (Sobre mim) |
+| `GET` | `/fotos/familia` | Fotos do carrossel da família (Sobre mim) |
 
 ### 🗄️ Modelo de dados
 
